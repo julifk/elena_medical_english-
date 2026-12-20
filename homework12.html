@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Homework – Miss Julia’s English (17 Dec)</title>
+<meta name="claude:search" content="Interactive English homework (level A2) from Miss Julia’s lesson on 17 December. Gap-fill vocabulary, irregular past simple verbs, choose-the-correct-answer grammar and short writing. At the end, a button copies the results as a message to paste into WhatsApp.">
+<style>
+:root{--bg:#faf7f2;--card:#fff;--ink:#222;--mute:#666;--line:#e3dccf;--accent:#7a3b69;--ok:#1d7a46;--bad:#b3261e;--okbg:#e6f4ea;--badbg:#fce8e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17141a;--card:#221e26;--ink:#eee;--mute:#aaa;--line:#3a3340;--accent:#d9a0cb;--ok:#6fd49a;--bad:#ff8a80;--okbg:#17301f;--badbg:#3a1d1b}}
+:root[data-theme="dark"]{--bg:#17141a;--card:#221e26;--ink:#eee;--mute:#aaa;--line:#3a3340;--accent:#d9a0cb;--ok:#6fd49a;--bad:#ff8a80;--okbg:#17301f;--badbg:#3a1d1b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.3em 0;color:var(--accent)}
+h2{font-size:1.15rem;margin:0 0 .3em;color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.hint{color:var(--mute);font-size:.92rem;margin:.2em 0 .8em}
+.q{margin:.7em 0;padding:.5em .6em;border-radius:10px}
+.q.ok{background:var(--okbg)}.q.bad{background:var(--badbg)}
+.fb{display:block;font-size:.9rem;margin-top:.2em}
+.q.ok .fb{color:var(--ok)}.q.bad .fb{color:var(--bad)}
+select,input[type=text],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px;max-width:100%}
+input[type=text]{width:9em}
+textarea{width:100%;box-sizing:border-box;min-height:70px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:.5em 0}
+.bank span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.9rem}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:12px 18px;background:var(--accent);color:var(--bg);cursor:pointer}
+button.sec{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+#score{font-size:1.3rem;font-weight:700}
+#wa{width:100%;box-sizing:border-box;min-height:220px;font-size:.95rem}
+.w label{display:block;margin:.6em 0 .15em;font-size:.95rem}
+</style>
+</head>
+<body>
+<main>
+<h1>🎭 Homework – 17 December</h1>
+<p class="hint">Level A2 · About 20–25 minutes · Do all the parts, press <b>Finish</b>, then <b>Copy</b> and paste the message to Miss Julia in WhatsApp.</p>
+<div class="card"><label>Your name: <input type="text" id="name" value="Elena"></label></div>
+
+<div class="card" id="p1"><h2>Part 1 · Vocabulary</h2>
+<p class="hint">Choose the right word. Слова из урока.</p>
+<div class="bank" id="bank1"></div><div id="q1"></div></div>
+
+<div class="card" id="p2"><h2>Part 2 · Past simple</h2>
+<p class="hint">Write the past form of the verb in brackets (one word).</p><div id="q2"></div></div>
+
+<div class="card" id="p3"><h2>Part 3 · Choose the correct answer</h2>
+<p class="hint">These are mistakes from our lesson – now you can fix them!</p><div id="q3"></div></div>
+
+<div class="card w" id="p4"><h2>Part 4 · Write about you</h2>
+<p class="hint">Not checked by the computer – Miss Julia will read it. Short and simple is perfect.</p>
+<label>1. I’m good at … (use -ing)</label><input type="text" id="w1" style="width:100%">
+<label>2. I’m good at … (one more thing)</label><input type="text" id="w2" style="width:100%">
+<label>3. I’m bad at …</label><input type="text" id="w3" style="width:100%">
+<label>4. I’m afraid of …</label><input type="text" id="w4" style="width:100%">
+<label>5. Give 2 pieces of advice to a tired friend (Why don’t you… / You should… / You shouldn’t…)</label><textarea id="w5"></textarea>
+<label>6. Write 3 sentences about a film, a show or a ballet you saw. Use the past simple.</label><textarea id="w6"></textarea>
+<label>7. Bonus: one sentence with “go in a loop” or “keep me in the loop”</label><input type="text" id="w7" style="width:100%">
+</div>
+
+<div class="row"><button id="fin">Finish ✔</button></div>
+
+<div class="card" id="res" hidden>
+<div id="score"></div>
+<p class="hint">Green = correct. Red = look at the right answer and try to remember it.</p>
+<h2>Your WhatsApp message</h2>
+<textarea id="wa" readonly></textarea>
+<div class="row"><button id="copy">📋 Copy for WhatsApp</button><button class="sec" id="redo">Try again</button></div>
+<p class="hint" id="copied"></p>
+</div>
+</main>
+<script>
+const P1=[
+["The ballet was long, so we had a drink in the {}.","interval"],
+["The robber and his {} were arrested.","accomplice"],
+["Spain and Portugal are friends. They are {}.","allies"],
+["Cats and mice are {}.","enemies"],
+["A {} is a chain that you wear around your neck.","necklace"],
+["The small gold heart on the chain is a {}.","pendant"],
+["A ballet {} often travels to many countries.","troop"],
+["The magic {} fell down and broke into pieces.","vessel"]];
+const BANK=["interval (антракт)","accomplice (сообщник)","allies (союзники)","enemies (враги)","necklace (ожерелье)","pendant (подвеска)","troop (труппа)","vessel (сосуд)"];
+const P2=[
+["He {} me how to catch them. (tell)","told"],
+["I {} you to keep you safe. (leave)","left"],
+["Han {} it to you, didn’t he? (give)","gave"],
+["Yesterday they {} the book. (find)","found"],
+["The man {} with the soldiers. (fight)","fought"],
+["The father {} the book into the fire. (throw)","threw"],
+["The brother {} the book out of the fire. (take)","took"],
+["The girl {} out of the house. (run)","ran"]];
+const P3=[
+["The woman {} after a few minutes.",["died","was died","dead"],0],
+["Ren’s father doesn’t want to see the book in {} hands.",["her","your","their"],0],
+["Are you afraid {} spiders?",["of","from","at"],0],
+["I’m bad {} remembering names.",["at","in","on"],0],
+["They killed almost {} the soldiers.",["all of","of","the"],0],
+["The man started {} the soldiers.",["to fight","to find","finding"],0],
+["She was {} in the fight, and she died.",["injured","enjoyed","injure"],0],
+["Han was very {} when he saw Wren.",["delighted","delightful","delight"],0],
+["You look tired. Why don’t you {}?",["rest","resting","to rest"],0],
+["You {} drink a lot of coffee at night.",["shouldn’t","should","don’t"],0],
+["You should {} more.",["sleep","to sleep","sleeping"],0]];
+const $=s=>document.querySelector(s);
+const norm=s=>(s||"").toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim();
+function sel(id,opts){return `<select id="${id}"><option value="">choose…</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select>`}
+function build(){
+ $("#bank1").innerHTML=BANK.map(b=>`<span>${b}</span>`).join("");
+ const words=[...P1.map(x=>x[1])].sort();
+ $("#q1").innerHTML=P1.map((x,i)=>`<div class="q" id="a1_${i}">${i+1}. ${x[0].replace("{}",sel("s1_"+i,words))}<span class="fb"></span></div>`).join("");
+ $("#q2").innerHTML=P2.map((x,i)=>`<div class="q" id="a2_${i}">${i+1}. ${x[0].replace("{}",`<input type="text" id="s2_${i}" autocomplete="off" autocapitalize="none">`)}<span class="fb"></span></div>`).join("");
+ $("#q3").innerHTML=P3.map((x,i)=>{const o=[...x[1]].sort(()=>Math.random()-.5);return `<div class="q" id="a3_${i}">${i+1}. ${x[0].replace("{}",sel("s3_"+i,o))}<span class="fb"></span></div>`}).join("");
+}
+function mark(id,ok,right,given){const e=$("#"+id);e.className="q "+(ok?"ok":"bad");e.querySelector(".fb").textContent=ok?"✔ Correct!":"✘ Right answer: "+right}
+function finish(){
+ let score=0,total=0,wrong=[];
+ const check=(prefix,data,get,idx)=>data.forEach((x,i)=>{
+  total++;const given=get(i),right=idx?x[1][x[2]]:x[1];
+  const ok=norm(given)===norm(right);if(ok)score++;
+  else wrong.push(`${prefix}${i+1}: ${given?given:"(empty)"} → ${right}`);
+  mark("a"+prefix+"_"+i,ok,right);});
+ check("1",P1,i=>$("#s1_"+i).value);
+ check("2",P2,i=>$("#s2_"+i).value);
+ check("3",P3,i=>$("#s3_"+i).value,true);
+ const name=$("#name").value.trim()||"Student";
+ const v=id=>$("#"+id).value.trim()||"—";
+ const msg=`Hi Miss Julia! 👋 Homework from ${name} (17 Dec lesson)\n\n✅ Score: ${score}/${total}\n`+
+ (wrong.length?`\n❌ My mistakes (my answer → correct):\n${wrong.map(w=>"• "+w).join("\n")}\n`:`\n🎉 No mistakes!\n`)+
+ `\n✍️ Part 4\n1. I’m good at ${v("w1")}\n2. I’m good at ${v("w2")}\n3. I’m bad at ${v("w3")}\n4. I’m afraid of ${v("w4")}\n5. Advice: ${v("w5")}\n6. My story: ${v("w6")}\n7. Bonus: ${v("w7")}\n\nThank you! 🙂`;
+ $("#score").textContent=`Your score: ${score} / ${total}`;
+ $("#wa").value=msg;$("#res").hidden=false;$("#copied").textContent="";
+ $("#res").scrollIntoView({behavior:"smooth"});
+}
+async function copy(){
+ const t=$("#wa");let ok=false;
+ try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){}
+ if(!ok){try{t.removeAttribute("readonly");t.focus();t.select();t.setSelectionRange(0,99999);ok=document.execCommand("copy");t.setAttribute("readonly","")}catch(e){}}
+ $("#copied").textContent=ok?"✅ Copied! Now open WhatsApp and paste.":"Press and hold the text above, choose Select all → Copy.";
+}
+$("#fin").onclick=finish;$("#copy").onclick=copy;$("#redo").onclick=()=>{build();$("#res").hidden=true;window.scrollTo({top:0,behavior:"smooth"})};
+build();
+</script>
+</body>
+</html>

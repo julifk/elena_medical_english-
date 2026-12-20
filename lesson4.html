@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 – The heart: taking a history</title>
+<style>
+:root{--ink:#012169;--red:#c8102e;--grey:#5a6482;--soft:#eef1f8;--sans:"Gill Sans","Trebuchet MS",Calibri,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe5f2;color:var(--ink);font:1.05rem/1.55 Georgia,serif}
+main{max-width:860px;margin:0 auto;background:#fff;padding:0 1.5rem 3rem}
+#bar{position:sticky;top:0;z-index:9;background:var(--ink);border-bottom:4px solid var(--red);color:#fff;font-family:var(--sans);padding:.5rem 1.5rem;margin:0 -1.5rem;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;font-size:.9rem}
+#bar a{color:#fff;border:1px solid #fff;border-radius:99px;padding:0 .55rem;text-decoration:none}
+#bar a.on{background:#fff;color:var(--ink)}
+#bar .r{margin-left:auto;display:flex;gap:.4rem;align-items:center}
+button,select,textarea{font:inherit;font-family:var(--sans);color:var(--ink)}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:.2rem .9rem;cursor:pointer;margin:.3rem .3rem 0 0}
+.btn.alt{background:#fff;color:var(--ink)}
+h1,h2{font-family:var(--sans);font-weight:400}
+h1{margin:1.5rem 0 .5rem}
+h2{display:flex;gap:.6rem;align-items:center;margin:2.4rem 0 .4rem;scroll-margin-top:4rem;font-size:1.5rem}
+h2 .n{background:var(--red);color:#fff;padding:0 .5rem;font-size:1rem;font-weight:700}
+h2 .t{margin-left:auto;font-size:.9rem;color:var(--grey)}
+.box{border:1px solid var(--ink);border-top:4px solid var(--red);padding:.4rem 1rem 1rem;margin:1rem 0}
+.box h3{font:700 1rem var(--sans);margin:.5rem 0}
+.ru{color:var(--grey);font-family:var(--sans);font-size:.95rem}
+.sp{border:1px solid var(--ink);background:#fff;border-radius:99px;cursor:pointer;padding:0 .5rem;margin-left:.3rem}
+.q{border-bottom:1px dotted #9aa5c4;padding:.6rem 0}
+.opt,.tok{font-family:var(--sans);border:1px solid var(--ink);background:#fff;border-radius:99px;padding:.15rem .8rem;margin:.2rem .3rem 0 0;cursor:pointer}
+.opt.ok{background:var(--soft);border-width:3px}
+.opt.no{border-style:dashed;border-color:var(--red);color:var(--red)}
+.built{min-height:2.4rem;border-bottom:2px solid var(--ink);margin:.3rem 0}
+.fb{margin-top:.4rem;padding:.3rem .7rem;font:.95rem var(--sans);display:none}
+.fb.ok{display:block;background:var(--soft);border-left:5px solid var(--ink)}
+.fb.no{display:block;border:1px dashed var(--red);border-left:5px dashed var(--red)}
+.dia{display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:1rem;align-items:start}
+@media(max-width:640px){.dia{grid-template-columns:1fr}}
+svg .hs{cursor:pointer}svg .hs circle{fill:var(--red)}svg .hs text{fill:#fff;font:700 13px var(--sans);text-anchor:middle}
+#info{background:var(--soft);padding:.6rem 1rem;font-family:var(--sans);min-height:4.5rem}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.97rem}
+td{border-bottom:1px dotted #9aa5c4;padding:.4rem .3rem;vertical-align:top}
+.card{font-size:1.25rem;background:var(--soft);padding:1rem;border-left:6px solid var(--red);min-height:5.5rem}
+.pt{font-size:1.15rem;border:2px dashed var(--ink);padding:.7rem 1rem;margin:.6rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.4rem .8rem;font-family:var(--sans);align-items:center}
+label.c{display:block;font-family:var(--sans);padding:.15rem 0}
+</style></head><body><main>
+<div id="bar"><b id="sc">0 / 0</b>
+<span id="nav"></span>
+<span class="r"><span id="clk">0:00</span><button class="btn alt" id="go" type="button" style="margin:0">▶ Timer</button>
+<select id="spd" aria-label="Sound speed"><option value=".7">🔊 Slow</option><option value=".85" selected>🔊 Normal</option><option value="1">🔊 Fast</option></select></span></div>
+
+<h1>Lesson 4: The heart – taking a history</h1>
+<div class="box"><p><b>Today:</b> 1 revise · 2 new words (the chest) · 3 heart questions · 4 speak: you are the doctor, then the patient · 5 finish. Press 🔊 to listen (British English).</p>
+<p class="ru">Сегодня: повторяем, учим новые слова по органам грудной клетки, учимся расспрашивать пациента с болью в сердце и много говорим. Кнопка 🔊 — слушать произношение.</p></div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1</span>Revision: last lesson<span class="t">8 min</span></h2>
+<div id="q1"></div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2</span>New words: the chest<span class="t">12 min</span></h2>
+<div class="box"><h3>Click a number. Listen and repeat. <span class="ru">Нажмите на номер, послушайте, повторите.</span></h3>
+<div class="dia"><svg viewBox="0 0 300 330" role="img" aria-label="Chest diagram">
+<circle cx="150" cy="38" r="28" fill="#e9edf6" stroke="#012169" stroke-width="2"/>
+<path d="M105 70 L105 92 Q58 102 55 165 L55 325 H245 L245 165 Q242 102 195 92 L195 70" fill="#e9edf6" stroke="#012169" stroke-width="2"/>
+<rect x="144" y="62" width="12" height="98" rx="6" fill="#8fa5d9"/>
+<path d="M150 158 L116 186 M150 158 L186 186" stroke="#8fa5d9" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M108 160 Q72 182 76 272 Q80 288 112 285 L142 280 Q146 205 140 172 Z" fill="#f2c9c9" stroke="#012169" stroke-width="2"/>
+<path d="M192 160 Q228 182 224 272 Q220 288 188 285 L158 280 Q154 205 160 172 Z" fill="#f2c9c9" stroke="#012169" stroke-width="2"/>
+<path d="M78 212 L140 200 M78 246 L143 238 M222 226 L158 214" stroke="#012169" stroke-width="1.5" fill="none"/>
+<path d="M186 186 L205 196 M196 190 L204 178 M200 194 L212 200 M206 198 L216 190" stroke="#8fa5d9" stroke-width="2.5" fill="none"/>
+<path d="M164 208 C148 186 120 208 150 240 L164 262 L184 240 C210 208 180 186 164 208 Z" fill="#c8102e" opacity=".88"/>
+<path d="M74 292 Q150 240 226 292" stroke="#012169" stroke-width="5" fill="none"/>
+<g class="hs" data-i="0" data-say="windpipe" tabindex="0"><circle cx="150" cy="100" r="12"/><text x="150" y="105">1</text></g>
+<g class="hs" data-i="1" data-say="airways" tabindex="0"><circle cx="128" cy="172" r="12"/><text x="128" y="177">2</text></g>
+<g class="hs" data-i="2" data-say="lung" tabindex="0"><circle cx="100" cy="262" r="12"/><text x="100" y="267">3</text></g>
+<g class="hs" data-i="3" data-say="lobes" tabindex="0"><circle cx="108" cy="224" r="12"/><text x="108" y="229">4</text></g>
+<g class="hs" data-i="4" data-say="heart" tabindex="0"><circle cx="168" cy="230" r="12"/><text x="168" y="235">5</text></g>
+<g class="hs" data-i="5" data-say="bronchioles" tabindex="0"><circle cx="208" cy="226" r="12"/><text x="208" y="231">6</text></g>
+<g class="hs" data-i="6" data-say="diaphragm" tabindex="0"><circle cx="150" cy="276" r="12"/><text x="150" y="281">7</text></g></svg>
+<div id="info"><span class="ru">Нажмите на красный номер.</span></div></div></div>
+<div class="box"><h3>Label the diagram <span class="ru">Подпишите схему</span></h3><div id="lab"></div>
+<button class="btn" id="chk" type="button">Check</button><div id="labfb" class="fb"></div></div>
+<div id="q2"></div>
+<p>Now point and say: <b>"This is the …"</b> <span class="ru">Показываете номер и говорите: This is the heart.</span></p>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3</span>Heart questions<span class="t">12 min</span></h2>
+<div class="box"><table id="qt"></table></div>
+<div class="box"><h3>Four words for the character of pain <span class="ru">Характер боли</span></h3>
+<div class="row" id="ch"></div></div>
+<div id="q3"></div>
+
+<!-- 4A -->
+<h2 id="s4"><span class="n">4</span>Speak A: You are the doctor<span class="t">8 min</span></h2>
+<div class="box"><div class="row"><label>Support: <select id="lvl"><option value="1">Level 1 – key words</option><option value="2">Level 2 – Russian only</option><option value="3">Level 3 – picture only</option></select></label></div>
+<div class="card" id="cue"></div><div id="mod" class="pt" style="display:none"></div>
+<button class="btn alt" id="pv" type="button">← Back</button><button class="btn alt" id="sm" type="button">Show model</button><button class="btn" id="nx" type="button">Next →</button></div>
+
+<!-- 4B -->
+<h2 id="s5"><span class="n">5</span>Speak B: You are the patient<span class="t">7 min</span></h2>
+<div class="box"><div id="pb" class="row"></div>
+<div class="pt" id="ptxt"></div>
+<button class="btn" id="pl" type="button">🔊 Listen</button><button class="btn alt" id="ph" type="button">Hide text</button><button class="btn alt" id="pr" type="button">🎲 Random patient</button>
+<p class="ru">1) Прочитайте вслух. 2) Скройте текст и расскажите по памяти. 3) Отвечайте на вопросы преподавателя как этот пациент.</p></div>
+
+<!-- 4C -->
+<h2 id="s6"><span class="n">6</span>Speak C: Role-play<span class="t">9 min</span></h2>
+<div class="box"><h3>Patient cards <span class="ru">Карточки пациентов для role-play</span></h3><p><b>Case 1:</b> Mr Ivanov, 58. Боль посередине груди, отдаёт в левую руку и челюсть, 10 минут, при подъёме по лестнице, давящая, проходит в покое. Проходит 200 м, поднимается на 1 этаж, одышка при ходьбе есть.<br>
+<b>Case 2:</b> Mrs Petrova, 62. Слева, острая/колющая, никуда не отдаёт, несколько секунд, при вдохе, с нагрузкой не связана. Проходит 2 км, поднимается на 4 этажа, одышки нет.</p></div>
+<div class="box"><h3>Doctor's checklist <span class="ru">Отмечайте вопросы, которые задали</span></h3><div id="cl"></div></div>
+<div class="box"><h3>Present the patient to a colleague <span class="ru">Расскажите о пациенте коллеге</span></h3>
+<div class="pt">I have a ___-year-old man / woman with chest pain.<br>The pain is in ___ and it is ___ pain.<br>It goes into ___. It lasts ___.<br>It comes on when ___.<br>He / She can walk ___ and climb ___.<br>He / She gets / doesn't get short of breath.</div>
+<button class="btn alt" id="mdl" type="button">Show model</button>
+<div id="mdt" class="pt" style="display:none"></div></div>
+
+<!-- 5 -->
+<h2 id="s7"><span class="n">7</span>Finish<span class="t">4 min</span></h2>
+<div class="box"><h3>I can… <span class="ru">Я умею</span></h3>
+<label class="c"><input type="checkbox"> name the parts of the chest: windpipe, lungs, heart, diaphragm</label>
+<label class="c"><input type="checkbox"> ask about pain: where, how long, what kind</label>
+<label class="c"><input type="checkbox"> ask how far a patient can walk and climb</label>
+<label class="c"><input type="checkbox"> describe a patient's chest pain to a colleague</label>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(s,e){return (e||document).querySelector(s)};
+var SC={r:0,n:0};
+function score(ok){SC.n++;if(ok)SC.r++;$("#sc").textContent=SC.r+" / "+SC.n}
+/* sound */
+var V=null,OK=!!window.speechSynthesis;
+function pv(){var v=speechSynthesis.getVoices().filter(function(x){return /^en[-_]GB/i.test(x.lang)});V=null;[/natural|online/i,/sonia|libby|ryan|maisie|thomas/i,/google uk/i,/daniel|kate|serena|martha|oliver/i].some(function(r){return v.some(function(x){if(r.test(x.name)){V=x;return true}})});if(!V&&v.length)V=v[0]}
+if(OK){pv();speechSynthesis.onvoiceschanged=pv}
+function say(t){if(!OK||!t)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=+$("#spd").value;if(V)u.voice=V;speechSynthesis.speak(u)}
+function S(t){return '<button type="button" class="sp" data-say="'+t.replace(/"/g,"&quot;")+'" aria-label="Listen">🔊</button>'}
+/* data */
+var W=[["windpipe","/ˈwɪnd·paɪp/","трахея"],["airways","/ˈeə·weɪz/","дыхательные пути, бронхи"],["lung","/lʌŋ/","лёгкое"],["lobes","/ləʊbz/","доли (лёгкого)"],["heart","/hɑːt/","сердце; «r» не читается"],["bronchioles","/ˈbrɒŋ·ki·əʊlz/","бронхиолы; ударение на BRON"],["diaphragm","/ˈdaɪ·ə·fræm/","диафрагма; «g» не читается"]];
+var Q=[
+["Зона боли: локальная или распространённая?","Can you show me where it hurts? Is it in one place, or is it spread out?","show · where · one place · spread out","📍","It's here, in the middle of my chest. / It's spread out across my chest."],
+["Куда отдаёт боль?","Does the pain go anywhere else? Does it go into your arm, neck or jaw?","go anywhere else · arm · neck · jaw","↗️","Yes, it goes into my left arm. / No, it stays here."],
+["Как долго длится?","How long does the pain last?","how long · last","⏱️","It lasts about five minutes. / It lasts a few seconds."],
+["Связана ли с нагрузкой?","Does the pain come on when you exercise or walk fast?","come on · exercise · walk fast","🏃","Yes, it comes on when I walk fast. It goes away when I rest."],
+["Характер боли","What is the pain like? Is it pressing, stabbing, sharp or aching?","what … like · pressing · stabbing · sharp · aching","💢","It's a pressing pain, like a weight on my chest."],
+["Сколько можете пройти по прямой?","How far can you walk on the flat without stopping?","how far · walk · on the flat","🚶","I can walk about two hundred metres."],
+["На какой этаж можете подняться без остановки?","How many floors can you climb without stopping?","how many floors · climb","🪜","I can climb two floors, then I have to stop."],
+["Есть ли одышка при ходьбе?","Do you get short of breath when you walk?","get short of breath · walk","😮‍💨","Yes, a little. / No, only on the stairs."]];
+/* quizzes */
+function mcq(id,items){var root=$("#"+id);items.forEach(function(it,i){var d=document.createElement("div");d.className="q";var h="<div>"+(i+1)+". "+it.q+(it.say?S(it.say):"")+'</div><div class="o">';it.o.forEach(function(o,k){h+='<button type="button" class="opt" data-k="'+k+'">'+o+"</button>"});d.innerHTML=h+'</div><div class="fb"></div>';
+d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b)return;var k=+b.dataset.k,f=$(".fb",d);if(!d._d){d._d=1;score(k==it.a)}
+if(k==it.a){b.className="opt ok";f.className="fb ok";f.innerHTML="✓ "+it.why+(it.say2?S(it.say2):"")}else{b.className="opt no";f.className="fb no";f.innerHTML="✗ Пока не совсем. Попробуйте ещё раз."}});root.appendChild(d)})}
+function build(id,sents){var root=$("#"+id);sents.forEach(function(s,i){var d=document.createElement("div");d.className="q";var w=s.split(" "),pool=w.map(function(x,k){return{w:x,k:k}}).sort(function(){return Math.random()-.5}),bl=[];
+d.innerHTML='<div>Build the question '+(i+1)+' <span class="ru">(нажимайте на слова по порядку)</span></div><div class="built"></div><div class="pl"></div><div class="fb"></div>';
+var B=$(".built",d),P=$(".pl",d),F=$(".fb",d);
+function draw(){B.innerHTML="";P.innerHTML="";bl.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=t.w;b.onclick=function(){pool.push(bl.splice(j,1)[0]);F.className="fb";draw()};B.appendChild(b)});pool.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=t.w;b.onclick=function(){bl.push(pool.splice(j,1)[0]);draw();if(!pool.length)chk()};P.appendChild(b)})}
+function chk(){var t=bl.map(function(x){return x.w}).join(" "),ok=t===s;if(!d._d){d._d=1;score(ok)}
+if(ok){F.className="fb ok";F.innerHTML="✓ "+s+S(s)}else{F.className="fb no";F.innerHTML="✗ Попробуйте ещё раз.";pool=pool.concat(bl);bl=[];setTimeout(draw,900)}}
+draw();root.appendChild(d)})}
+mcq("q1",[
+{q:"Patient: I have ___.",o:["chest pain","a chest pain","chest pains"],a:0,why:"<b>Pain</b> неисчисляемое: <i>chest pain</i>."},
+{q:"The pain comes ___.",o:["and goes","and go","and going"],a:0,why:"<b>The pain comes and goes</b> — то приходит, то уходит."},
+{q:"Listen and choose the word.",say:"cough",o:["cough","calf","cuff"],a:0,why:"<b>Cough</b> — кашель; <i>gh</i> читается как f."},
+{q:"Резкая боль:",o:["a sharp pain","a short pain","a mild pain"],a:0,why:"<b>Sharp pain</b>. <i>Short</i> — «короткий»."}]);
+build("q1",["Does it go anywhere else?","Is the pain there all the time?"]);
+mcq("q2",[
+{q:"Air goes down the ___ to the lungs.",o:["windpipe","diaphragm","heart"],a:0,why:"<b>Windpipe</b> — трахея.",say2:"Air goes down the windpipe to the lungs."},
+{q:"The ___ is a muscle under the lungs. It helps you breathe.",o:["diaphragm","lobes","airways"],a:0,why:"<b>Diaphragm</b> — диафрагма.",say2:"The diaphragm helps you breathe."},
+{q:"The right lung has three ___. The left lung has two.",o:["lobes","hearts","windpipes"],a:0,why:"<b>Lobes</b> — доли лёгкого.",say2:"The right lung has three lobes."},
+{q:"The very small tubes inside the lung are ___.",o:["bronchioles","windpipe","diaphragm"],a:0,why:"<b>Bronchioles</b> — бронхиолы.",say2:"Bronchioles are very small tubes in the lung."},
+{q:"Listen and choose the word.",say:"diaphragm",o:["diaphragm","diagram","dialogue"],a:0,why:"<b>Diaphragm</b> /ˈdaɪəfræm/ — «g» не читается."},
+{q:"Listen and choose the word.",say:"lung",o:["lung","long","lunch"],a:0,why:"<b>Lung</b> /lʌŋ/ — лёгкое."}]);
+mcq("q3",[
+{q:"Как долго длится боль?",o:["How long does the pain last?","How far can you walk?","How many floors can you climb?"],a:0,why:"<b>How long does the pain last?</b>"},
+{q:"Боль давит.",o:["pressing","stabbing","aching"],a:0,why:"<b>Pressing</b> — давящая."},
+{q:"Боль колет.",o:["stabbing","pressing","aching"],a:0,why:"<b>Stabbing</b> — колющая."},
+{q:"Боль ноет.",o:["aching","sharp","pressing"],a:0,why:"<b>Aching</b> — ноющая."},
+{q:"Doctor: How far can you walk on the flat? <br>Patient: …",o:["I can walk about 300 metres.","It lasts ten minutes.","It's a pressing pain."],a:0,why:"Ответ на вопрос о расстоянии: <b>I can walk about 300 metres.</b>"},
+{q:"Doctor: Does the pain go anywhere else? <br>Patient: …",o:["Yes, it goes into my left arm.","Yes, I can climb two floors.","It lasts a few seconds."],a:0,why:"<b>It goes into my left arm.</b>"}]);
+build("q3",["How long does the pain last?","How far can you walk on the flat without stopping?","How many floors can you climb without stopping?","Do you get short of breath when you walk?"]);
+/* diagram */
+document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(!b)return;say(b.getAttribute("data-say"));if(b.dataset.i!=null){var w=W[+b.dataset.i];$("#info").innerHTML="<b style='font-size:1.4rem'>"+(+b.dataset.i+1)+". "+w[0]+"</b> "+S(w[0])+"<br>"+w[1]+"<br><span class='ru'>"+w[2]+"</span>"}});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList.contains("hs"))e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))});
+var names=W.map(function(w){return w[0]}).slice().sort(),lh="";
+W.forEach(function(w,i){lh+='<div class="row" style="margin:.3rem 0"><b>'+(i+1)+'</b><select data-i="'+i+'"><option value="">— choose —</option>'+names.map(function(n){return"<option>"+n+"</option>"}).join("")+'</select><span class="mk"></span></div>'});
+$("#lab").innerHTML=lh;var labDone=0;
+$("#chk").onclick=function(){var r=0;[].forEach.call(document.querySelectorAll("#lab select"),function(s){var ok=s.value===W[+s.dataset.i][0];if(ok)r++;s.nextSibling.textContent=s.value?(ok?"✓":"✗"):""});if(!labDone){labDone=1;SC.n+=7;SC.r+=r;score(0);SC.n--}
+var f=$("#labfb");f.className="fb "+(r==7?"ok":"no");f.textContent=r==7?"✓ Excellent! 7 / 7. Теперь скажите каждое слово вслух.":"✗ "+r+" / 7. Исправьте ✗ и нажмите Check ещё раз."};
+/* questions table */
+$("#qt").innerHTML=Q.map(function(q,i){return"<tr><td><b>"+(i+1)+"</b></td><td><span class='ru'>"+q[0]+"</span><br><b>"+q[1]+"</b>"+S(q[1])+"</td><td><i>"+q[4]+"</i>"+S(q[4].split(" / ")[0])+"</td></tr>"}).join("");
+$("#ch").innerHTML=[["pressing","давит"],["stabbing","колет"],["sharp","режет"],["aching","ноет"]].map(function(c){return"<span><b>"+c[0]+"</b> <span class='ru'>"+c[1]+"</span>"+S("a "+c[0]+" pain")+"</span>"}).join("");
+/* Speak A */
+var ci=0,sh=0;
+function cue(){var l=$("#lvl").value,q=Q[ci],h="<small class='ru'>Question "+(ci+1)+" / 8 · Ask the patient:</small><br>";h+=l==1?"<b>"+q[2]+"</b>":l==2?"<b>"+q[0]+"</b>":"<b style='font-size:2.2rem'>"+q[3]+"</b>";$("#cue").innerHTML=h;$("#mod").style.display=sh?"block":"none";$("#mod").innerHTML=q[1]+S(q[1])}
+$("#lvl").onchange=function(){sh=0;cue()};
+$("#nx").onclick=function(){ci=(ci+1)%8;sh=0;cue()};
+$("#pv").onclick=function(){ci=(ci+7)%8;sh=0;cue()};
+$("#sm").onclick=function(){sh=!sh;cue();if(sh)say(Q[ci][1])};
+cue();
+/* Speak B */
+var PB=[["Where is the pain?",["in the middle of my chest","on the left side of my chest","behind my breastbone"]],["Does it spread?",["goes into my left arm","goes into my neck","goes into my jaw","stays in one place"]],["How long?",["about two minutes","about five minutes","about twenty minutes"]],["What kind?",["a pressing pain","a stabbing pain","a sharp pain","an aching pain"]],["When?",["when I walk fast","when I climb the stairs","when I am stressed","at rest, at night"]],["Walk?",["100 metres","300 metres","one kilometre"]],["Floors?",["one floor","two floors","four floors"]],["Breath?",["I get short of breath when I walk.","I don't get short of breath."]]];
+$("#pb").innerHTML=PB.map(function(p,i){return"<label>"+p[0]+" <select data-p='"+i+"'>"+p[1].map(function(o){return"<option>"+o+"</option>"}).join("")+"</select></label>"}).join("");
+var hid=0;
+function ptxt(){var v=[].map.call(document.querySelectorAll("#pb select"),function(s){return s.value});window._pt="The pain is "+v[0]+". It "+v[1]+". It lasts "+v[2]+". It is "+v[3]+". It comes on "+v[4]+". I can walk about "+v[5]+" on the flat and climb "+v[6]+" without stopping. "+v[7];$("#ptxt").textContent=hid?"…":window._pt;$("#ph").textContent=hid?"Show text":"Hide text"}
+$("#pb").onchange=ptxt;
+$("#pl").onclick=function(){say(window._pt)};
+$("#ph").onclick=function(){hid=!hid;ptxt()};
+$("#pr").onclick=function(){[].forEach.call(document.querySelectorAll("#pb select"),function(s){s.selectedIndex=Math.floor(Math.random()*s.options.length)});ptxt()};
+ptxt();
+/* Role-play */
+$("#cl").innerHTML=Q.map(function(q,i){return"<label class='c'><input type='checkbox'> "+(i+1)+". <span class='ru'>"+q[0]+"</span></label>"}).join("");
+var M="I have a 58-year-old man with chest pain. The pain is in the middle of his chest and it is a pressing pain. It goes into his left arm and his jaw. It lasts about ten minutes. It comes on when he climbs stairs, and it goes away when he rests. He can walk about 200 metres on the flat and climb one floor. He gets short of breath when he walks.";
+$("#mdl").onclick=function(){var m=$("#mdt");m.style.display="block";m.innerHTML=M+S(M);say(M)};
+/* nav, timer, teacher */
+var ST=[["s1","1 Revise",8],["s2","2 Words",12],["s3","3 Questions",12],["s4","4 Doctor",8],["s5","5 Patient",7],["s6","6 Role-play",9],["s7","7 Finish",4]];
+$("#nav").innerHTML=ST.map(function(s){return'<a href="#'+s[0]+'" id="n'+s[0]+'">'+s[1]+" · "+s[2]+"′</a>"}).join(" ");
+var t0=0,tt=null,sec=0;
+$("#go").onclick=function(){if(tt){clearInterval(tt);tt=null;$("#go").textContent="▶ Timer";return}
+tt=setInterval(function(){sec++;var m=Math.floor(sec/60);$("#clk").textContent=m+":"+("0"+sec%60).slice(-2);var c=0,k=0;ST.forEach(function(s,i){c+=s[2];if(m>=c-s[2]&&m<c)k=i});ST.forEach(function(s,i){$("#n"+s[0]).className=i==k?"on":""})},1000);$("#go").textContent="⏸ Pause"};
+
+})();
+</script></body></html>

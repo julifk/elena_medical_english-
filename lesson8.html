@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8 – Functions of the body: eating, senses, breathing</title>
+<style>
+:root{--ink:#012169;--red:#c8102e;--grey:#5a6482;--soft:#eef1f8;--sans:"Gill Sans","Trebuchet MS",Calibri,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe5f2;color:var(--ink);font:1.05rem/1.55 Georgia,serif}
+main{max-width:860px;margin:0 auto;background:#fff;padding:0 1.5rem 3rem}
+#bar{position:sticky;top:0;z-index:9;background:var(--ink);border-bottom:4px solid var(--red);color:#fff;font-family:var(--sans);padding:.5rem 1.5rem;margin:0 -1.5rem;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;font-size:.9rem}
+#bar a{color:#fff;border:1px solid #fff;border-radius:99px;padding:0 .55rem;text-decoration:none}
+#bar a.on{background:#fff;color:var(--ink)}
+#bar .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+button,select,textarea{font:inherit;font-family:var(--sans);color:var(--ink)}
+select{border:1px solid var(--ink);background:#fff;padding:.1rem .3rem}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:.2rem .9rem;cursor:pointer;margin:.3rem .3rem 0 0}
+.btn.alt{background:#fff;color:var(--ink)}
+h1,h2{font-family:var(--sans);font-weight:400}
+h1{margin:1.5rem 0 .5rem}
+h2{display:flex;gap:.6rem;align-items:center;margin:2.4rem 0 .4rem;scroll-margin-top:4rem;font-size:1.5rem}
+h2 .n{background:var(--red);color:#fff;padding:0 .5rem;font-size:1rem;font-weight:700}
+h2 .t{margin-left:auto;font-size:.9rem;color:var(--grey)}
+.box{border:1px solid var(--ink);border-top:4px solid var(--red);padding:.4rem 1rem 1rem;margin:1rem 0}
+.box h3{font:700 1rem var(--sans);margin:.5rem 0}
+.ru{color:var(--grey);font-family:var(--sans);font-size:.95rem}
+.sp{border:1px solid var(--ink);background:#fff;border-radius:99px;cursor:pointer;padding:0 .5rem;margin-left:.3rem}
+.q{border-bottom:1px dotted #9aa5c4;padding:.6rem 0}
+.opt,.tok{font-family:var(--sans);border:1px solid var(--ink);background:#fff;border-radius:99px;padding:.15rem .8rem;margin:.2rem .3rem 0 0;cursor:pointer}
+.opt.ok{background:var(--soft);border-width:3px}
+.opt.no{border-style:dashed;border-color:var(--red);color:var(--red)}
+.built{min-height:2.4rem;border-bottom:2px solid var(--ink);margin:.3rem 0}
+.fb{margin-top:.4rem;padding:.3rem .7rem;font:.95rem var(--sans);display:none}
+.fb.ok{display:block;background:var(--soft);border-left:5px solid var(--ink)}
+.fb.no{display:block;border:1px dashed var(--red);border-left:5px dashed var(--red)}
+.dia{display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:1rem;align-items:start}
+@media(max-width:640px){.dia{grid-template-columns:1fr}}
+svg .hs{cursor:pointer}svg .hs circle{fill:var(--red)}svg .hs text{fill:#fff;font:700 13px var(--sans);text-anchor:middle}
+#info{background:var(--soft);padding:.6rem 1rem;font-family:var(--sans);min-height:4.5rem}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.97rem}
+td,th{border-bottom:1px dotted #9aa5c4;padding:.4rem .3rem;vertical-align:top;text-align:left}
+th{border-bottom:2px solid var(--ink)}
+.card{font-size:1.25rem;background:var(--soft);padding:1rem;border-left:6px solid var(--red);min-height:5.5rem}
+.pt{font-size:1.15rem;border:2px dashed var(--ink);padding:.7rem 1rem;margin:.6rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.4rem .8rem;font-family:var(--sans);align-items:center}
+label.c{display:block;font-family:var(--sans);padding:.15rem 0}
+.ln{padding:.3rem 0;font-family:var(--sans)}
+.ln.blur{cursor:pointer}.ln.blur .tx{display:none}.ln .hint{display:none}.ln.blur .hint{display:block}
+.hl{background:var(--soft);border-left:5px solid var(--red);padding:.3rem .6rem}
+#nosnd{display:none}
+.ns .sp,.ns .lis,.mute .sp,.mute .lis{display:none}
+@media print{body{background:#fff}#bar{position:static}main{max-width:none}.btn,.sp{display:none}}
+</style>
+<style>
+/* large print + in-page menus (visible when the screen is shared) */
+html{font-size:21px}
+#bar{font-size:.72rem}
+.btn{padding:.35rem 1.1rem;font-size:1rem}
+.opt,.tok{font-size:1.05rem;padding:.3rem 1rem}
+.sp{font-size:1rem;padding:.05rem .6rem}
+h2{font-size:1.7rem}
+.dd{position:relative;display:inline-block;margin:0 .15rem}
+.ddb{font:inherit;font-family:var(--sans);border:2px solid var(--ink);background:var(--soft);padding:.05rem .8rem;border-radius:8px;cursor:pointer;min-width:5.5rem;text-align:left}
+.ddb:after{content:" ▾"}
+.ddl{display:none;position:absolute;left:0;top:100%;z-index:20;background:#fff;border:2px solid var(--ink);box-shadow:0 4px 14px rgba(1,33,105,.35);min-width:100%}
+.dd.open .ddl{display:block}
+.ddl button{display:block;width:100%;text-align:left;font:inherit;font-family:var(--sans);background:#fff;border:0;border-bottom:1px dotted #9aa5c4;padding:.4rem 1rem;cursor:pointer;white-space:nowrap}
+.ddl button:hover{background:var(--soft)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.7rem;margin:.6rem 0}
+.st{border:1px solid var(--ink);border-top:4px solid var(--red);padding:.5rem .9rem;background:#fff;cursor:pointer;font-size:1.1rem}
+.st .k{font:700 .9rem var(--sans);color:var(--red)}
+.big{font-size:1.5rem}
+</style></head><body><main>
+<div id="bar"><b id="sc">0 / 0</b>
+<span id="nav"></span>
+<span class="r"><span id="clk">0:00</span><button class="btn alt" id="go" type="button" style="margin:0">▶ Timer</button>
+<button class="btn alt" id="aa" type="button" style="margin:0" aria-label="Smaller text">A−</button><button class="btn alt" id="ab" type="button" style="margin:0" aria-label="Bigger text">A+</button>
+<button class="btn alt" id="snb" type="button" style="margin:0">🔊 British sound: ON</button>
+<span id="spd"><button class="btn alt" type="button" data-r=".7" style="margin:0">Slow</button> <button class="btn" type="button" data-r=".85" style="margin:0">Normal</button> <button class="btn alt" type="button" data-r="1" style="margin:0">Fast</button></span></span></div>
+
+
+<h1>Lesson 8: Functions of the body – eating, senses, breathing</h1>
+<div class="box"><p><b>Today (60 min):</b> 1 lead-in (2) · 2 new words in context (12) · 3 reading (7) · 4 practice (7) · 5 listening (8) · 6 dialogues (10) · 7 speaking (10) · 8 mistakes (2) · 9 finish (2). Press 🔊 to listen (British English). A− and A+ change the text size.</p>
+<p class="ru">Сегодня одна тема: как расспросить пациента про еду, органы чувств и дыхание. Все слова — внутри сценок и диалогов. Звук лучше всего работает в Chrome или Edge на компьютере.</p>
+<p class="ru" id="nosnd">⚠ В этом браузере нет звука, поэтому кнопки звука и упражнения на слух скрыты. Откройте страницу в Chrome или Edge.</p></div>
+
+<h2 id="s2"><span class="n">2</span>Lead-in: food and senses<span class="t">2 min</span></h2>
+<div class="box"><h3>Talk about it <span class="ru">Ответьте вслух двумя-тремя предложениями. Используйте начало фразы</span></h3>
+<table id="li"></table>
+<p class="ru">Правильного ответа нет. Главное — сказать целое предложение.</p></div>
+
+<h2 id="s3"><span class="n">3</span>New words in context<span class="t">12 min</span></h2>
+<div class="box"><h3>A · A patient who can’t eat <span class="ru">Прочитайте, нажмите 🔊, потом ответьте на вопросы вслух</span></h3><div id="scA"></div></div>
+<div class="box"><h3>B · The senses <span class="ru">Пять органов чувств внутри консультации</span></h3><div id="scB"></div>
+<p class="ru"><b>Запомните:</b> <i>sense of</i> нужно для запаха и вкуса (smell, taste), но не для зрения и слуха: <i>What is your hearing like?</i></p></div>
+<div class="box"><h3>C · Breathing, urine, sweating <span class="ru">Дыхание, мочеиспускание, потливость</span></h3><div id="scC"></div>
+<p class="ru"><b>Произношение:</b> <i>breath</i> /breθ/ — существительное (вдох), <i>breathe</i> /briːð/ — глагол. <i>Take a deep <b>breath</b></i>, но <i>please <b>breathe</b> out</i>.</p></div>
+<div class="box"><h3>Question machine <span class="ru">Выберите слова в меню и скажите вопрос вслух</span></h3>
+<div class="pt big">Do you have any <span id="pd1"></span> <span id="pd2"></span>?</div>
+<button class="btn" id="pdl" type="button">🔊 Listen</button>
+<p class="ru">Trouble, difficulty, problems — все три слова подходят. После них глагол с <b>-ing</b>: <i>trouble swallowing</i>, не <i>trouble to swallow</i>.</p></div>
+
+<h2 id="s4"><span class="n">4</span>Reading: a bad evening<span class="t">7 min</span></h2>
+<div class="box"><p class="ru">1) Послушайте 🔊 и прочитайте вслух. 2) Расставьте события по порядку. 3) Ответьте на вопросы. 4) Поговорите.</p><div id="rt"></div>
+<details><summary class="ru">Show Russian: слова из текста</summary><table id="rg"></table></details></div>
+<div class="box"><h3>Put the story in order <span class="ru">Нажимайте на события по порядку</span></h3><div id="ord"></div></div>
+<div id="q4"></div>
+<div class="box"><h3>Talk about it <span class="ru">Ответьте вслух полным предложением. Потом посмотрите пример</span></h3><div id="rq"></div></div>
+
+<h2 id="s5"><span class="n">5</span>Practice: puzzle, choose, build<span class="t">7 min</span></h2>
+<div class="box"><h3>Say the terms <span class="ru">Британское произношение: нажмите 🔊, повторите</span></h3>
+<div class="row"><span><b>dysphagia</b> /dɪsˈfeɪ·dʒə/ <button type="button" class="sp" data-say="dysphagia">🔊</button></span><span><b>dysphasia</b> /dɪsˈfeɪ·ziə/ <button type="button" class="sp" data-say="dysphasia">🔊</button></span><span><b>dysphonia</b> /dɪsˈfəʊ·niə/ <button type="button" class="sp" data-say="dysphonia">🔊</button></span><span><b>dysuria</b> /dɪsˈjʊə·riə/ <button type="button" class="sp" data-say="dysuria">🔊</button></span><span><b>diplopia</b> /dɪˈpləʊ·piə/ <button type="button" class="sp" data-say="diplopia">🔊</button></span><span><b>dyspnoea</b> /dɪspˈniː·ə/ <button type="button" class="sp" data-say="dyspnoea">🔊</button></span></div></div>
+<div class="box"><h3>Doctor’s puzzle <span class="ru">Какой вопрос подходит к симптому?</span></h3></div>
+<div id="q5a"></div>
+<div class="box"><h3>Choose the word <span class="ru">Выберите правильное слово</span></h3></div>
+<div id="q5b"></div>
+
+<h2 id="s6"><span class="n">6</span>Listening: listen for details<span class="t">8 min</span></h2>
+<div class="box"><p class="ru">Нажмите 🔊 и слушайте: фразы длиннее, ответ в деталях. Слушайте сколько нужно раз, потом нажмите на ответ.</p></div>
+<div id="q6"></div>
+
+<h2 id="s7"><span class="n">7</span>Dialogues with support<span class="t">10 min</span></h2>
+<div class="box"><p class="ru">1) Нажмите на пропуск и выберите слово в меню. 2) Нажмите Check. 3) Прочитайте диалог по ролям и поменяйтесь. 4) Скройте реплики врача (потом пациента) и говорите по памяти.</p></div>
+<h3 style="font-family:var(--sans)">Dialogue A: trouble eating</h3><div id="da"></div>
+<h3 style="font-family:var(--sans)">Dialogue B: the senses</h3><div id="db"></div>
+
+<h2 id="s8"><span class="n">8</span>Speaking<span class="t">10 min</span></h2>
+<div class="box"><p>Three rounds: from a lot of help to no help. <span class="ru">Три раунда: от подсказок к самостоятельной речи.</span></p></div>
+<div class="box"><h3>Round 1 · Ask the patient <span class="ru">3 min · задайте вопрос пациенту</span></h3>
+<div class="row"><span class="ru">Support:</span><span id="lvl" data-v="1"></span></div>
+<div class="card" id="cue"></div><div id="mod" class="pt" style="display:none"></div>
+<button class="btn alt" id="pv" type="button">← Back</button><button class="btn alt" id="sm" type="button">Show model</button><button class="btn" id="nx" type="button">Next →</button></div>
+<div class="box"><h3>Round 2 · Role-play <span class="ru">4 min · врач ↔ пациент, потом поменяйтесь</span></h3>
+<div class="row"><span class="ru">Support:</span><span id="sl" data-v="1"></span></div>
+<div class="card" id="sit"></div>
+<button class="btn alt" id="sb" type="button">← Back</button><button class="btn alt" id="sw" type="button">🔁 Swap roles</button><button class="btn alt" id="sr" type="button">🎲 Random</button><button class="btn" id="sn" type="button">Next →</button></div>
+<div class="box"><h3>Round 3 · Over to you: diabetes <span class="ru">3 min · вы думаете, что у пациента может быть диабет. Придумайте пять вопросов</span></h3>
+<div class="pt big">1. ___ ?<br>2. ___ ?<br>3. ___ ?<br>4. ___ ?<br>5. ___ ?</div>
+<p class="ru">Используйте шаблоны из этого урока: <i>Do you have any trouble / pain / problems …?</i> · <i>Is your … normal?</i> · <i>Have you noticed any …?</i> · <i>Do you … more than usual?</i></p>
+<button class="btn alt" id="mdl" type="button">Show ideas</button><div id="mdt" class="pt" style="display:none"></div>
+<label class="c"><input type="checkbox"> I asked five questions.</label><label class="c"><input type="checkbox"> I used three different patterns.</label><label class="c"><input type="checkbox"> I asked about my own patient too.</label></div>
+
+<h2 id="s9"><span class="n">9</span>Grammar traps<span class="t">2 min</span></h2>
+<div class="box"><p class="ru">Это ошибки с прошлых уроков. Они могут появиться и в сегодняшних вопросах.</p><table id="tr"><tr><th>Watch out</th><th>Correct</th><th>Tip</th></tr></table></div>
+<div class="box"><h3>Say it right <span class="ru">Прочитайте ошибочное предложение и скажите правильное вслух</span></h3>
+<div class="card" id="dr"></div>
+<button class="btn alt" id="drb" type="button">← Back</button><button class="btn alt" id="drs" type="button">Show answer</button><button class="btn" id="drn" type="button">Next →</button></div>
+
+<h2 id="s10"><span class="n">10</span>Finish<span class="t">2 min</span></h2>
+<div class="box"><h3>I can… <span class="ru">Я умею</span></h3>
+<label class="c"><input type="checkbox"> ask about eating: appetite, chewing, swallowing, nausea</label>
+<label class="c"><input type="checkbox"> ask about the five senses and about numbness</label>
+<label class="c"><input type="checkbox"> ask about passing urine and passing stools</label>
+<label class="c"><input type="checkbox"> ask five questions to investigate a symptom</label></div>
+<div class="box"><h3>Focus for next lesson <span class="ru">На что обратить внимание</span></h3>
+<label class="c"><input type="checkbox"> <b>Do you have any trouble swallowing?</b> — trouble / difficulty / problems + -ing</label>
+<label class="c"><input type="checkbox"> <b>breath</b> /breθ/ (noun) · <b>breathe</b> /briːð/ (verb)</label>
+<label class="c"><input type="checkbox"> <b>pass urine · pass stools</b></label>
+<label class="c"><input type="checkbox"> <b>Is your ___ normal?</b> · <b>What is your ___ like?</b></label></div>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(s,e){return (e||document).querySelector(s)};
+var rand=function(){return Math.random()-.5};
+var SC={r:0,n:0};
+function upd(){$("#sc").textContent=SC.r+" / "+SC.n}
+function score(ok){SC.n++;if(ok)SC.r++;upd()}
+/* sound */
+var V=null,OK=!!window.speechSynthesis,snd=true,RATE=.85;
+function pv(){var v=speechSynthesis.getVoices().filter(function(x){return /^en[-_]GB/i.test(x.lang)});V=null;[/natural|online/i,/sonia|libby|ryan|maisie|thomas/i,/google uk/i,/daniel|kate|serena|martha|oliver/i].some(function(r){return v.some(function(x){if(r.test(x.name)){V=x;return true}})});if(!V&&v.length)V=v[0]}
+if(OK){pv();speechSynthesis.onvoiceschanged=pv}else{document.body.classList.add("ns");$("#nosnd").style.display="block";$("#snb").style.display="none";$("#spd").style.display="none"}
+var PR=[[/nauseous/gi,"nor-zee-us"],[/dysphagia/gi,"dis-fay-ja"],[/diplopia/gi,"dih-ploe-pee-uh"],[/dysuria/gi,"dis-yoor-ee-uh"],[/dysphasia/gi,"dis-fay-zee-uh"],[/dyspnoea/gi,"disp-nee-uh"],[/dysphonia/gi,"dis-foe-nee-uh"]];function pr(t){PR.forEach(function(r){t=t.replace(r[0],r[1])});return t}
+function say(t){if(!OK||!snd||!t)return;t=pr(t);speechSynthesis.cancel();t.split(/(?<=[.?!])\s+/).forEach(function(p){if(!p)return;var u=new SpeechSynthesisUtterance(p);u.lang="en-GB";u.rate=RATE;if(V)u.voice=V;speechSynthesis.speak(u)})}
+function S(t){return '<button type="button" class="sp" data-say="'+t.replace(/"/g,"&quot;")+'" aria-label="Listen">🔊</button>'}
+$("#snb").onclick=function(){snd=!snd;if(!snd&&OK)speechSynthesis.cancel();this.textContent="🔊 British sound: "+(snd?"ON":"OFF");document.body.classList.toggle("mute",!snd)};
+$("#spd").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;RATE=+b.dataset.r;[].forEach.call($("#spd").querySelectorAll("button"),function(x){x.className=x===b?"btn":"btn alt"})});
+var sz=21;$("#aa").onclick=function(){sz=Math.max(16,sz-2);document.documentElement.style.fontSize=sz+"px"};$("#ab").onclick=function(){sz=Math.min(34,sz+2);document.documentElement.style.fontSize=sz+"px"};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(b)say(b.getAttribute("data-say"))});
+/* in-page drop-down menus (visible when the screen is shared) */
+function DD(opts,txt){return '<span class="dd"><button type="button" class="ddb" data-v="">'+(txt||"…")+'</button><span class="ddl">'+opts.map(function(o){return '<button type="button" data-o="'+o+'">'+o+'</button>'}).join("")+'</span></span>'}
+document.addEventListener("click",function(e){var b=e.target.closest(".ddb"),o=e.target.closest(".ddl button");
+[].forEach.call(document.querySelectorAll(".dd.open"),function(d){if(!b||d!==b.parentNode)d.classList.remove("open")});
+if(b){b.parentNode.classList.toggle("open");return}
+if(o){var d=o.closest(".dd"),bt=$(".ddb",d);bt.textContent=o.dataset.o;bt.dataset.v=o.dataset.o;d.classList.remove("open");d.dispatchEvent(new CustomEvent("ddchange",{bubbles:true}))}});
+/* segmented buttons */
+function seg(id,labels,cb){var r=$("#"+id);function draw(){r.innerHTML=labels.map(function(l,i){return '<button type="button" class="btn'+(+r.dataset.v===i+1?"":" alt")+'" data-i="'+(i+1)+'">'+l+'</button>'}).join("")}
+r.onclick=function(e){var b=e.target.closest("button");if(!b)return;r.dataset.v=b.dataset.i;draw();cb()};draw()}
+/* helpers */
+function mcq(id,items){var root=$("#"+id);items.forEach(function(it,i){var d=document.createElement("div");d.className="q"+(it.lis?" lis":"");
+var ord=it.o.map(function(_,k){return k}).sort(rand),h="<div>"+(i+1)+". "+it.q+(it.say?S(it.say):"")+"</div><div>";
+ord.forEach(function(k){h+='<button type="button" class="opt" data-k="'+k+'">'+it.o[k]+"</button>"});
+d.innerHTML=h+'</div><div class="fb"></div>';
+d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b)return;var k=+b.dataset.k,f=$(".fb",d);if(!d._d){d._d=1;score(k==it.a)}
+if(k==it.a){b.className="opt ok";f.className="fb ok";f.innerHTML="✓ "+it.why+(it.say2?S(it.say2):"")}else{b.className="opt no";f.className="fb no";f.innerHTML="✗ "+(it.w||"Пока не совсем. Попробуйте ещё раз.")}});root.appendChild(d)})}
+function build(id,sents){var root=$("#"+id);sents.forEach(function(s,i){var d=document.createElement("div");d.className="q";var w=s.split(" "),pool=w.map(function(x,k){return{w:x,k:k}}).sort(rand),bl=[];
+d.innerHTML='<div>Build the sentence '+(i+1)+' <span class="ru">(нажимайте на слова по порядку)</span></div><div class="built"></div><div class="pl"></div><div class="fb"></div>';
+var B=$(".built",d),P=$(".pl",d),F=$(".fb",d);
+function draw(){B.innerHTML="";P.innerHTML="";bl.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=t.w;b.onclick=function(){pool.push(bl.splice(j,1)[0]);F.className="fb";draw()};B.appendChild(b)});pool.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=t.w;b.onclick=function(){bl.push(pool.splice(j,1)[0]);draw();if(!pool.length)chk()};P.appendChild(b)})}
+function chk(){var t=bl.map(function(x){return x.w}).join(" "),ok=t===s;if(!d._d){d._d=1;score(ok)}
+if(ok){F.className="fb ok";F.innerHTML="✓ "+s+S(s)}else{F.className="fb no";F.innerHTML="✗ Попробуйте ещё раз.";pool=pool.concat(bl);bl=[];setTimeout(draw,900)}}
+draw();root.appendChild(d)})}
+function order(id,steps){var root=$("#"+id),pool=steps.map(function(x,k){return{w:x,k:k}}).sort(rand),bl=[],done=0;
+root.innerHTML='<div class="built"></div><div class="pl"></div><div class="fb"></div>';var B=$(".built",root),P=$(".pl",root),F=$(".fb",root);
+function draw(){B.innerHTML="";P.innerHTML="";bl.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=(j+1)+". "+t.w;b.onclick=function(){pool.push(bl.splice(j,1)[0]);F.className="fb";draw()};B.appendChild(b);B.appendChild(document.createElement("br"))});pool.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=t.w;b.onclick=function(){bl.push(pool.splice(j,1)[0]);draw();if(!pool.length)chk()};P.appendChild(b);P.appendChild(document.createElement("br"))})}
+function chk(){var ok=bl.every(function(t,i){return t.k===i});if(!done){done=1;score(ok)}
+if(ok){F.className="fb ok";F.innerHTML="✓ Excellent! Теперь расскажите историю своими словами."}else{F.className="fb no";F.innerHTML="✗ Не совсем. Подумайте, что происходит сначала, и попробуйте ещё раз.";pool=pool.concat(bl);bl=[];setTimeout(draw,1200)}}
+draw()}
+function gd(id,lines,exps){var root=$("#"+id),g=0,gaps=[],txt=[],done=0;
+var html=lines.map(function(l){var t=l[1].replace(/\[([^\]]+)\]/g,function(m,a){var o=a.split("|");gaps.push(o[0]);o=o.slice().sort(rand);g++;return DD(o)+"<span class='mk'></span>"});
+txt.push(l[1].replace(/\[([^|\]]+)(?:\|[^\]]*)?\]/g,"$1"));
+return '<div class="ln" data-r="'+l[0]+'"><b>'+l[0]+':</b> <span class="tx">'+t+"</span>"+(l[2]?'<span class="hint ru">✎ Переведите на английский: '+l[2]+"</span>":"")+"</div>"}).join("");
+var full=txt.join(" ");
+root.innerHTML='<div class="box">'+html+'<button type="button" class="btn k">Check</button><button type="button" class="btn alt l">🔊 Listen to the whole dialogue</button><br><span class="ru">Скрыть:</span> <button type="button" class="btn alt" data-h="all">Show all</button><button type="button" class="btn alt" data-h="Doctor">Hide Doctor</button><button type="button" class="btn alt" data-h="Patient">Hide Patient</button><div class="fb"></div></div>';
+var F=$(".fb",root);
+$(".k",root).onclick=function(){var dds=[].slice.call(root.querySelectorAll(".dd")),r=0,bad=[];
+if(dds.some(function(d){return !$(".ddb",d).dataset.v})){F.className="fb no";F.textContent="Заполните все пропуски и нажмите Check ещё раз.";return}
+dds.forEach(function(d,i){var ok=$(".ddb",d).dataset.v===gaps[i];if(ok)r++;else bad.push(i);d.nextSibling.textContent=ok?" ✓":" ✗"});
+if(!done){done=1;SC.n+=gaps.length;SC.r+=r;upd()}
+if(!bad.length){F.className="fb ok";F.innerHTML="✓ "+r+" / "+gaps.length+". Excellent! Теперь прочитайте диалог по ролям и поменяйтесь."}
+else{F.className="fb no";F.innerHTML="✗ "+r+" / "+gaps.length+". Исправьте ✗ и нажмите Check ещё раз:<br>"+bad.map(function(i){return"• "+exps[i]}).join("<br>")}};
+$(".l",root).onclick=function(){say(full)};
+root.addEventListener("click",function(e){var h=e.target.closest("[data-h]");if(h){var m=h.dataset.h;[].forEach.call(root.querySelectorAll(".ln"),function(x){x.classList.toggle("blur",m!=="all"&&x.dataset.r===m)});return}
+var ln=e.target.closest(".ln.blur");if(ln&&!e.target.closest(".dd"))ln.classList.remove("blur")})}
+/* data */
+var W={
+"hungry":["/ˈhʌŋ·ɡri/","голодный","I’m hungry."],
+"appetite":["/ˈæp·ɪ·taɪt/","аппетит","I have no appetite."],
+"bite":["/baɪt/","кусок; откусить","Take a bite of the food."],
+"chew":["/tʃuː/","жевать","I have to chew it for a long time."],
+"swallow":["/ˈswɒl·əʊ/","глотать","I can’t swallow solid food."],
+"taste":["/teɪst/","вкус; чувствовать вкус","I can’t taste anything."],
+"nauseous":["/ˈnɔː·zi·əs/","чувствовать тошноту","I feel nauseous."],
+"vomit":["/ˈvɒm·ɪt/","рвота; рвать","He vomited after dinner."]};
+/* 2 lead-in */
+$("#li").innerHTML=[["What do you like to eat in a restaurant?","I like ___.","Что вы любите есть в ресторане?"],["Which sense is the most important for a doctor?","I think ___ is important because ___.","Какое чувство важнее всего для врача?"]].map(function(r,i){return"<tr><td><b>"+(i+1)+". "+r[0]+"</b>"+S(r[0])+"<br><i>"+r[1]+"</i></td><td class='ru'>"+r[2]+"</td></tr>"}).join("");
+/* 3 words */
+function scene(id,lines,qs){var r=$("#"+id);r.innerHTML="<table>"+lines.map(function(l){var t=l[1].replace(/<[^>]+>/g,"");return"<tr><td><b>"+l[0]+":</b> "+l[1]+S(t)+"</td><td class='ru'>"+l[2]+"</td></tr>"}).join("")+"</table><p class='ru'><b>Your turn</b> — ответьте вслух полным предложением:</p>"+qs.map(function(q,i){return"<div class='q'><b>"+(i+1)+". "+q[0]+"</b>"+S(q[0])+"<br><button type='button' class='btn alt xb'>Show example</button><div style='display:none'><i>"+q[1]+"</i>"+S(q[1])+"</div></div>"}).join("");
+r.addEventListener("click",function(e){var b=e.target.closest(".xb");if(!b)return;var a=b.nextElementSibling,o=a.style.display==="none";a.style.display=o?"block":"none";b.textContent=o?"Hide example":"Show example";if(o)say($("i",a).textContent)})}
+scene("scA",[["Doctor","Do you have any <b>trouble swallowing</b>?","Трудности с глотанием?"],["Patient","Yes. I can’t <b>swallow</b> solid food. I have to <b>chew</b> every <b>bite</b> for a long time.","Да. Не могу глотать твёрдую пищу. Каждый кусок долго жую."],["Doctor","Is your <b>appetite</b> normal?","Аппетит нормальный?"],["Patient","No. I’m never <b>hungry</b> now. I feel <b>nauseous</b> after meals, and yesterday I <b>vomited</b>.","Нет. Я не голоден. После еды тошнит, вчера была рвота."]],
+[["What do you do with food before you swallow it?","I chew it."],["Mr Ellis is never hungry. What do you ask him?","Is your appetite normal?"],["He feels sick after meals. What do you ask?","Do you feel nauseous? Did you vomit?"]]);
+scene("scB",[["Doctor","Is your <b>sense of smell</b> normal?","Обоняние в норме?"],["Patient","No. I can’t <b>smell</b> the coffee in the morning.","Нет. Не чувствую запах кофе по утрам."],["Doctor","And your sense of <b>taste</b>?","А вкус?"],["Patient","I can’t <b>taste</b> anything.","Ничего не чувствую на вкус."],["Doctor","What is your <b>hearing</b> like? And your <b>vision</b>?","Как слух? А зрение?"],["Patient","My hearing is fine, but my vision is blurred.","Слух нормальный, но зрение расплывчатое."],["Doctor","Have you noticed any <b>numbness</b> in your fingers or toes?","Замечали онемение в пальцах рук или ног?"],["Patient","Yes, in my fingers. I can’t feel the keys when I type.","Да, в пальцах. Не чувствую клавиши, когда печатаю."]],
+[["Ask about his sense of taste.","Is your sense of taste normal?"],["Ask about numbness in the toes.","Have you noticed any numbness in your toes?"],["Ask about her hearing.","What is your hearing like?"]]);
+scene("scC",[["Doctor","I’m going to listen to your chest. Take a deep <b>breath</b> in. Hold your breath. Now <b>breathe</b> out completely.","Послушаю грудную клетку. Глубоко вдохните, задержите дыхание, полностью выдохните."],["Doctor","Do you have any trouble breathing when you climb the stairs?","Трудно дышать, когда поднимаетесь по лестнице?"],["Patient","Yes. And I <b>sweat</b> a lot at night. Sometimes my hands <b>shake</b>.","Да. И сильно потею ночью. Иногда дрожат руки."],["Doctor","Do you have any pain when you <b>pass urine</b>? Some patients say <b>pass water</b>.","Боль при мочеиспускании? Некоторые говорят pass water."],["Patient","No pain, but I pass urine very often.","Боли нет, но мочусь очень часто."],["Doctor","Any pain when you <b>pass stools</b>?","Боль при дефекации?"]],
+[["How do you ask a patient to inhale?","Take a deep breath in."],["Two ways to say «мочиться»?","Pass urine, or pass water."],["Ask about sweating.","Do you sweat more than usual?"]]);
+$("#pd1").innerHTML=DD(["trouble","difficulty","problems"],"trouble");$("#pd2").innerHTML=DD(["swallowing","walking","breathing","passing urine","with your speech"],"swallowing");
+function pdt(){return"Do you have any "+$(".ddb",$("#pd1")).textContent+" "+$(".ddb",$("#pd2")).textContent+"?"}
+$("#pd1").closest(".pt").addEventListener("ddchange",function(){say(pdt())});
+$("#pdl").onclick=function(){say(pdt())};
+/* 4 reading */
+var RD=["Anna is <b>hungry</b>. She goes to a restaurant and the waiter brings the food. She <b>smells</b> it and her <b>appetite</b> comes back.","She takes a <b>bite</b>, <b>chews</b> it and <b>swallows</b>. The food <b>tastes</b> good, so she eats more.","Suddenly she <b>tastes</b> something unpleasant and she feels <b>nauseous</b>. She rushes to the toilet and <b>vomits</b>."];
+$("#rt").innerHTML=RD.map(function(p,i){var pl=p.replace(/<[^>]+>/g,"");return"<p class='hl'><b>"+(i+1)+".</b> "+p+S(pl)+"</p>"}).join("");
+$("#rg").innerHTML=[["waiter","официант"],["comes back","возвращается"],["suddenly","вдруг"],["unpleasant","неприятный"],["rush","спешить, бежать"]].map(function(r){return"<tr><td><b>"+r[0]+"</b>"+S(r[0])+"</td><td class='ru'>"+r[1]+"</td></tr>"}).join("");
+order("ord",["Anna is hungry.","She smells the food.","She takes a bite and chews it.","She swallows.","She tastes something unpleasant.","She vomits."]);
+mcq("q4",[
+{q:"What stimulates Anna’s appetite?",o:["the smell of the food","the waiter","the toilet"],a:0,why:"<b>Запах</b> пробуждает аппетит: <i>It stimulates your appetite</i>.",say2:"The smell stimulates her appetite."},
+{q:"What does she do before she swallows?",o:["She chews the food.","She vomits.","She rushes to the toilet."],a:0,why:"Сначала <b>chew</b> (жевать), потом <b>swallow</b> (глотать).",say2:"She chews it and swallows."},
+{q:"How does she feel at the end?",o:["nauseous","hungry","numb"],a:0,why:"<b>Nauseous</b> — её тошнит, и потом рвота.",say2:"She feels nauseous."}]);
+var RQ=[["What happens when you smell good food?","It stimulates your appetite."],["Anna feels nauseous. What do you ask her?","Do you feel nauseous? When did it start? Did you vomit?"],["Which sense do you use most when you examine a patient?","I use my sight and my touch."]];
+$("#rq").innerHTML=RQ.map(function(r,i){return"<div class='q'><b>"+(i+1)+". "+r[0]+"</b>"+S(r[0])+"<br><button type='button' class='btn alt rqb' data-i='"+i+"'>Show example</button><div class='rqa' style='display:none'><i>"+r[1]+"</i>"+S(r[1])+"</div></div>"}).join("");
+$("#rq").addEventListener("click",function(e){var b=e.target.closest(".rqb");if(!b)return;var a=b.nextElementSibling,o=a.style.display==="none";a.style.display=o?"block":"none";b.textContent=o?"Hide example":"Show example";if(o)say(RQ[+b.dataset.i][1])});
+/* 5 practice */
+mcq("q5a",[
+{q:"<b>dysphagia</b> /dɪsˈfeɪ·dʒə/ — which question?",say:"dysphagia",o:["Do you have any trouble swallowing?","Is your vision normal?","Do you have any pain when you pass water?"],a:0,why:"<b>Dysphagia</b> — нарушение глотания: <i>trouble swallowing</i>.",say2:"Do you have any trouble swallowing?"},
+{q:"<b>diplopia</b> /dɪˈpləʊ·piə/ — which question?",say:"diplopia",o:["Is your vision normal?","What is your breathing like?","Do you have any difficulty with your speech?"],a:0,why:"<b>Diplopia</b> — двоение в глазах: вопрос про <i>vision</i>.",say2:"Is your vision normal?"},
+{q:"<b>dysuria</b> /dɪsˈjʊə·riə/ — which question?",say:"dysuria",o:["Do you have any pain when you pass water?","Do you have any trouble swallowing?","Is your vision normal?"],a:0,why:"<b>Dysuria</b> — боль или затруднение при мочеиспускании: <i>pass water</i>.",say2:"Do you have any pain when you pass water?"},
+{q:"<b>dysphasia</b> /dɪsˈfeɪ·ziə/ — which question?",say:"dysphasia",o:["Do you have any difficulty with your speech?","What is your breathing like?","Do you have any trouble swallowing?"],a:0,why:"<b>Dysphasia</b> — нарушение речи: <i>difficulty with your speech</i>.",say2:"Do you have any difficulty with your speech?"},
+{q:"<b>dysphonia</b> /dɪsˈfəʊ·niə/ — which question?",say:"dysphonia",o:["Has your voice changed?","Is your vision normal?","Do you have any trouble swallowing?"],a:0,why:"<b>Dysphonia</b> — нарушение голоса: <i>Has your voice changed?</i>",say2:"Has your voice changed?"},
+{q:"<b>dyspnoea</b> /dɪspˈniː·ə/ — which question?",say:"dyspnoea",o:["What is your breathing like?","Is your vision normal?","Do you have any pain when you pass water?"],a:0,why:"<b>Dyspnoea</b> — одышка: <i>What is your breathing like?</i>",say2:"What is your breathing like?"}]);
+mcq("q5b",[
+{q:"When I eat solid food, I have to ___ it for a long time.",o:["chew","taste","vomit"],a:0,why:"<b>Chew</b> — жевать.",say2:"When I eat solid food, I have to chew it for a long time."},
+{q:"Do you have any pain when you ___ stools?",o:["pass","make","go"],a:0,why:"Устойчивое выражение: <b>pass stools</b>, <b>pass urine</b>.",say2:"Do you have any pain when you pass stools?"},
+{q:"Take a deep ___ in.",o:["breath","breathe"],a:0,why:"<b>Deep breath</b> — существительное /breθ/. <i>Breathe</i> /briːð/ — глагол.",say2:"Take a deep breath in."},
+{q:"Please ___ out completely.",o:["breathe","breath"],a:0,why:"После <i>please</i> нужен глагол: <b>breathe</b> /briːð/.",say2:"Please breathe out completely."}]);
+build("q5b",["Do you have any trouble swallowing solid food?","Have you noticed any numbness in your fingers or toes?"]);
+/* 6 listening */
+mcq("q6",[
+{q:"🔊 A son talks about his mother. What is the main problem?",say:"My mother has had no appetite for two weeks. She chews every bite for a long time, she can’t swallow solid food, and she has lost five kilos.",lis:1,o:["trouble swallowing solid food","trouble breathing","numbness in her fingers"],a:0,why:"Главное — <b>can’t swallow solid food</b>; плюс no appetite и потеря пяти килограммов.",say2:"My mother has had no appetite for two weeks. She chews every bite for a long time, she can’t swallow solid food, and she has lost five kilos."},
+{q:"🔊 Which sense is fine?",say:"My father can’t smell the coffee any more, and last week he stopped tasting his food. His hearing is fine, but his vision is blurred.",lis:1,o:["hearing","vision","taste"],a:0,why:"<b>His hearing is fine</b>. Запах, вкус и зрение нарушены.",say2:"My father can’t smell the coffee any more, and last week he stopped tasting his food. His hearing is fine, but his vision is blurred."},
+{q:"🔊 When does the patient sweat a lot?",say:"I get out of breath when I climb the stairs. At night I sweat a lot, and sometimes my hands shake.",lis:1,o:["at night","when she climbs the stairs","after meals"],a:0,why:"<b>At night</b>. Одышка — при подъёме по лестнице.",say2:"I get out of breath when I climb the stairs. At night I sweat a lot, and sometimes my hands shake."},
+{q:"🔊 What does the doctor ask after the breathing test?",say:"Take a deep breath in and hold it. Now breathe out slowly. Have you noticed any numbness in your fingers or toes?",lis:1,o:["about numbness","about appetite","about passing urine"],a:0,why:"После дыхания врач спрашивает про <b>numbness</b> в пальцах рук и ног.",say2:"Take a deep breath in and hold it. Now breathe out slowly. Have you noticed any numbness in your fingers or toes?"},
+{q:"🔊 What is the patient’s problem?",say:"I have no pain when I pass urine, but I pass water much more often than usual, especially at night. I also feel very thirsty.",lis:1,o:["he passes urine very often","he has pain when he passes urine","he can’t pass urine at all"],a:0,why:"<b>Pass water much more often than usual</b> — частое мочеиспускание, плюс сильная жажда.",say2:"I have no pain when I pass urine, but I pass water much more often than usual, especially at night. I also feel very thirsty."}]);
+/* 7 dialogues */
+gd("da",[["Doctor","Hello, Mr Ellis. Please sit down. What’s the problem?","Здравствуйте, мистер Эллис. Присаживайтесь. В чём проблема?"],["Patient","Hello, doctor. I’ve got a problem with eating.","Здравствуйте, доктор. У меня проблема с едой."],["Doctor","Do you have any trouble [swallowing|swallow|to swallow]?","Есть ли у вас трудности с глотанием?"],["Patient","Yes, with solid food. I have to [chew|taste|vomit] it for a long time.","Да, с твёрдой пищей. Мне приходится долго её жевать."],["Doctor","Is your [appetite|appetites|hungry] normal?","У вас нормальный аппетит?"],["Patient","No, I have no appetite and I feel [nauseous|nausea|nauseating].","Нет, у меня нет аппетита, и меня тошнит."],["Doctor","Have you lost weight?","Вы похудели?"],["Patient","Yes, five kilos in the last few weeks.","Да, на пять килограммов за последние несколько недель."]],
+["После <i>trouble</i> — глагол с <b>-ing</b>: <i>trouble swallowing</i>.","<i>Chew</i> — жевать: пища сначала жуётся, потом глотается.","<i>Appetite</i> — аппетит (существительное).","<i>I feel nauseous</i> — прилагательное после feel."]);
+gd("db",[["Doctor","Good morning. Come in. What can I do for you?","Доброе утро. Заходите. Чем могу вам помочь?"],["Patient","Hello, doctor. I’ve noticed some changes in my senses.","Здравствуйте, доктор. Я заметил некоторые изменения в органах чувств."],["Doctor","What is your [hearing|hear|heard] like?","Как у вас со слухом?"],["Patient","It is fine.","Нормально."],["Doctor","Is your sense of [smell|smells|smelling] normal?","Обоняние в норме?"],["Patient","No, I can’t [taste|tastes|tasting] anything either.","Нет, и вкуса я тоже не чувствую."],["Doctor","Have you noticed any [numbness|number|numb] in your fingers or toes?","Замечали онемение в пальцах рук или ног?"],["Patient","Yes, in my [fingers|finger].","Да, в пальцах рук."]],
+["<i>What is your hearing like?</i> — «hearing» существительное.","<i>Sense of smell</i> — после <i>of</i> существительное.","После <i>can’t</i> — глагол без -s и без -ing.","<i>Numbness</i> — существительное: <i>any numbness</i>.","Пальцев несколько: <i>fingers</i> (мн. число)."]);
+/* 8 speaking */
+var Q=[["Спросите, есть ли трудности с глотанием","Do you have any trouble swallowing?","Do you have any … swallowing?","🍽️","No, not really."],
+["Спросите про аппетит","Is your appetite normal?","Is your … normal?","🥗","No, I have no appetite."],
+["Спросите про обоняние","Is your sense of smell normal?","Is your sense of … normal?","👃","No, I can’t smell anything."],
+["Спросите про онемение в пальцах","Have you noticed any numbness in your fingers or toes?","Have you noticed any … in your … or …?","✋","Yes, in my fingers."],
+["Спросите про боль при мочеиспускании","Do you have any pain when you pass urine?","Do you have any pain when you … urine?","🚻","Yes, a little."],
+["Спросите про боль при дефекации","Do you have any pain when you pass stools?","Do you have any pain when you … stools?","🪑","No."],
+["Спросите про дыхание","Do you have any trouble breathing?","Do you have any … breathing?","🫁","Yes, when I climb the stairs."],
+["Спросите про потливость","Do you sweat more than usual?","Do you … more than usual?","😓","Yes, at night."],
+["Спросите про дрожь","Do you shake more than usual?","Do you … more than usual?","🥶","Yes, my hands shake."],
+["Спросите про зрение","Is your vision normal?","Is your … normal?","👁️","No, it is blurred."],
+["Спросите про слух","What is your hearing like?","What is your … like?","👂","It is not very good."]];
+var ci=0,sh=0,rv=0;
+function cue(){var l=+$("#lvl").dataset.v,q=Q[ci],h="<small class='ru'>Card "+(ci+1)+" / "+Q.length+" · Ask the patient:</small><br>";
+if(l==1)h+="<b>"+q[2]+"</b><br><span class='ru'>"+q[0]+"</span>";else if(l==2)h+="<b>"+q[0]+"</b>";else h+="<b style='font-size:2.4rem'>"+q[3]+"</b>";
+$("#cue").innerHTML=h;$("#mod").style.display=sh?"block":"none";$("#mod").innerHTML=q[1]+S(q[1])+"<br><span class='ru'>Patient:</span> <i>"+q[4]+"</i>"}
+seg("lvl",["Level 1 – starter","Level 2 – Russian","Level 3 – picture"],function(){sh=0;cue()});
+$("#nx").onclick=function(){ci=(ci+1)%Q.length;sh=0;cue()};
+$("#pv").onclick=function(){ci=(ci+Q.length-1)%Q.length;sh=0;cue()};
+$("#sm").onclick=function(){sh=!sh;cue();if(sh)say(Q[ci][1])};
+cue();
+var SIT=[["Пациент не может глотать твёрдую пищу. Расспросите: жуёт ли долго, как давно, теряет ли вес.","trouble swallowing · chew · how long · lost weight","I can’t swallow solid food. / Do you have any trouble swallowing? / How long have you had it? / Have you lost weight?"],
+["Пациентка потеряла обоняние и вкус. Расспросите про запах и вкус.","sense of smell · sense of taste · normal","I can’t smell the perfume. / Is your sense of smell normal? / Is your sense of taste normal?"],
+["У пациента онемели пальцы. Расспросите про онемение и про зрение.","numbness · fingers · toes · vision","I have numbness in my fingers. / Have you noticed any numbness in your toes? / Is your vision normal?"],
+["Вы слушаете лёгкие пациента. Скажите ему, что делать с дыханием.","deep breath in · hold · breathe out completely","Take a deep breath in. / Hold your breath. / Then breathe out completely."],
+["Пациент много потеет и дрожит. Расспросите.","sweat · shake · more than usual","I sweat a lot. / Do you sweat more than usual? / Do you shake more than usual?"]];
+var si=0,swp=0;
+function sit(){var l=+$("#sl").dataset.v,s=SIT[si],h="<small class='ru'>Situation "+(si+1)+" / "+SIT.length+" · You are the <b>"+(swp?"patient":"doctor")+"</b></small><br><b>"+s[0]+"</b>";
+if(l<3)h+="<br><small>"+s[1]+"</small>";
+if(l==1)h+="<br><small><i>"+s[2].split(" / ").join("<br>")+"</i></small>"+S(s[2].split(" / ").join(". "));
+$("#sit").innerHTML=h}
+seg("sl",["Level 1 – key words + starters","Level 2 – key words","Level 3 – Russian only"],sit);
+$("#sn").onclick=function(){si=(si+1)%SIT.length;swp=0;sit()};
+$("#sb").onclick=function(){si=(si+SIT.length-1)%SIT.length;swp=0;sit()};
+$("#sr").onclick=function(){si=Math.floor(Math.random()*SIT.length);swp=0;sit()};
+$("#sw").onclick=function(){swp=!swp;sit()};
+sit();
+var M=["Is your vision normal?","Do you have any problems passing urine?","Have you noticed any numbness in your fingers or toes?","Is your appetite normal?","Do you sweat more than usual?"];
+$("#mdl").onclick=function(){var m=$("#mdt");m.style.display="block";m.innerHTML=M.map(function(x,i){return(i+1)+". "+x+S(x)}).join("<br>");say(M.join(" "))};
+/* 9 traps */
+var TR=[["The pain goes in my arm.","The pain goes down my arm.","Для распространения боли: goes up into / down / into, не просто in."],
+["I have pain in stomach.","I have a pain in my stomach.","Перед частью тела нужен my / your. Конкретная боль: a pain; общая: stomach pain."],
+["Where it hurts?","Where does it hurt?","Вопрос: where + does + it + глагол без -s."],
+["The pain is on the chest.","The pain is in my chest.","Боль в груди: in my chest; поперёк груди: across my chest."],
+["I have a lump in groin.","I have a lump in my groin.","Перед частью тела нужно my / your / his."],
+["Show me where hurts you.","Show me where it hurts.","В английском нужно подлежащее it: where it hurts."]];
+$("#tr").insertAdjacentHTML("beforeend",TR.map(function(t){return"<tr><td><span style='color:var(--red)'>✗ "+t[0]+"</span></td><td><b>✓ "+t[1]+"</b>"+S(t[1])+"</td><td class='ru'>"+t[2]+"</td></tr>"}).join(""));
+var di=0,ds=0;
+function dr(){$("#dr").innerHTML="<small class='ru'>"+(di+1)+" / "+TR.length+" · Say the correct sentence:</small><br><b style='color:var(--red)'>"+TR[di][0]+"</b>"+(ds?"<br><b>✓ "+TR[di][1]+"</b>"+S(TR[di][1])+"<br><span class='ru'>"+TR[di][2]+"</span>":"")}
+$("#drs").onclick=function(){ds=1;dr();say(TR[di][1])};
+$("#drn").onclick=function(){di=(di+1)%TR.length;ds=0;dr()};
+$("#drb").onclick=function(){di=(di+TR.length-1)%TR.length;ds=0;dr()};
+dr();
+[].forEach.call(document.querySelectorAll("h2 .n"),function(n,i){n.textContent=i+1});
+/* nav, timer */
+var ST=[["s2","1 Lead-in",2],["s3","2 Words",12],["s4","3 Reading",7],["s5","4 Practice",7],["s6","5 Listening",8],["s7","6 Dialogues",10],["s8","7 Speaking",10],["s9","8 Mistakes",2],["s10","9 Finish",2]];
+$("#nav").innerHTML=ST.map(function(s){return'<a href="#'+s[0]+'" id="n'+s[0]+'">'+s[1]+" · "+s[2]+"′</a>"}).join(" ");
+var tt=null,sec=0;
+$("#go").onclick=function(){if(tt){clearInterval(tt);tt=null;$("#go").textContent="▶ Timer";return}
+tt=setInterval(function(){sec++;var m=Math.floor(sec/60);$("#clk").textContent=m+":"+("0"+sec%60).slice(-2);var c=0,k=0;ST.forEach(function(s,i){c+=s[2];if(m>=c-s[2]&&m<c)k=i});ST.forEach(function(s,i){$("#n"+s[0]).className=i==k?"on":""})},1000);$("#go").textContent="⏸ Pause"};
+if(!OK){[].forEach.call(document.querySelectorAll(".l,#pdl"),function(x){x.style.display="none"})}
+})();
+</script></body></html>

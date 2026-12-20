@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Forest and the Market · English A1–A2</title>
+<style>
+:root{--bg:#f3f6f1;--ink:#1d2b24;--moss:#2f5d46;--bark:#7a4e2d;--card:#fff;--ok:#1f7a4d;--bad:#b3392f;--line:#cfdccf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16201a;--ink:#e8efe9;--moss:#8fcfae;--bark:#d9a374;--card:#202d25;--ok:#77d9a4;--bad:#ff8f84;--line:#385041}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:2rem;margin:.3em 0 0;color:var(--moss)}
+h2{font-size:1.35rem;color:var(--bark);margin:0 0 .4em}
+.sub{color:var(--bark);margin:0 0 1em}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.ru{font-family:system-ui,sans-serif;font-size:.9rem;opacity:.8}
+button{font:inherit;cursor:pointer;border:1px solid var(--moss);background:transparent;color:var(--moss);border-radius:6px;padding:4px 10px;margin:2px}
+button.on,button:hover{background:var(--moss);color:var(--card)}
+button:focus-visible{outline:3px solid var(--bark)}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;display:flex;justify-content:space-between;align-items:center}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.w{border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.w b{display:block}
+.line{margin:.3em 0;cursor:pointer}.line b{color:var(--moss)}
+.q{margin:14px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.fb{font-family:system-ui,sans-serif;font-size:.92rem;margin-top:4px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.frame{background:var(--bg);border-left:4px solid var(--moss);padding:6px 12px;margin:8px 0}
+.role{border:2px solid var(--moss);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+body{background:linear-gradient(180deg,#dcebd6 0,var(--bg) 220px)}
+@media (prefers-color-scheme:dark){body{background:linear-gradient(180deg,#0f1a13 0,var(--bg) 220px)}}
+h1::before{content:"🌲🌳🌲 ";font-size:1.4rem}
+h1::after{content:" 🐺";font-size:1.6rem}
+.sub::after{content:" 🍄 🐟 🧂"}
+section{border-left:6px solid var(--moss);box-shadow:0 2px 0 var(--line);position:relative}
+section:nth-of-type(1) h2::before{content:"🍃 "}
+section:nth-of-type(2) h2::before{content:"🍄 "}
+section:nth-of-type(3) h2::before{content:"🎬 "}
+section:nth-of-type(4) h2::before{content:"🌿 "}
+section:nth-of-type(5) h2::before{content:"🦊 "}
+section:nth-of-type(6) h2::before{content:"🏡 "}
+.w{background:linear-gradient(135deg,transparent,rgba(47,93,70,.08))}
+.role{background:rgba(143,207,174,.12);border-style:dashed}
+.frame{border-left-color:var(--bark)}
+input{font:inherit;width:5.5em;border:1px solid var(--moss);border-radius:6px;padding:2px 6px;background:var(--card);color:var(--ink)}
+
+select{font:inherit;max-width:100%;margin-top:4px;background:var(--card);color:var(--ink);border:1px solid var(--moss);border-radius:6px}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar{top:env(safe-area-inset-top,0px)}
+.pic{text-align:center;cursor:pointer}.pic svg{display:block;margin:0 auto 4px}
+.pic.ok{border-color:var(--ok)}.pic.no{border-color:var(--bad)}
+button.tw{padding:6px 12px}button:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<main>
+<div class="bar"><span class="ru">Нажимайте на слова и предложения, чтобы услышать их.</span><button id="snd" aria-pressed="true" class="on">🔊 British sound: ON</button></div>
+<h1>The Forest and the Market</h1>
+<p class="sub">English A1–A2 · 60 minutes · words, video, grammar, retelling</p>
+
+<section><h2>1. Warm-up (4 min): our story so far</h2>
+<p class="ru">Прочитайте вслух (нажмите — услышите). Потом скажите 3 предложения по памяти.</p><div id="story"></div></section>
+
+<section><h2>2. Vocabulary (12 min)</h2>
+<h3>A. Guess the words</h3>
+<p class="ru">Угадайте значение про себя. Нажмите на карточку: услышите слово и увидите перевод.</p>
+<div class="words" id="words"></div>
+<h3>B. Quick check</h3><div id="q-vocab"></div>
+<h3>C. Match the pictures</h3>
+<p class="ru">Нажмите на слово внизу, потом на картинку.</p>
+<div class="words" id="pics"></div><div id="mbank"></div></section>
+
+<section><h2>3. Watch the video (12 min)</h2>
+<p class="ru">Три части. Перед каждой — прочитайте задание. Смотрите 2–3 раза. Потом отвечайте.</p><div id="parts"></div></section>
+
+<section><h2>4. Grammar (12 min)</h2>
+<div class="frame"><b>Questions:</b> Do I/you/we/they + verb? · Does he/she + verb?<br><span class="ru">Do — для I, you, we, they. Does — для he, she, it. После do/does глагол без -s.</span></div>
+<div class="frame"><b>Past simple:</b> howl → howled /d/ · bark → barked /t/ · draw → <b>drew</b> · steal → <b>stole</b> · run → <b>ran</b><br><span class="ru">Правильные глаголы: +ed. Неправильные нужно выучить.</span></div>
+<div class="frame"><b>Suggestion:</b> Why don’t you come and live in the village? · <b>Question:</b> Why don’t you like them? <span class="ru">(просто вопрос)</span><br><b>Orders:</b> Come on! · Don’t be so careless! · Don’t ever get in his way again. · <b>should:</b> She should never show this book to anyone.</div>
+<div id="q-gram"></div></section>
+
+<section><h2>5. Speaking (12 min)</h2>
+<h3>A. Questions and interview (5 min)</h3>
+<div class="frame">Why doesn’t Khan want to live in the village? · Who is the Kanath commander: a friend or an enemy? Why is he dangerous? · What do the people trade? What do you trade or give to friends? · Which character do you like? Why?</div>
+<div class="frame"><b>Interview:</b> Ask your teacher five questions with Do / Does:<br>Do you… live in a village? · Does your family… ? · Do you… eat fish? · Do you… work… ? · Does your brother/sister… ?</div>
+<h3>B. Give advice (4 min)</h3>
+<div class="frame">Choose <b>any character</b> (Ren, Khan, Dahlia, the boy, the commander) and give advice:<br><i>Why don’t you…? · You should… · You shouldn’t… · Don’t…</i></div>
+<h3>C. Game (3 min)</h3>
+<div class="frame"><b>Two truths and one lie</b> about the video. · <b>Word detective:</b> explain a word without saying it. · <b>20 questions:</b> think of a character; ask <i>Is it a girl? Does he steal? Does she have a bow?</i></div></section>
+
+<section><h2>6. Retell the story (8 min)</h2>
+<p class="ru">Нажмите на слово — услышите и увидите перевод. Перескажите историю по плану.</p>
+<div class="words" id="bank"></div>
+<div class="frame"><b>Plan:</b> 1. Where are Ren and Khan? What do they trade? · 2. Dahlia and the forest · 3. The village, the boy, the dragon fruit · 4. The Kanath commander<br><i>First, … Then, … After that, … At the end, …</i></div>
+<h3>I can…</h3><div id="can"></div>
+<p class="ru">Домашнее задание: запишите пересказ на телефон (6–8 предложений) или подготовьте на листочке.</p></section>
+</main>
+<script>
+var sound=true;
+var snd=document.getElementById("snd");
+snd.onclick=function(){sound=!sound;snd.classList.toggle("on",sound);snd.setAttribute("aria-pressed",sound);snd.textContent="🔊 British sound: "+(sound?"ON":"OFF");if(!sound)speechSynthesis.cancel()};
+function say(t){if(!sound||!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;var v=speechSynthesis.getVoices().filter(function(x){return x.lang==="en-GB"})[0];if(v)u.voice=v;speechSynthesis.speak(u)}
+document.querySelectorAll(".say").forEach(function(e){e.onclick=function(){say(e.textContent)}});
+
+function quiz(id,items){var box=document.getElementById(id);items.forEach(function(it,i){var q=document.createElement("div");q.className="q";q.innerHTML="<div>"+(i+1)+". "+it.q+"</div>";var fb=document.createElement("div");fb.className="fb";it.o.forEach(function(o){var b=document.createElement("button");b.textContent=o;b.onclick=function(){var good=o===it.a;fb.className="fb "+(good?"ok":"no");fb.textContent=good?"✔ Correct! "+it.w:"✘ Правильно: «"+it.a+"». "+it.w;if(good)say(it.say||it.q.replace(/_+/,it.a).replace(/<[^>]+>/g,""))};q.appendChild(b)});q.appendChild(fb);box.appendChild(q)})}
+
+function quiz(id,items){var box=document.getElementById(id);items.forEach(function(it,i){var q=document.createElement("div");q.className="q";q.innerHTML="<div>"+(i+1)+". "+it.q+"</div>";var fb=document.createElement("div");fb.className="fb";it.o.forEach(function(o){var b=document.createElement("button");b.textContent=o;b.onclick=function(){var good=o===it.a;fb.className="fb "+(good?"ok":"no");fb.textContent=good?"✔ Correct! "+it.w:"✘ Правильно: «"+it.a+"». "+it.w;if(good)say(it.say||it.q.replace(/_+/,it.a).replace(/<[^>]+>/g,""))};q.appendChild(b)});q.appendChild(fb);box.appendChild(q)})}
+
+var S=["Salt is their trade.","They are in a strange and unusual place in the forest.","At the beginning, Khan tells the girl that she shouldn’t be careless and that she needs to be careful.","She draws strange, glowing things in her book, but she doesn’t know what they are.","She should never show this book to anyone.","She howled like a wolf and barked like a dog.","The boy stole the hat and the purse and ran around in circles."];
+var st=document.getElementById("story");S.forEach(function(t){var p=document.createElement("div");p.className="line";p.textContent=t;p.onclick=function(){say(t)};st.appendChild(p)});
+
+function card(box,w){var d=document.createElement("div");d.className="w";d.tabIndex=0;d.innerHTML="<b>"+w[0]+"</b><span class=ru style='visibility:hidden'>"+w[1]+"</span>";d.onclick=function(){d.lastChild.style.visibility="visible";say(w[0])};d.onkeydown=function(e){if(e.key==="Enter")d.onclick()};box.appendChild(d)}
+var W=[["forest","лес"],["wolf","волк"],["market","рынок"],["village","деревня"],["fish","рыба"],["salt","соль"],["mushroom","гриб"],["potato","картошка"],["trade","обменивать"],["safe","безопасный"],["dangerous","опасный"],["careless","неосторожный"]];
+W.forEach(function(w){card(document.getElementById("words"),w)});
+quiz("q-vocab",W.map(function(w,i){var o=[w[1],W[(i+3)%12][1],W[(i+7)%12][1]];o.sort(function(a,b){return (a+i).length*7%5-(b+i).length*7%5||a.localeCompare(b)});return{q:"What does <b>"+w[0]+"</b> mean?",o:o,a:w[1],w:w[0]+" = "+w[1]+".",say:w[0]}}));
+
+function ico(x){return '<svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:var(--moss)" aria-hidden="true">'+x+'</svg>'}
+var F='fill="rgba(47,93,70,.18)"';
+var PIC=[
+["shoot a bow",'<path d="M18 6Q54 32 18 58Z" '+F+'/><path d="M6 32H50M43 26L50 32L43 38"/>'],
+["arrows",'<path d="M8 52L48 12M48 12L38 13M48 12L47 22M4 38L30 12M30 12L22 13M30 12L29 20M22 60L58 22M58 22L48 24M58 22L57 32"/>'],
+["a barking dog",'<path d="M12 40Q12 22 28 22Q44 22 44 40Q44 52 28 52Q12 52 12 40Z" '+F+'/><path d="M14 26L10 12L22 22M42 26L46 12L34 22M25 44H31M50 28Q56 24 58 18M52 38Q60 38 62 32"/><circle cx="22" cy="36" r="2" fill="currentColor"/><circle cx="34" cy="36" r="2" fill="currentColor"/>'],
+["a howling wolf",'<path d="M10 58L16 36L12 14L24 24L30 10L36 30L28 40L34 58Z" '+F+'/><path d="M36 30L46 22"/><circle cx="54" cy="12" r="6"/>'],
+["a market stall",'<path d="M6 20H58L54 34H10Z" '+F+'/><path d="M16 20L14 34M28 20L27 34M40 20L41 34M52 20L51 34M12 34V58M52 34V58M8 46H56"/><circle cx="24" cy="42" r="3"/><circle cx="36" cy="42" r="3"/>'],
+["a cave in the forest",'<path d="M4 58L20 24L34 10L48 26L60 58Z" '+F+'/><path d="M24 58Q24 38 36 38Q48 38 48 58Z" fill="currentColor" fill-opacity=".6"/>'],
+["a path in the forest",'<path d="M8 40L14 22L20 40ZM48 44L54 24L60 44Z" '+F+'/><path d="M26 60Q10 48 30 40Q48 32 34 14M38 60Q24 52 42 44Q60 36 44 16"/>'],
+["catch fish",'<path d="M6 58L38 8Q58 10 52 34"/><ellipse cx="50" cy="46" rx="9" ry="6" '+F+'/><path d="M59 46L64 41M59 46L64 51"/><circle cx="46" cy="45" r="1.5" fill="currentColor"/>'],
+["a boar",'<path d="M10 40Q10 22 30 22Q50 22 52 38Q52 48 44 48H16Q10 48 10 40Z" '+F+'/><path d="M16 48V58M26 48V58M38 48V58M46 48V58M52 34L60 36L58 42L52 42M54 44L58 50M14 24L16 16L22 22"/><circle cx="46" cy="32" r="2" fill="currentColor"/>']];
+var sel=null,pc=document.getElementById("pics"),mb=document.getElementById("mbank");
+PIC.forEach(function(p){var d=document.createElement("div");d.className="w pic";d.tabIndex=0;d.innerHTML=ico(p[1])+"<span class=lb>?</span>";
+d.onclick=function(){if(!sel||d.classList.contains("ok"))return;if(sel.t===p[0]){d.className="w pic ok";d.lastChild.textContent="✔ "+p[0];sel.b.disabled=true;sel.b.classList.remove("on");sel=null;say(p[0])}else{d.classList.add("no");setTimeout(function(){d.classList.remove("no")},700)}};pc.appendChild(d)});
+PIC.map(function(p){return p[0]}).sort().forEach(function(t){var b=document.createElement("button");b.className="tw";b.textContent=t;b.onclick=function(){if(sel)sel.b.classList.remove("on");sel={t:t,b:b};b.classList.add("on")};mb.appendChild(b)});
+
+var P=[
+{t:"Part 1 · Scenes 1–2: the forest, the market, the village",from:"“Quick! I told you we can trust them…”",to:"“…And you…”",look:"Look: Where are they? What does Khan suggest? What is in Ren’s book?",
+ q:[{q:"“Don’t be so careless.” Careless means…",o:["неосторожный","опасный","быстрый"],a:"неосторожный",w:"careless = неосторожный."},
+    {q:"“Why don’t you come and live in the village?” Why?",o:["It’s safer, and he wouldn’t be alone","There is a big market","There is more fish"],a:"It’s safer, and he wouldn’t be alone",w:"«It’s safer there, and you wouldn’t be alone.»"},
+    {q:"Does Khan want the protection of the Kanath?",o:["Yes, he does.","No, he doesn’t."],a:"No, he doesn’t.",w:"«I do not need the protection of the Kanath.»"},
+    {q:"Ren draws strange, glowing things in her book.",o:["True","False"],a:"True",w:"glowing = светящиеся."},
+    {q:"Ren should show her book to everyone.",o:["True","False"],a:"False",w:"She should never show this book to anyone."}],
+ open:["Why does Khan not want to live in the village?","What is the trade? (salt, fish…)"],fr:"I think he… · He doesn’t like… · Salt is their trade."},
+{t:"Part 2 · Scene 3: Dahlia and the forest",from:"“You took the water to the…”",to:"“…I’m not helping you get it out.”",look:"Look: Who is Dahlia? What does Ren have? What do people say to Ren?",
+ q:[{q:"Dahlia says: “Oh, Ren! I thought you were a…”",o:["wolf","fish","dog"],a:"wolf",w:"Ren howled like a wolf."},
+    {q:"Ren has fish for Dahlia. What else does she have?",o:["mushrooms","potatoes","salt"],a:"mushrooms",w:"«I do have some mushrooms.»"},
+    {q:"“I don’t care if I’m not right, as long as my family is…”",o:["fed","late","tired"],a:"fed",w:"fed = накормлен."},
+    {q:"A trade’s a ___.",o:["trade","fish","wolf"],a:"trade",w:"«A trade’s a trade.» = сделка есть сделка."}],
+ open:["Is the girl kind to Ren? How do you know?","What does “A trade’s a trade” mean?"],fr:"I think she is… because she says… · It means…"},
+{t:"Part 3 · Scenes 4–5: the village and the Kanath commander",from:"“Where have you been?”",to:"“That doesn’t mean they don’t exist.”",look:"Look: What does the boy do? What does Ren get? Who comes at the end?",
+ q:[{q:"The boy stole the hat and the purse and ___ around in circles.",o:["ran","runs","runned"],a:"ran",w:"run → ran."},
+    {q:"Ren: “I have nothing to trade you.” — “No need. Just enjoy it.” Does Ren pay for the dragon fruit?",o:["No, she doesn’t.","Yes, she does."],a:"No, she doesn’t.",w:"«No need» = не нужно."},
+    {q:"“It was the Kanath commander.” What does Ren promise?",o:["Don’t get in his way","Don’t go to the market","Don’t eat potatoes"],a:"Don’t get in his way",w:"«Don’t ever get in his way again. Promise me.»"}],
+ open:["Who is the Kanath commander? Is he a friend or an enemy?","Why is he dangerous?"],fr:"I think he is… because… · They look for the Marked Ones."}];
+var pr=document.getElementById("parts");
+P.forEach(function(p,n){var b=document.createElement("div");b.className="role";
+b.innerHTML="<h3>"+p.t+"</h3><div class='ru'>Start: "+p.from+"<br>Stop: "+p.to+"</div><div>▶ Play the video (2–3 times) · Start <input aria-label='start'> Stop <input aria-label='stop'></div><div class='frame'><b>Before:</b> "+p.look+"</div><div id='q-v"+n+"'></div><div class='frame'><b>After – answer aloud:</b> "+p.open.join(" · ")+"<br><i>"+p.fr+"</i></div>";
+pr.appendChild(b);quiz("q-v"+n,p.q)});
+
+quiz("q-gram",[
+{q:"She __ strange things in her book. (draw)",o:["drew","drawed","draws"],a:"drew",w:"draw → drew."},
+{q:"The boy __ the hat and the purse. (steal)",o:["stole","stealed","steals"],a:"stole",w:"steal → stole."},
+{q:"She __ like a wolf. (howl)",o:["howled","howl","howls"],a:"howled",w:"howl + ed."},
+{q:"She __ never show this book to anyone.",o:["should","does","is"],a:"should",w:"should never + глагол без to."},
+{q:"I have nothing to __ you.",o:["trade","fish","safe"],a:"trade",w:"«I have nothing to trade you.»"},
+{q:"Don’t ever get in his __.",o:["way","hat","village"],a:"way",w:"«Don’t ever get in his way.»"},
+{q:"__ Dahlia like Ren’s father?",o:["Do","Does","Is"],a:"Does",w:"Dahlia = she → Does."},
+{q:"__ you live in the village?",o:["Do","Does","Are"],a:"Do",w:"С you используем Do: Do you live…?"},
+{q:"__ Ren’s father sell fish?",o:["Do","Does","Is"],a:"Does",w:"Father = he → Does. После Does глагол без -s: sell."},
+{q:"Do you like the forest? — Yes, I __.",o:["do","does","am"],a:"do",w:"Краткий ответ повторяет do: Yes, I do. / No, I don’t."},
+{q:"Does Khan have fish? — No, he __.",o:["doesn’t","don’t","isn’t"],a:"doesn’t",w:"Khan = he → doesn’t."},
+{q:"Why __ you come to the village?",o:["don’t","aren’t","doesn’t"],a:"don’t",w:"Why don’t you + глагол = «Почему бы тебе не…»"},
+{q:"Does Ren __ the Kanath?",o:["like","likes","liking"],a:"like",w:"После Does глагол без -s: Does Ren like…?"}]);
+
+var BK=[["shoot a bow","стрелять из лука"],["arrows","стрелы"],["howl like a wolf","выть как волк"],["bark like a dog","лаять как собака"],["market stall","рыночный прилавок"],["a cave in the forest","пещера в лесу"],["a path in the forest","тропинка в лесу"],["catch fish","ловить рыбу"],["boar","кабан (у них — монета)"],["steal – stole","красть – украл"],["run around in circles","бегать кругами"],["glowing things","светящиеся предметы"],["draw – drew","рисовать – рисовал"],["hat · purse","шляпа · кошелёк"],["dragon fruit","драконий фрукт"],["outcast","изгой"],["the Marked Ones","Отмеченные"],["protect – protection","защищать – защита"],["promise","обещать"],["as long as my family is fed","лишь бы семья была сыта"]];
+BK.forEach(function(w){card(document.getElementById("bank"),w)});
+["retell the story in 6–8 sentences","use 5 new words","say what Khan, Ren and Dahlia do","give advice with Why don’t you…?"].forEach(function(t){var b=document.createElement("button");b.textContent="☐ "+t;b.onclick=function(){var on=b.classList.toggle("on");b.textContent=(on?"☑ ":"☐ ")+t};document.getElementById("can").appendChild(b)});
+</script>
+</body>
+</html>

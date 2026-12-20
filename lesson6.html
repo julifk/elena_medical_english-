@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6 – Speaking: body words and “where does it hurt?”</title>
+<style>
+:root{--ink:#012169;--red:#c8102e;--grey:#5a6482;--soft:#eef1f8;--sans:"Gill Sans","Trebuchet MS",Calibri,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe5f2;color:var(--ink);font:1.05rem/1.55 Georgia,serif}
+main{max-width:860px;margin:0 auto;background:#fff;padding:0 1.5rem 3rem}
+#bar{position:sticky;top:0;z-index:9;background:var(--ink);border-bottom:4px solid var(--red);color:#fff;font-family:var(--sans);padding:.5rem 1.5rem;margin:0 -1.5rem;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;font-size:.9rem}
+#bar a{color:#fff;border:1px solid #fff;border-radius:99px;padding:0 .55rem;text-decoration:none}
+#bar a.on{background:#fff;color:var(--ink)}
+#bar .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+button,select,textarea{font:inherit;font-family:var(--sans);color:var(--ink)}
+select{border:1px solid var(--ink);background:#fff;padding:.1rem .3rem}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:.2rem .9rem;cursor:pointer;margin:.3rem .3rem 0 0}
+.btn.alt{background:#fff;color:var(--ink)}
+h1,h2{font-family:var(--sans);font-weight:400}
+h1{margin:1.5rem 0 .5rem}
+h2{display:flex;gap:.6rem;align-items:center;margin:2.4rem 0 .4rem;scroll-margin-top:4rem;font-size:1.5rem}
+h2 .n{background:var(--red);color:#fff;padding:0 .5rem;font-size:1rem;font-weight:700}
+h2 .t{margin-left:auto;font-size:.9rem;color:var(--grey)}
+.box{border:1px solid var(--ink);border-top:4px solid var(--red);padding:.4rem 1rem 1rem;margin:1rem 0}
+.box h3{font:700 1rem var(--sans);margin:.5rem 0}
+.ru{color:var(--grey);font-family:var(--sans);font-size:.95rem}
+.sp{border:1px solid var(--ink);background:#fff;border-radius:99px;cursor:pointer;padding:0 .5rem;margin-left:.3rem}
+.q{border-bottom:1px dotted #9aa5c4;padding:.6rem 0}
+.opt,.tok{font-family:var(--sans);border:1px solid var(--ink);background:#fff;border-radius:99px;padding:.15rem .8rem;margin:.2rem .3rem 0 0;cursor:pointer}
+.opt.ok{background:var(--soft);border-width:3px}
+.opt.no{border-style:dashed;border-color:var(--red);color:var(--red)}
+.built{min-height:2.4rem;border-bottom:2px solid var(--ink);margin:.3rem 0}
+.fb{margin-top:.4rem;padding:.3rem .7rem;font:.95rem var(--sans);display:none}
+.fb.ok{display:block;background:var(--soft);border-left:5px solid var(--ink)}
+.fb.no{display:block;border:1px dashed var(--red);border-left:5px dashed var(--red)}
+.dia{display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:1rem;align-items:start}
+@media(max-width:640px){.dia{grid-template-columns:1fr}}
+svg .hs{cursor:pointer}svg .hs circle{fill:var(--red)}svg .hs text{fill:#fff;font:700 13px var(--sans);text-anchor:middle}
+#info{background:var(--soft);padding:.6rem 1rem;font-family:var(--sans);min-height:4.5rem}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.97rem}
+td,th{border-bottom:1px dotted #9aa5c4;padding:.4rem .3rem;vertical-align:top;text-align:left}
+th{border-bottom:2px solid var(--ink)}
+.card{font-size:1.25rem;background:var(--soft);padding:1rem;border-left:6px solid var(--red);min-height:5.5rem}
+.pt{font-size:1.15rem;border:2px dashed var(--ink);padding:.7rem 1rem;margin:.6rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.4rem .8rem;font-family:var(--sans);align-items:center}
+label.c{display:block;font-family:var(--sans);padding:.15rem 0}
+.ln{padding:.3rem 0;font-family:var(--sans)}
+.ln.blur{cursor:pointer}.ln.blur .tx{filter:blur(6px)}
+.hl{background:var(--soft);border-left:5px solid var(--red);padding:.3rem .6rem}
+#nosnd{display:none}
+.ns .sp,.ns .lis,.mute .sp,.mute .lis{display:none}
+@media print{body{background:#fff}#bar{position:static}main{max-width:none}.btn,.sp{display:none}}
+</style></head><body><main>
+<div id="bar"><b id="sc">0 / 0</b>
+<span id="nav"></span>
+<span class="r"><span id="clk">0:00</span><button class="btn alt" id="go" type="button" style="margin:0">▶ Timer</button>
+<button class="btn alt" id="snb" type="button" style="margin:0">🔊 British sound: ON</button>
+<select id="spd" aria-label="Sound speed"><option value=".7">Slow</option><option value=".85" selected>Normal</option><option value="1">Fast</option></select></span></div>
+
+<h1>Lesson 6: Speaking – body words and “where does it hurt?”</h1>
+<div class="box"><p><b>Today:</b> 1 repeat Lesson 5 (5 min) · 2 body words · 3 practice · 4 dialogues · 5 speaking circuit (20 minutes) · 6 real life · 7 your mistakes · 8 finish. Press 🔊 to listen (British English).</p>
+<p class="ru">Сегодня: 5 минут повторяем прошлый урок (грудная клетка, селезёнка, поджелудочная железа). Потом учим простые слова вместо анатомических терминов (axilla → armpit) и много говорим: где болит, куда отдаёт, как долго. Звук лучше всего работает в Microsoft Edge на компьютере.</p>
+<p class="ru" id="nosnd">⚠ В этом браузере нет звука, поэтому кнопки звука и упражнения на слух скрыты. Откройте страницу в Microsoft Edge.</p></div>
+
+<h2 id="s1"><span class="n">1</span>Repeat Lesson 5<span class="t">5 min</span></h2>
+<div id="q1"></div>
+<div class="box"><h3>Explain it to a patient <span class="ru">Выберите орган и объясните в двух предложениях, потом проверьте себя</span></h3>
+<div class="row"><label>Organ: <select id="og"></select></label><button class="btn alt" id="ogr" type="button">🎲 Random organ</button><button class="btn alt" id="ogm" type="button">Show model</button></div>
+<div class="pt">The ___ is ___. It ___.</div><div id="ogt" class="pt" style="display:none"></div></div>
+
+<h2 id="s2"><span class="n">2</span>New words: body words<span class="t">8 min</span></h2>
+<div class="box"><h3>Click a number. Listen and repeat. <span class="ru">Нажмите на номер, послушайте, повторите.</span></h3>
+<div class="dia"><svg viewBox="0 0 300 360" role="img" aria-label="Body diagram">
+<circle cx="150" cy="38" r="26" fill="#e9edf6" stroke="#012169" stroke-width="2"/>
+<rect x="102" y="76" width="96" height="140" rx="18" fill="#e9edf6" stroke="#012169" stroke-width="2"/>
+<path d="M104 90 L68 150 L54 212 M196 90 L232 150 L246 212 M128 216 L122 290 L120 345 M172 216 L178 290 L180 345" stroke="#8fa5d9" stroke-width="16" stroke-linecap="round" fill="none"/>
+<g id="hs"></g></svg>
+<div id="info"><span class="ru">Нажмите на красный номер.</span></div></div></div>
+<div class="box"><h3>Key words <span class="ru">Ключевые слова: слово пациента · термин врача</span></h3><table id="wt"></table></div>
+<div class="box"><h3>Where is the pain? Where does it go? <span class="ru">Где болит? Куда отдаёт?</span></h3><table id="pw"></table>
+<p class="ru"><b>Запомните:</b> перед частью тела — <i>my / your / his</i>: <i>in my tummy</i>, не <i>in tummy</i>. Боль, которая «идёт»: <i>goes up into</i> (вверх, внутрь), <i>goes down</i> (вниз).</p></div>
+<div class="box"><h3>Guess the sentence <span class="ru">Угадайте фразу по буквам и скажите вслух. Потом проверьте</span></h3><div id="mp"></div><p class="ru">1) Прочитайте фразу с пропусками и скажите её целиком. 2) Нажмите «Show answer»: появятся фраза, звук и перевод. 3) Повторите за диктором.</p></div>
+
+<h2 id="s3"><span class="n">3</span>Practice: choose and build<span class="t">5 min</span></h2>
+<div id="q4"></div>
+
+<h2 id="s4"><span class="n">4</span>Dialogues with support<span class="t">6 min</span></h2>
+<div class="box"><p class="ru">1) Заполните пропуски и нажмите Check. 2) Прочитайте диалог по ролям. 3) Поменяйтесь ролями. 4) Скройте реплики врача (потом пациента) и говорите по памяти.</p></div>
+<h3 style="font-family:var(--sans)">Dialogue A: tightness in the chest</h3><div id="da"></div>
+<h3 style="font-family:var(--sans)">Dialogue B: pain in the loin</h3><div id="dc"></div>
+
+<h2 id="s5"><span class="n">5</span>Speaking circuit<span class="t">20 min</span></h2>
+<div class="box"><p>Three rounds: from a lot of help to no help. <span class="ru">Три раунда: от подсказок к самостоятельной речи.</span></p></div>
+<div class="box"><h3>Round 1 · Quick-fire questions <span class="ru">7 min · дополните вопрос и задайте его пациенту. Сначала угадайте, потом нажмите «Show Russian»</span></h3>
+<div class="row"><label>Support: <select id="lvl"><option value="1">Level 1 – some words</option><option value="2">Level 2 – Russian only</option><option value="3">Level 3 – picture only</option></select></label></div>
+<div class="card" id="cue"></div><div id="mod" class="pt" style="display:none"></div>
+<button class="btn alt" id="pv" type="button">← Back</button><button class="btn alt" id="sm" type="button">Show model</button><button class="btn" id="nx" type="button">Next →</button></div>
+<div class="box"><h3>Round 2 · Tell the story <span class="ru">6 min · вы пациент</span></h3>
+<div id="pb" class="row"></div><div class="pt" id="ptxt"></div>
+<button class="btn" id="pl" type="button">🔊 Listen</button><button class="btn alt" id="ph" type="button">Hide text</button><button class="btn alt" id="pr" type="button">🎲 Random patient</button>
+<p class="ru">1) Прочитайте вслух. 2) Скройте текст и расскажите по памяти. 3) Отвечайте на вопросы преподавателя как этот пациент.</p></div>
+<div class="box"><h3>Round 3 · Case conference <span class="ru">7 min · role-play, потом расскажите коллеге</span></h3>
+<div id="cases"></div><button class="btn alt" id="dc3" type="button">🎲 Draw a case</button>
+<p class="ru">Врач расспрашивает, пациент отвечает по карточке. Потом поменяйтесь ролями и возьмите другую карточку.</p>
+<h3>Doctor’s checklist <span class="ru">Отмечайте вопросы, которые задали</span></h3><div id="cl"></div>
+<h3>Present the patient to a colleague <span class="ru">Расскажите о пациенте коллеге</span></h3>
+<div class="pt">I have a ___-year-old man / woman / child with ___ pain.<br>The pain is in ___ and it is ___ pain.<br>It goes ___. It lasts ___.<br>It comes on when ___.<br>He / She feels ___.</div>
+<button class="btn alt" id="mdl" type="button">Show model (Case 1)</button><div id="mdt" class="pt" style="display:none"></div></div>
+
+<h2 id="s6"><span class="n">6</span>Real life: role-play and “Over to you”<span class="t">8 min</span></h2>
+<div class="box"><h3>Real-life situations <span class="ru">Swap roles: врач ↔ пациент</span></h3>
+<div class="row"><label>Support: <select id="sl"><option value="1">Level 1 – key words + starters</option><option value="2">Level 2 – key words</option><option value="3">Level 3 – Russian only</option></select></label></div>
+<div class="card" id="sit"></div>
+<button class="btn alt" id="sb" type="button">← Back</button><button class="btn alt" id="sw" type="button">🔁 Swap roles</button><button class="btn alt" id="sr" type="button">🎲 Random</button><button class="btn" id="sn" type="button">Next →</button></div>
+<div class="box"><h3>Over to you: from Latin to patient words <span class="ru">Скажите пациенту простое слово и предложение</span></h3>
+<div class="row"><label>Medical term: <select id="bw"></select></label><button class="btn alt" id="bwr" type="button">🎲 Random term</button></div>
+<div class="pt">The medical term is ___. A patient says ___.<br>“I’ve got a pain / a lump / a rash in my ___.”</div>
+<button class="btn alt" id="bwm" type="button">Show model</button><div id="bwt" class="pt" style="display:none"></div>
+<label class="c"><input type="checkbox"> I said the ordinary word.</label><label class="c"><input type="checkbox"> I used my / your before the body part.</label><label class="c"><input type="checkbox"> I said a whole sentence.</label></div>
+
+<h2 id="s7"><span class="n">7</span>Grammar traps<span class="t">4 min</span></h2>
+<div class="box"><table id="tr"><tr><th>Watch out</th><th>Correct</th><th>Tip</th></tr></table></div>
+<div class="box"><h3>Say it right <span class="ru">Прочитайте ошибочное предложение и скажите правильное вслух</span></h3>
+<div class="card" id="dr"></div>
+<button class="btn alt" id="drb" type="button">← Back</button><button class="btn alt" id="drs" type="button">Show answer</button><button class="btn" id="drn" type="button">Next →</button></div>
+
+<h2 id="s8"><span class="n">8</span>Finish<span class="t">2 min</span></h2>
+<div class="box"><h3>I can… <span class="ru">Я умею</span></h3>
+<label class="c"><input type="checkbox"> say 14 body words in ordinary English (armpit, wrist, groin…)</label>
+<label class="c"><input type="checkbox"> say where the pain is and where it goes: <i>in my tummy, across my chest, down my arm</i></label>
+<label class="c"><input type="checkbox"> ask: where, when, how long, what kind of pain</label>
+<label class="c"><input type="checkbox"> present a patient with pain to a colleague</label></div>
+<div class="box"><h3>Focus for next lesson <span class="ru">На что обратить внимание</span></h3>
+<label class="c"><input type="checkbox"> <b>my / your</b> before a body part</label>
+<label class="c"><input type="checkbox"> <b>Where does it hurt?</b> (does + it + hurt)</label>
+<label class="c"><input type="checkbox"> <b>in</b> my chest · <b>across</b> my chest · <b>into</b> my neck · <b>down</b> my arm</label></div>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(s,e){return (e||document).querySelector(s)};
+var rand=function(){return Math.random()-.5};
+var SC={r:0,n:0};
+function upd(){$("#sc").textContent=SC.r+" / "+SC.n}
+function score(ok){SC.n++;if(ok)SC.r++;upd()}
+/* sound */
+var V=null,OK=!!window.speechSynthesis,snd=true;
+function pv(){var v=speechSynthesis.getVoices().filter(function(x){return /^en[-_]GB/i.test(x.lang)});V=null;[/natural|online/i,/sonia|libby|ryan|maisie|thomas/i,/google uk/i,/daniel|kate|serena|martha|oliver/i].some(function(r){return v.some(function(x){if(r.test(x.name)){V=x;return true}})});if(!V&&v.length)V=v[0]}
+if(OK){pv();speechSynthesis.onvoiceschanged=pv}else{document.body.classList.add("ns");$("#nosnd").style.display="block";$("#snb").style.display="none";$("#spd").style.display="none"}
+function say(t){if(!OK||!snd||!t)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=+$("#spd").value;if(V)u.voice=V;speechSynthesis.speak(u)}
+function S(t){return '<button type="button" class="sp" data-say="'+t.replace(/"/g,"&quot;")+'" aria-label="Listen">🔊</button>'}
+$("#snb").onclick=function(){snd=!snd;if(!snd&&OK)speechSynthesis.cancel();this.textContent="🔊 British sound: "+(snd?"ON":"OFF");document.body.classList.toggle("mute",!snd)};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(b)say(b.getAttribute("data-say"))});
+/* quiz helpers */
+function mcq(id,items){var root=$("#"+id);items.forEach(function(it,i){var d=document.createElement("div");d.className="q"+(it.lis?" lis":"");
+var ord=it.o.map(function(_,k){return k}).sort(rand),h="<div>"+(i+1)+". "+it.q+(it.say?S(it.say):"")+"</div><div>";
+ord.forEach(function(k){h+='<button type="button" class="opt" data-k="'+k+'">'+it.o[k]+"</button>"});
+d.innerHTML=h+'</div><div class="fb"></div>';
+d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b)return;var k=+b.dataset.k,f=$(".fb",d);if(!d._d){d._d=1;score(k==it.a)}
+if(k==it.a){b.className="opt ok";f.className="fb ok";f.innerHTML="✓ "+it.why+(it.say2?S(it.say2):"")}else{b.className="opt no";f.className="fb no";f.innerHTML="✗ "+(it.w||"Пока не совсем. Попробуйте ещё раз.")}});root.appendChild(d)})}
+function build(id,sents){var root=$("#"+id);sents.forEach(function(s,i){var d=document.createElement("div");d.className="q";var w=s.split(" "),pool=w.map(function(x,k){return{w:x,k:k}}).sort(rand),bl=[];
+d.innerHTML='<div>Build the sentence '+(i+1)+' <span class="ru">(нажимайте на слова по порядку)</span></div><div class="built"></div><div class="pl"></div><div class="fb"></div>';
+var B=$(".built",d),P=$(".pl",d),F=$(".fb",d);
+function draw(){B.innerHTML="";P.innerHTML="";bl.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=t.w;b.onclick=function(){pool.push(bl.splice(j,1)[0]);F.className="fb";draw()};B.appendChild(b)});pool.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=t.w;b.onclick=function(){bl.push(pool.splice(j,1)[0]);draw();if(!pool.length)chk()};P.appendChild(b)})}
+function chk(){var t=bl.map(function(x){return x.w}).join(" "),ok=t===s;if(!d._d){d._d=1;score(ok)}
+if(ok){F.className="fb ok";F.innerHTML="✓ "+s+S(s)}else{F.className="fb no";F.innerHTML="✗ Попробуйте ещё раз.";pool=pool.concat(bl);bl=[];setTimeout(draw,900)}}
+draw();root.appendChild(d)})}
+function gd(id,lines,exps){var root=$("#"+id),g=0,gaps=[],txt=[],done=0;
+var html=lines.map(function(l){var t=l[1].replace(/\[([^\]]+)\]/g,function(m,a){var o=a.split("|");gaps.push(o[0]);o=o.slice().sort(rand);
+return '<select data-g="'+(g++)+'"><option value="">…</option>'+o.map(function(x){return"<option>"+x+"</option>"}).join("")+"</select><span class='mk'></span>"});
+txt.push(l[1].replace(/\[([^|\]]+)(?:\|[^\]]*)?\]/g,"$1"));
+return '<div class="ln" data-r="'+l[0]+'"><b>'+l[0]+':</b> <span class="tx">'+t+"</span></div>"}).join("");
+var full=txt.join(" ");
+root.innerHTML='<div class="box">'+html+'<button type="button" class="btn k">Check</button><button type="button" class="btn alt l">🔊 Listen to the whole dialogue</button><br><span class="ru">Скрыть:</span> <button type="button" class="btn alt" data-h="all">Show all</button><button type="button" class="btn alt" data-h="Doctor">Hide Doctor</button><button type="button" class="btn alt" data-h="Patient">Hide Patient</button><div class="fb"></div></div>';
+var F=$(".fb",root);
+$(".k",root).onclick=function(){var sel=[].slice.call(root.querySelectorAll("select")),r=0,bad=[];
+if(sel.some(function(s){return !s.value})){F.className="fb no";F.textContent="Заполните все пропуски и нажмите Check ещё раз.";return}
+sel.forEach(function(s){var i=+s.dataset.g,ok=s.value===gaps[i];if(ok)r++;else bad.push(i);s.nextSibling.textContent=ok?" ✓":" ✗"});
+if(!done){done=1;SC.n+=gaps.length;SC.r+=r;upd()}
+if(!bad.length){F.className="fb ok";F.innerHTML="✓ "+r+" / "+gaps.length+". Excellent! Теперь прочитайте диалог по ролям и поменяйтесь."}
+else{F.className="fb no";F.innerHTML="✗ "+r+" / "+gaps.length+". Исправьте ✗ и нажмите Check ещё раз:<br>"+bad.map(function(i){return"• "+exps[i]}).join("<br>")}};
+$(".l",root).onclick=function(){say(full)};
+root.addEventListener("click",function(e){var h=e.target.closest("[data-h]");if(h){var m=h.dataset.h;[].forEach.call(root.querySelectorAll(".ln"),function(x){x.classList.toggle("blur",m!=="all"&&x.dataset.r===m)});return}
+var ln=e.target.closest(".ln.blur");if(ln)ln.classList.remove("blur")})}
+/* data */
+var W2=[["neck","/nek/","шея (cervical)","It goes up into my neck.","cervical"],
+["jaw","/dʒɔː/","челюсть; «j» как [dʒ]","I've got a pain in my jaw.","mandible"],
+["collarbone","/ˈkɒl·ə·bəʊn/","ключица","The pain is above my collarbone.","clavicle"],
+["chest","/tʃest/","грудь, грудная клетка","There is a tightness across my chest.","thorax"],
+["armpit","/ˈɑːm·pɪt/","подмышка","I've got a lump in my armpit.","axilla"],
+["elbow","/ˈel·bəʊ/","локоть","It goes down to my elbow.","cubitus"],
+["wrist","/rɪst/","запястье; «w» не читается","My wrist is swollen.","carpus"],
+["tummy","/ˈtʌm·i/","живот (belly — тоже живот)","My little boy has a tummy ache.","abdomen"],
+["belly button","/ˈbel·i ˌbʌt·n/","пупок","I've got some spots around my belly button.","umbilicus"],
+["groin","/ɡrɔɪn/","пах","I've got a lump in my groin.","inguinal region"],
+["kneecap","/ˈniː·kæp/","коленная чашечка; «k» не читается","I've hurt my kneecap.","patella"],
+["shin","/ʃɪn/","голень спереди","I've got a pain in my shin.","tibia"],
+["loin","/lɔɪn/","боковая поясничная область","The pain starts in my loin.","lumbar region"],
+["shoulder blade","/ˈʃəʊl·də ˌbleɪd/","лопатка (на спине)","It's between my shoulder blades.","scapula"]];
+function wd(n){return W2.filter(function(w){return w[0]===n})[0]}
+var HS=[["neck",150,76],["jaw",178,50],["collarbone",120,90],["chest",150,118],["armpit",100,112],["elbow",68,150],["wrist",54,208],["tummy",126,160],["belly button",150,188],["groin",150,218],["kneecap",122,290],["shin",121,325]];
+$("#hs").innerHTML=HS.map(function(h,i){return '<g class="hs" data-h="'+h[0]+'" tabindex="0"><circle cx="'+h[1]+'" cy="'+h[2]+'" r="12"/><text x="'+h[1]+'" y="'+(h[2]+5)+'">'+(i+1)+'</text></g>'}).join("");
+document.addEventListener("click",function(e){var h=e.target.closest(".hs");if(!h)return;var w=wd(h.dataset.h);say(w[0]);$("#info").innerHTML="<b style='font-size:1.4rem'>"+h.querySelector("text").textContent+". "+w[0]+"</b> "+S(w[0])+"<br>"+w[1]+" · <i>"+w[4]+"</i>"+S(w[4])+"<br><span class='ru'>"+w[2]+"</span><br><i>"+w[3]+"</i>"+S(w[3])});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("hs"))e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))});
+var ORG={spleen:["The spleen is on the left, under your ribs.","It cleans your blood."],pancreas:["The pancreas is behind your stomach.","It helps you digest food."],diaphragm:["The diaphragm is a muscle under the lungs.","It helps you breathe."],windpipe:["The windpipe is the tube to your lungs.","Air goes down the windpipe to the lungs."]};
+var Q=[["Попросите показать, где болит","Can you show me where it hurts?","Can you … me where it …?","📍","Here, in the middle of my tummy."],
+["Спросите, куда отдаёт боль","Does the pain go anywhere else? Does it go up into your neck or down your arm?","Does the pain … anywhere …? Does it go … into your … or … your arm?","↗️","It goes up into my neck."],
+["Спросите, где боль начинается и куда идёт","Where does the pain start, and where does it go?","Where does the pain …, and where does it …?","🚩","It starts in my loin and goes down into my groin."],
+["Спросите про шишку в подмышке","How long have you had the lump in your armpit?","How … have you had the … in your …?","🔍","About two weeks."],
+["Когда началась боль?","When did the pain start?","When did the pain …?","🕒","It started yesterday evening."],
+["Какая боль по характеру?","What is the pain like? Is it sharp, dull or burning?","What is the pain …? Is it …, dull or …?","💢","It's a dull pain."],
+["Спросите маму про живот ребёнка","Is the pain around his belly button?","Is the pain … his belly …?","🧒","Yes, it's around his belly button."],
+["Колено: когда болит?","Does your kneecap hurt when you climb the stairs?","Does your … hurt when you … the …?","🪜","Yes, at the front of my knee."]];
+var PB=[["Where?",["in the middle of my tummy","across my chest","in my loin, on the right side","around my belly button"]],["Spreads?",["goes up into my neck","goes down my left arm","goes down into my groin","stays in one place"]],["Kind?",["a sharp pain","a dull pain","a burning pain","a cramping pain"]],["How long?",["a few seconds","about ten minutes","about thirty minutes","two or three days"]],["When?",["when I move","when I walk fast","after meals","at night"]],["Other?",["I feel sick.","I have a fever.","I have no other symptoms."]]];
+var CS=["<b>Case 1:</b> Mr Petrov, 45. Справа в пояснице, идёт вниз в пах, острая, схваткообразная, волнами, 30 минут, тошнота.","<b>Case 2:</b> Mrs Ivanova, 58. Сдавление поперёк груди, идёт вверх в шею и вниз по левой руке, 10 минут, при быстрой ходьбе, потливость.","<b>Case 3:</b> Anna, 7 (говорит мама). Боль вокруг пупка, с вчерашнего дня, тупая, тошнота, температура 38."];
+var M="I have a 45-year-old man with severe pain in his right loin. The pain starts in his loin and goes down into his groin. It is a sharp, cramping pain that comes in waves. It lasts about thirty minutes. He feels sick.";
+var SIT=[["Мама говорит: «У моего сына болит животик». Спросите, где именно болит и как давно.","tummy ache · where · around the belly button · how long","My little boy has a tummy ache. / Can you show me where it hurts? / How long has he had it?"],
+["Пациент нашёл шишку в паху и боится. Спросите, как давно она появилась, и скажите, что осмотрите.","lump · groin · how long · examine","I've got a lump in my groin. / How long have you had it? / I'm going to examine your groin."],
+["В карте написано «inguinal swelling». Пациент спрашивает, что это значит. Объясните простыми словами.","inguinal swelling · lump · groin","What does inguinal swelling mean? / It means a lump in your groin."],
+["Пациент с болью в пояснице сбоку. Выясните, где боль начинается и куда идёт.","where · start · loin · go down · groin","Where does the pain start? / It starts in my loin. / Does it go down into your groin?"]];
+var TR=[["The pain goes in my arm.","The pain goes down my arm.","Для распространения боли: goes up into / down / into, не просто in."],
+["I have pain in stomach.","I have a pain in my stomach.","Перед частью тела нужен my / your. Конкретная боль: a pain; общая: stomach pain."],
+["Where it hurts?","Where does it hurt?","Вопрос: where + does + it + глагол без -s."],
+["The pain is on the chest.","The pain is in my chest.","Боль в груди: in my chest; поперёк груди: across my chest."],
+["I have a lump in groin.","I have a lump in my groin.","Перед частью тела нужно my / your / his."],
+["Show me where hurts you.","Show me where it hurts.","В английском нужно подлежащее it: where it hurts."]];
+/* 1 repeat */
+mcq("q1",[
+{q:"Where is the spleen?",o:["On the left, under the ribs.","On the right, behind the heart.","In the middle of the chest."],a:0,why:"<b>Селезёнка</b> — слева, под рёбрами.",say2:"The spleen is on the left, under the ribs."},
+{q:"The pancreas helps you ___ food.",o:["digest","digestion","to digest"],a:0,why:"<b>help + you + глагол без to</b>: <i>helps you digest</i>.",say2:"The pancreas helps you digest food."},
+{q:"How long ___ the pain last?",o:["does","is","do"],a:0,why:"С глаголом <i>last</i> нужен <b>does</b>.",say2:"How long does the pain last?"},
+{q:"Острая боль: I have ___.",o:["a sharp pain","sharp pain","the sharp pain"],a:0,why:"С прилагательным нужен артикль: <b>a sharp pain</b>.",say2:"I have a sharp pain."},
+{q:"🔊 Listen and choose the word.",say:"lungs",lis:1,o:["lungs","lunch","launch"],a:0,why:"<b>Lungs</b> /lʌŋz/ — лёгкие, их два."}]);
+var og=$("#og");og.innerHTML=Object.keys(ORG).map(function(k){return"<option>"+k+"</option>"}).join("");
+$("#ogm").onclick=function(){var o=ORG[og.value],t=o[0]+" "+o[1],m=$("#ogt");m.style.display="block";m.innerHTML=t+S(t);say(t)};
+og.onchange=function(){$("#ogt").style.display="none"};
+$("#ogr").onclick=function(){og.selectedIndex=Math.floor(Math.random()*og.options.length);$("#ogt").style.display="none"};
+/* 3 words */
+$("#wt").innerHTML=W2.map(function(w){return"<tr><td><b>"+w[0]+"</b>"+S(w[0])+"<br><small>"+w[1]+"</small></td><td><i>"+w[4]+"</i>"+S(w[4])+"<br><span class='ru'>"+w[2]+"</span></td><td><i>"+w[3]+"</i>"+S(w[3])+"</td></tr>"}).join("");
+$("#pw").innerHTML=[["a pain in my tummy","боль в животе"],["a tightness across my chest","сдавление поперёк груди"],["spots around my belly button","высыпания вокруг пупка"],["It goes up into my neck.","Отдаёт вверх в шею."],["It goes down my left arm.","Отдаёт вниз по левой руке."],["It goes down into my groin.","Отдаёт вниз в пах."]].map(function(r){return"<tr><td><b>"+r[0]+"</b>"+S(r[0])+"</td><td class='ru'>"+r[1]+"</td></tr>"}).join("");
+var GS=[["It\u2019s like a t_ghtness ac__ss my ch_st, and it g__s up i_to my n_ck and d__n my l_ft a_m.","It's like a tightness across my chest, and it goes up into my neck and down my left arm.","Как будто сдавление поперёк груди, оно идёт вверх в шею и вниз по левой руке."],["It st_rts in my l__n and g__s d__n in_o my gr__n.","It starts in my loin and goes down into my groin.","Начинается в боку поясницы и идёт вниз в пах."]];
+$("#mp").innerHTML=GS.map(function(g,i){return"<div class='q'><b style='font-size:1.15rem;letter-spacing:.03em'>"+g[0]+"</b><br><button type='button' class='btn alt gs' data-i='"+i+"'>Show answer</button><div class='gsa' style='display:none'><b>"+g[1]+"</b>"+S(g[1])+"<br><span class='ru'>"+g[2]+"</span></div></div>"}).join("");
+$("#mp").addEventListener("click",function(e){var b=e.target.closest(".gs");if(!b)return;var a=b.nextElementSibling,o=a.style.display==="none";a.style.display=o?"block":"none";b.textContent=o?"Hide answer":"Show answer";if(o)say(GS[+b.dataset.i][1])});
+/* 4 practice */
+mcq("q4",[
+{q:"How do you say <i>axilla</i> to a patient?",o:["armpit","elbow","groin"],a:0,why:"<b>Axilla</b> = <i>armpit</i> — подмышка.",say2:"armpit"},
+{q:"How do you say <i>patella</i> to a patient?",o:["kneecap","shin","ankle"],a:0,why:"<b>Patella</b> = <i>kneecap</i>.",say2:"kneecap"},
+{q:"My little boy's got a ___ ache.",o:["tummy","armpit","wrist"],a:0,why:"<b>Tummy ache</b> — боль в животе (abdominal pain).",say2:"My little boy's got a tummy ache."},
+{q:"The pain goes up ___ my neck.",o:["into","at","on"],a:0,why:"<b>Goes up into</b> my neck — отдаёт вверх в шею.",say2:"The pain goes up into my neck."},
+{q:"I've got a pain ___ my tummy.",o:["in","on","at"],a:0,why:"<b>In my tummy</b> — боль внутри живота.",say2:"I've got a pain in my tummy."},
+{q:"The kneecap is part of the ___.",o:["lower limb","upper limb","trunk"],a:0,why:"<b>Lower limb</b> — нога. <i>Upper limb</i> — рука, <i>trunk</i> — туловище."},
+{q:"🔊 Listen and choose the word.",say:"wrist",lis:1,o:["wrist","list","fist"],a:0,why:"<b>Wrist</b> /rɪst/ — запястье; «w» не читается."}]);
+build("q4",["It goes up into my neck and down my left arm.","The pain starts in my loin and goes into my groin."]);
+/* 5 dialogues */
+gd("da",[["Doctor","Where exactly is the pain?"],["Patient","It's like a tightness across my [chest|knee|shin]."],["Doctor","Does it go anywhere else?"],["Patient","Yes, it goes up [into|at|on] my neck and down my left [arm|shin|groin]."],["Doctor","How long does it last?"],["Patient","About ten minutes. It comes on when I [walk|walks] fast."]],
+["<i>Across my chest</i> — поперёк груди.","<i>Goes up into my neck</i> — идёт вверх в шею.","<i>Down my left arm</i> — вниз по левой руке.","После <b>I</b> глагол без -s: <i>when I walk</i>."]);
+gd("dc",[["Patient","I have a bad pain in my [loin|jaw|wrist]."],["Doctor","Does the pain go anywhere?"],["Patient","Yes, it starts in my loin and goes down [into|at] my [groin|armpit]."],["Doctor","Is it a constant pain?"],["Patient","No, it comes and goes. It's a [sharp|sharply] pain."]],
+["<i>Loin</i> — боковая поясничная область.","<i>Goes down into</i> — идёт вниз в.","<i>Groin</i> — пах: боль при почечной колике идёт вниз в пах.","Перед существительным — прилагательное <i>sharp</i>, не наречие."]);
+/* 6 circuit */
+var ci=0,sh=0;
+var rv=0;
+function cue(){var l=$("#lvl").value,q=Q[ci],h="<small class='ru'>Question "+(ci+1)+" / 8 · Ask the patient:</small><br>";
+if(l==1){h+="<b>"+q[2]+"</b><br>"+((rv||sh)?"<span class='ru'>"+q[0]+"</span>":"<button type='button' class='btn alt' id='rb'>👁 Show Russian</button>")}
+else if(l==2)h+="<b>"+q[0]+"</b>";else h+="<b style='font-size:2.2rem'>"+q[3]+"</b>";
+$("#cue").innerHTML=h;var rb=$("#rb");if(rb)rb.onclick=function(){rv=1;cue()};
+$("#mod").style.display=sh?"block":"none";$("#mod").innerHTML=q[1]+S(q[1])+"<br><span class='ru'>Patient:</span> <i>"+q[4]+"</i>"}
+$("#lvl").onchange=function(){sh=0;rv=0;cue()};
+$("#nx").onclick=function(){ci=(ci+1)%8;sh=0;rv=0;cue()};
+$("#pv").onclick=function(){ci=(ci+7)%8;sh=0;rv=0;cue()};
+$("#sm").onclick=function(){sh=!sh;cue();if(sh)say(Q[ci][1])};
+cue();
+$("#pb").innerHTML=PB.map(function(p,i){return"<label>"+p[0]+" <select data-p='"+i+"'>"+p[1].map(function(o){return"<option>"+o+"</option>"}).join("")+"</select></label>"}).join("");
+var hid=0,pt="";
+function ptxt(){var v=[].map.call(document.querySelectorAll("#pb select"),function(s){return s.value});pt="The pain is "+v[0]+". It "+v[1]+". It is "+v[2]+". It lasts "+v[3]+". It comes on "+v[4]+". "+v[5];$("#ptxt").textContent=hid?"…":pt;$("#ph").textContent=hid?"Show text":"Hide text"}
+$("#pb").onchange=ptxt;
+$("#pl").onclick=function(){say(pt)};
+$("#ph").onclick=function(){hid=!hid;ptxt()};
+$("#pr").onclick=function(){[].forEach.call(document.querySelectorAll("#pb select"),function(s){s.selectedIndex=Math.floor(Math.random()*s.options.length)});ptxt()};
+ptxt();
+$("#cases").innerHTML=CS.map(function(c){return"<p class='cs'>"+c+"</p>"}).join("");
+$("#dc3").onclick=function(){var k=Math.floor(Math.random()*CS.length);[].forEach.call(document.querySelectorAll(".cs"),function(p,i){p.classList.toggle("hl",i===k)})};
+$("#cl").innerHTML=Q.map(function(q,i){return"<label class='c'><input type='checkbox'> "+(i+1)+". <span class='ru'>"+q[0]+"</span></label>"}).join("");
+$("#mdl").onclick=function(){var m=$("#mdt");m.style.display="block";m.innerHTML=M+S(M);say(M)};
+/* 7 real life */
+var si=0,swp=0;
+function sit(){var l=$("#sl").value,s=SIT[si],h="<small class='ru'>Situation "+(si+1)+" / "+SIT.length+" · You are the <b>"+(swp?"patient":"doctor")+"</b></small><br><b>"+s[0]+"</b>";
+if(l<3)h+="<br><small>"+s[1]+"</small>";
+if(l==1)h+="<br><small><i>"+s[2].split(" / ").join("<br>")+"</i></small>"+S(s[2].split(" / ").join(". "));
+$("#sit").innerHTML=h}
+$("#sl").onchange=sit;
+$("#sn").onclick=function(){si=(si+1)%SIT.length;swp=0;sit()};
+$("#sb").onclick=function(){si=(si+SIT.length-1)%SIT.length;swp=0;sit()};
+$("#sr").onclick=function(){si=Math.floor(Math.random()*SIT.length);swp=0;sit()};
+$("#sw").onclick=function(){swp=!swp;sit()};
+sit();
+var bw=$("#bw");bw.innerHTML=W2.map(function(w){return"<option>"+w[4]+"</option>"}).join("");
+$("#bwm").onclick=function(){var w=W2.filter(function(x){return x[4]===bw.value})[0],m=$("#bwt");m.style.display="block";m.innerHTML="<b>"+w[0]+"</b>"+S(w[0])+"<br>"+w[3]+S(w[3]);say(w[0]+". "+w[3])};
+bw.onchange=function(){$("#bwt").style.display="none"};
+$("#bwr").onclick=function(){bw.selectedIndex=Math.floor(Math.random()*bw.options.length);$("#bwt").style.display="none"};
+/* 8 traps */
+$("#tr").insertAdjacentHTML("beforeend",TR.map(function(t){return"<tr><td><span style='color:var(--red)'>✗ "+t[0]+"</span></td><td><b>✓ "+t[1]+"</b>"+S(t[1])+"</td><td class='ru'>"+t[2]+"</td></tr>"}).join(""));
+var di=0,ds=0;
+function dr(){$("#dr").innerHTML="<small class='ru'>"+(di+1)+" / "+TR.length+" · Say the correct sentence:</small><br><b style='color:var(--red)'>"+TR[di][0]+"</b>"+(ds?"<br><b>✓ "+TR[di][1]+"</b>"+S(TR[di][1])+"<br><span class='ru'>"+TR[di][2]+"</span>":"")}
+$("#drs").onclick=function(){ds=1;dr();say(TR[di][1])};
+$("#drn").onclick=function(){di=(di+1)%TR.length;ds=0;dr()};
+$("#drb").onclick=function(){di=(di+TR.length-1)%TR.length;ds=0;dr()};
+dr();
+/* nav, timer */
+var ST=[["s1","1 Repeat",5],["s2","2 Patients",2],["s3","3 Words",8],["s4","4 Practice",5],["s5","5 Dialogues",6],["s6","6 Circuit",20],["s7","7 Real life",8],["s8","8 Mistakes",4],["s9","9 Finish",2]];
+$("#nav").innerHTML=ST.map(function(s){return'<a href="#'+s[0]+'" id="n'+s[0]+'">'+s[1]+" · "+s[2]+"′</a>"}).join(" ");
+var tt=null,sec=0;
+$("#go").onclick=function(){if(tt){clearInterval(tt);tt=null;$("#go").textContent="▶ Timer";return}
+tt=setInterval(function(){sec++;var m=Math.floor(sec/60);$("#clk").textContent=m+":"+("0"+sec%60).slice(-2);var c=0,k=0;ST.forEach(function(s,i){c+=s[2];if(m>=c-s[2]&&m<c)k=i});ST.forEach(function(s,i){$("#n"+s[0]).className=i==k?"on":""})},1000);$("#go").textContent="⏸ Pause"};
+})();
+</script></body></html>

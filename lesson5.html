@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5 – Speaking: the chest, the spleen and the pancreas</title>
+<style>
+:root{--ink:#012169;--red:#c8102e;--grey:#5a6482;--soft:#eef1f8;--sans:"Gill Sans","Trebuchet MS",Calibri,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe5f2;color:var(--ink);font:1.05rem/1.55 Georgia,serif}
+main{max-width:860px;margin:0 auto;background:#fff;padding:0 1.5rem 3rem}
+#bar{position:sticky;top:0;z-index:9;background:var(--ink);border-bottom:4px solid var(--red);color:#fff;font-family:var(--sans);padding:.5rem 1.5rem;margin:0 -1.5rem;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;font-size:.9rem}
+#bar a{color:#fff;border:1px solid #fff;border-radius:99px;padding:0 .55rem;text-decoration:none}
+#bar a.on{background:#fff;color:var(--ink)}
+#bar .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+button,select,textarea{font:inherit;font-family:var(--sans);color:var(--ink)}
+select{border:1px solid var(--ink);background:#fff;padding:.1rem .3rem}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:.2rem .9rem;cursor:pointer;margin:.3rem .3rem 0 0}
+.btn.alt{background:#fff;color:var(--ink)}
+h1,h2{font-family:var(--sans);font-weight:400}
+h1{margin:1.5rem 0 .5rem}
+h2{display:flex;gap:.6rem;align-items:center;margin:2.4rem 0 .4rem;scroll-margin-top:4rem;font-size:1.5rem}
+h2 .n{background:var(--red);color:#fff;padding:0 .5rem;font-size:1rem;font-weight:700}
+h2 .t{margin-left:auto;font-size:.9rem;color:var(--grey)}
+.box{border:1px solid var(--ink);border-top:4px solid var(--red);padding:.4rem 1rem 1rem;margin:1rem 0}
+.box h3{font:700 1rem var(--sans);margin:.5rem 0}
+.ru{color:var(--grey);font-family:var(--sans);font-size:.95rem}
+.sp{border:1px solid var(--ink);background:#fff;border-radius:99px;cursor:pointer;padding:0 .5rem;margin-left:.3rem}
+.q{border-bottom:1px dotted #9aa5c4;padding:.6rem 0}
+.opt,.tok{font-family:var(--sans);border:1px solid var(--ink);background:#fff;border-radius:99px;padding:.15rem .8rem;margin:.2rem .3rem 0 0;cursor:pointer}
+.opt.ok{background:var(--soft);border-width:3px}
+.opt.no{border-style:dashed;border-color:var(--red);color:var(--red)}
+.built{min-height:2.4rem;border-bottom:2px solid var(--ink);margin:.3rem 0}
+.fb{margin-top:.4rem;padding:.3rem .7rem;font:.95rem var(--sans);display:none}
+.fb.ok{display:block;background:var(--soft);border-left:5px solid var(--ink)}
+.fb.no{display:block;border:1px dashed var(--red);border-left:5px dashed var(--red)}
+.dia{display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:1rem;align-items:start}
+@media(max-width:640px){.dia{grid-template-columns:1fr}}
+svg .hs{cursor:pointer}svg .hs circle{fill:var(--red)}svg .hs text{fill:#fff;font:700 13px var(--sans);text-anchor:middle}
+#info{background:var(--soft);padding:.6rem 1rem;font-family:var(--sans);min-height:4.5rem}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.97rem}
+td,th{border-bottom:1px dotted #9aa5c4;padding:.4rem .3rem;vertical-align:top;text-align:left}
+th{border-bottom:2px solid var(--ink)}
+.card{font-size:1.25rem;background:var(--soft);padding:1rem;border-left:6px solid var(--red);min-height:5.5rem}
+.pt{font-size:1.15rem;border:2px dashed var(--ink);padding:.7rem 1rem;margin:.6rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.4rem .8rem;font-family:var(--sans);align-items:center}
+label.c{display:block;font-family:var(--sans);padding:.15rem 0}
+.ln{padding:.3rem 0;font-family:var(--sans)}
+.ln.blur{cursor:pointer}.ln.blur .tx{filter:blur(6px)}
+.hl{background:var(--soft);border-left:5px solid var(--red);padding:.3rem .6rem}
+#nosnd{display:none}
+.ns .sp,.ns .lis,.mute .sp,.mute .lis{display:none}
+@media print{body{background:#fff}#bar{position:static}main{max-width:none}.btn,.sp{display:none}}
+</style></head><body><main>
+<div id="bar"><b id="sc">0 / 0</b>
+<span id="nav"></span>
+<span class="r"><span id="clk">0:00</span><button class="btn alt" id="go" type="button" style="margin:0">▶ Timer</button>
+<button class="btn alt" id="snb" type="button" style="margin:0">🔊 British sound: ON</button>
+<select id="spd" aria-label="Sound speed"><option value=".7">Slow</option><option value=".85" selected>Normal</option><option value="1">Fast</option></select></span></div>
+
+<h1>Lesson 5: Speaking – the chest, the spleen and the pancreas</h1>
+<div class="box"><p><b>Today:</b> 1 warm-up · 2 your patients · 3 two new organs: spleen and pancreas · 4 practice · 5 dialogues · 6 speaking circuit (20 minutes) · 7 real-life situations · 8 your mistakes · 9 finish. Press 🔊 to listen (British English).</p>
+<p class="ru">Сегодня: повторяем ваши ошибки, учим несколько простых слов, чтобы сказать пациенту, где находятся селезёнка и поджелудочная железа, разбираем диалоги и много говорим. Кнопка «British sound» включает и выключает звук, рядом выбор скорости. Лучше всего звук работает в Microsoft Edge на компьютере.</p>
+<p class="ru" id="nosnd">⚠ В этом браузере нет звука, поэтому кнопки звука и упражнения на слух скрыты. Откройте страницу в Microsoft Edge.</p></div>
+
+<!-- 1 -->
+<h2 id="s1"><span class="n">1</span>Warm-up: your sentences<span class="t">4 min</span></h2>
+<p class="ru">Это предложения из ваших прошлых ошибок. Выберите правильный вариант.</p>
+<div id="q1"></div>
+<div class="box"><h3>Say the chest words <span class="ru">Скажите слова вслух, потом проверьте себя кнопкой 🔊</span></h3>
+<div class="row" id="cw"></div>
+<p class="ru">Следите за звуками: <b>heart</b> — «r» не читается; <b>diaphragm</b> — «g» не читается; <b>bronchioles</b> — ударение на BRON.</p></div>
+
+<!-- 2 -->
+<h2 id="s2"><span class="n">2</span>Lead-in: your patients<span class="t">2 min</span></h2>
+<div class="box"><p>Many patients do not know <b>where</b> the spleen and the pancreas are, or <b>what</b> they do. How would you explain them to a patient, in English?</p>
+<p class="ru">Многие пациенты не знают, где находятся селезёнка и поджелудочная железа и какие у них функции. Как вы объясните это пациенту по-английски? Сначала поговорим о ваших пациентах.</p>
+<table id="lead"></table>
+<p class="ru">Отвечайте вслух, используйте начало фразы справа. Нужны 2–3 предложения.</p></div>
+
+<!-- 3 -->
+<h2 id="s3"><span class="n">3</span>New words: spleen and pancreas<span class="t">7 min</span></h2>
+<div class="box"><h3>Click a number. Listen and repeat. <span class="ru">Нажмите на номер, послушайте, повторите.</span></h3>
+<div class="dia"><svg viewBox="0 0 300 330" role="img" aria-label="Body diagram: stomach, spleen, pancreas, ribs">
+<circle cx="150" cy="38" r="28" fill="#e9edf6" stroke="#012169" stroke-width="2"/>
+<path d="M105 70 L105 92 Q58 102 55 165 L55 325 H245 L245 165 Q242 102 195 92 L195 70" fill="#e9edf6" stroke="#012169" stroke-width="2"/>
+<path d="M66 125 Q150 175 234 125 M62 148 Q150 205 238 148 M60 171 Q150 235 240 171" stroke="#8fa5d9" stroke-width="3" fill="none"/>
+<path d="M142 188 C130 176 160 166 184 178 C204 190 196 218 172 220 C152 222 146 204 142 188 Z" fill="#f2c9c9" stroke="#012169" stroke-width="2"/>
+<path d="M104 236 C130 224 170 216 214 226 C222 230 214 240 204 240 C170 236 130 246 108 248 C98 248 96 240 104 236 Z" fill="#8fa5d9" stroke="#012169" stroke-width="2"/>
+<ellipse cx="216" cy="166" rx="12" ry="22" transform="rotate(18 216 166)" fill="#c8102e" opacity=".85" stroke="#012169" stroke-width="2"/>
+<text x="105" y="316" font-family="Gill Sans,Trebuchet MS,Arial,sans-serif" font-size="12" fill="#5a6482" text-anchor="middle">patient’s right</text>
+<text x="198" y="316" font-family="Gill Sans,Trebuchet MS,Arial,sans-serif" font-size="12" fill="#5a6482" text-anchor="middle">patient’s left</text>
+<g class="hs" data-h="spleen" tabindex="0"><circle cx="228" cy="148" r="12"/><text x="228" y="153">1</text></g>
+<g class="hs" data-h="stomach" tabindex="0"><circle cx="160" cy="198" r="12"/><text x="160" y="203">2</text></g>
+<g class="hs" data-h="pancreas" tabindex="0"><circle cx="130" cy="238" r="12"/><text x="130" y="243">3</text></g>
+<g class="hs" data-h="ribs" tabindex="0"><circle cx="86" cy="156" r="12"/><text x="86" y="161">4</text></g></svg>
+<div id="info"><span class="ru">Нажмите на красный номер. Слева на картинке — правая сторона пациента, справа — левая.</span></div></div></div>
+
+<div class="box"><h3>Key words <span class="ru">Ключевые слова</span></h3><table id="wt"></table></div>
+
+<div class="box"><h3>Where is it? <span class="ru">Где это находится?</span></h3><table id="pw"></table></div>
+<div class="box"><h3>What does it do? <span class="ru">Что это делает?</span></h3><table id="pf"></table>
+<p class="ru"><b>Помните вашу ошибку:</b> после <i>help</i> — <i>you</i> + глагол <b>без to</b>: <i>helps you breathe</i>, <i>helps you digest</i>. Слово <b>pancreas</b> оканчивается на -s, но это единственное число: <i>The pancreas is…</i></p></div>
+
+<div class="box"><h3>Say it to a patient <span class="ru">Скажите пациенту. Послушайте и повторите.</span></h3>
+<div id="mp"></div></div>
+
+<!-- 4 -->
+<h2 id="s4"><span class="n">4</span>Practice: choose and build<span class="t">4 min</span></h2>
+<div id="q4"></div>
+
+<!-- 5 -->
+<h2 id="s5"><span class="n">5</span>Dialogues with support<span class="t">6 min</span></h2>
+<div class="box"><p class="ru">1) Заполните пропуски и нажмите Check. 2) Прочитайте диалог по ролям вслух. 3) Поменяйтесь ролями. 4) Скройте реплики врача (потом пациента) и говорите по памяти: нажмите на размытую строку, чтобы проверить себя.</p></div>
+<h3 style="font-family:var(--sans)">Dialogue A: spleen and pancreas</h3><div id="da"></div>
+<h3 style="font-family:var(--sans)">Dialogue B: chest pain</h3><div id="dc"></div>
+
+<!-- 6 -->
+<h2 id="s6"><span class="n">6</span>Speaking circuit<span class="t">20 min</span></h2>
+<div class="box"><p>Three rounds: from a lot of help to no help. <span class="ru">Три раунда: от подсказок к самостоятельной речи.</span></p></div>
+
+<div class="box"><h3>Round 1 · Quick-fire questions <span class="ru">7 min · задайте вопрос пациенту</span></h3>
+<div class="row"><label>Support: <select id="lvl"><option value="1">Level 1 – key words</option><option value="2">Level 2 – Russian only</option><option value="3">Level 3 – picture only</option></select></label></div>
+<div class="card" id="cue"></div><div id="mod" class="pt" style="display:none"></div>
+<button class="btn alt" id="pv" type="button">← Back</button><button class="btn alt" id="sm" type="button">Show model</button><button class="btn" id="nx" type="button">Next →</button></div>
+
+<div class="box"><h3>Round 2 · Tell the story <span class="ru">6 min · вы пациент</span></h3>
+<div id="pb" class="row"></div>
+<div class="pt" id="ptxt"></div>
+<button class="btn" id="pl" type="button">🔊 Listen</button><button class="btn alt" id="ph" type="button">Hide text</button><button class="btn alt" id="pr" type="button">🎲 Random patient</button>
+<p class="ru">1) Прочитайте вслух. 2) Скройте текст и расскажите по памяти. 3) Отвечайте на вопросы преподавателя как этот пациент.</p></div>
+
+<div class="box"><h3>Round 3 · Case conference <span class="ru">7 min · role-play, потом расскажите коллеге</span></h3>
+<div id="cases"></div>
+<button class="btn alt" id="dc3" type="button">🎲 Draw a case</button>
+<p class="ru">Врач расспрашивает, пациент отвечает по карточке. Потом поменяйтесь ролями и возьмите другую карточку.</p>
+<h3>Doctor’s checklist <span class="ru">Отмечайте вопросы, которые задали</span></h3><div id="cl"></div>
+<h3>Present the patient to a colleague <span class="ru">Расскажите о пациенте коллеге</span></h3>
+<div class="pt">I have a ___-year-old man / woman with chest pain.<br>The pain is in ___ and it is ___ pain.<br>It goes into ___. It lasts ___.<br>It comes on when ___.<br>He / She can walk ___ and climb ___.<br>He / She gets / doesn’t get short of breath.</div>
+<button class="btn alt" id="mdl" type="button">Show model (Case 1)</button>
+<div id="mdt" class="pt" style="display:none"></div></div>
+
+<!-- 7 -->
+<h2 id="s7"><span class="n">7</span>Real life: role-play and “Over to you”<span class="t">6 min</span></h2>
+<div class="box"><h3>Real-life situations <span class="ru">Swap roles: врач ↔ пациент</span></h3>
+<div class="row"><label>Support: <select id="sl"><option value="1">Level 1 – key words + starters</option><option value="2">Level 2 – key words</option><option value="3">Level 3 – Russian only</option></select></label></div>
+<div class="card" id="sit"></div>
+<button class="btn alt" id="sb" type="button">← Back</button><button class="btn alt" id="sw" type="button">🔁 Swap roles</button><button class="btn alt" id="sr" type="button">🎲 Random</button><button class="btn" id="sn" type="button">Next →</button></div>
+
+<div class="box"><h3>Over to you: explain it to a patient <span class="ru">Объясните пациенту по-английски: два коротких предложения</span></h3>
+<div class="row"><label>Organ: <select id="og"></select></label><button class="btn alt" id="ogr" type="button">🎲 Random organ</button></div>
+<div class="pt">The ___ is ___. <span class="ru">(Where is it?)</span><br>It ___ . <span class="ru">(What does it do?)</span></div>
+<button class="btn alt" id="ogm" type="button">Show model</button>
+<div id="ogt" class="pt" style="display:none"></div>
+<h3>Check yourself <span class="ru">Проверьте себя</span></h3>
+<label class="c"><input type="checkbox"> I said where it is.</label>
+<label class="c"><input type="checkbox"> I said what it does.</label>
+<label class="c"><input type="checkbox"> I used simple words that a patient understands.</label>
+</div>
+
+<!-- 8 -->
+<h2 id="s8"><span class="n">8</span>Grammar traps: your mistakes<span class="t">3 min</span></h2>
+<div class="box"><table id="tr"><tr><th>Watch out</th><th>Correct</th><th>Tip</th></tr></table></div>
+<div class="box"><h3>Say it right <span class="ru">Прочитайте ошибочное предложение и скажите правильное вслух</span></h3>
+<div class="card" id="dr"></div>
+<button class="btn alt" id="drb" type="button">← Back</button><button class="btn alt" id="drs" type="button">Show answer</button><button class="btn" id="drn" type="button">Next →</button></div>
+
+<!-- 9 -->
+<h2 id="s9"><span class="n">9</span>Finish<span class="t">2 min</span></h2>
+<div class="box"><h3>I can… <span class="ru">Я умею</span></h3>
+<label class="c"><input type="checkbox"> say where the spleen and the pancreas are</label>
+<label class="c"><input type="checkbox"> say what they do, in two simple sentences</label>
+<label class="c"><input type="checkbox"> ask about chest pain: where, how long, what kind, how far</label>
+<label class="c"><input type="checkbox"> describe a patient with chest pain to a colleague</label></div>
+<div class="box"><h3>Focus for next lesson <span class="ru">На что обратить внимание</span></h3>
+<label class="c"><input type="checkbox"> questions with <b>does</b>: How long <b>does</b> the pain last?</label>
+<label class="c"><input type="checkbox"> <b>helps you + verb</b>: helps you breathe / fight / digest</label>
+<label class="c"><input type="checkbox"> <b>a</b> with an adjective: a sharp pain; without it: chest pain</label>
+<label class="c"><input type="checkbox"> <b>lungs</b> (two) · <b>when</b> you walk, not “during you walk”</label></div>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(s,e){return (e||document).querySelector(s)};
+var rand=function(){return Math.random()-.5};
+var SC={r:0,n:0};
+function upd(){$("#sc").textContent=SC.r+" / "+SC.n}
+function score(ok){SC.n++;if(ok)SC.r++;upd()}
+/* sound */
+var V=null,OK=!!window.speechSynthesis,snd=true;
+function pv(){var v=speechSynthesis.getVoices().filter(function(x){return /^en[-_]GB/i.test(x.lang)});V=null;[/natural|online/i,/sonia|libby|ryan|maisie|thomas/i,/google uk/i,/daniel|kate|serena|martha|oliver/i].some(function(r){return v.some(function(x){if(r.test(x.name)){V=x;return true}})});if(!V&&v.length)V=v[0]}
+if(OK){pv();speechSynthesis.onvoiceschanged=pv}else{document.body.classList.add("ns");$("#nosnd").style.display="block";$("#snb").style.display="none";$("#spd").style.display="none"}
+function say(t){if(!OK||!snd||!t)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=+$("#spd").value;if(V)u.voice=V;speechSynthesis.speak(u)}
+function S(t){return '<button type="button" class="sp" data-say="'+t.replace(/"/g,"&quot;")+'" aria-label="Listen">🔊</button>'}
+$("#snb").onclick=function(){snd=!snd;if(!snd&&OK)speechSynthesis.cancel();this.textContent="🔊 British sound: "+(snd?"ON":"OFF");document.body.classList.toggle("mute",!snd)};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(b)say(b.getAttribute("data-say"))});
+/* quiz helpers */
+function mcq(id,items){var root=$("#"+id);items.forEach(function(it,i){var d=document.createElement("div");d.className="q"+(it.lis?" lis":"");
+var ord=it.o.map(function(_,k){return k}).sort(rand),h="<div>"+(i+1)+". "+it.q+(it.say?S(it.say):"")+"</div><div>";
+ord.forEach(function(k){h+='<button type="button" class="opt" data-k="'+k+'">'+it.o[k]+"</button>"});
+d.innerHTML=h+'</div><div class="fb"></div>';
+d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b)return;var k=+b.dataset.k,f=$(".fb",d);if(!d._d){d._d=1;score(k==it.a)}
+if(k==it.a){b.className="opt ok";f.className="fb ok";f.innerHTML="✓ "+it.why+(it.say2?S(it.say2):"")}else{b.className="opt no";f.className="fb no";f.innerHTML="✗ "+(it.w||"Пока не совсем. Попробуйте ещё раз.")}});root.appendChild(d)})}
+function build(id,sents){var root=$("#"+id);sents.forEach(function(s,i){var d=document.createElement("div");d.className="q";var w=s.split(" "),pool=w.map(function(x,k){return{w:x,k:k}}).sort(rand),bl=[];
+d.innerHTML='<div>Build the sentence '+(i+1)+' <span class="ru">(нажимайте на слова по порядку)</span></div><div class="built"></div><div class="pl"></div><div class="fb"></div>';
+var B=$(".built",d),P=$(".pl",d),F=$(".fb",d);
+function draw(){B.innerHTML="";P.innerHTML="";bl.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=t.w;b.onclick=function(){pool.push(bl.splice(j,1)[0]);F.className="fb";draw()};B.appendChild(b)});pool.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=t.w;b.onclick=function(){bl.push(pool.splice(j,1)[0]);draw();if(!pool.length)chk()};P.appendChild(b)})}
+function chk(){var t=bl.map(function(x){return x.w}).join(" "),ok=t===s;if(!d._d){d._d=1;score(ok)}
+if(ok){F.className="fb ok";F.innerHTML="✓ "+s+S(s)}else{F.className="fb no";F.innerHTML="✗ Попробуйте ещё раз.";pool=pool.concat(bl);bl=[];setTimeout(draw,900)}}
+draw();root.appendChild(d)})}
+function gd(id,lines,exps){var root=$("#"+id),g=0,gaps=[],txt=[],done=0;
+var html=lines.map(function(l){var t=l[1].replace(/\[([^\]]+)\]/g,function(m,a){var o=a.split("|");gaps.push(o[0]);o=o.slice().sort(rand);
+return '<select data-g="'+(g++)+'"><option value="">…</option>'+o.map(function(x){return"<option>"+x+"</option>"}).join("")+"</select><span class='mk'></span>"});
+txt.push(l[1].replace(/\[([^|\]]+)(?:\|[^\]]*)?\]/g,"$1"));
+return '<div class="ln" data-r="'+l[0]+'"><b>'+l[0]+':</b> <span class="tx">'+t+"</span></div>"}).join("");
+var full=txt.join(" ");
+root.innerHTML='<div class="box">'+html+'<button type="button" class="btn k">Check</button><button type="button" class="btn alt l">🔊 Listen to the whole dialogue</button><br><span class="ru">Скрыть:</span> <button type="button" class="btn alt" data-h="all">Show all</button><button type="button" class="btn alt" data-h="Doctor">Hide Doctor</button><button type="button" class="btn alt" data-h="Patient">Hide Patient</button><div class="fb"></div></div>';
+var F=$(".fb",root);
+$(".k",root).onclick=function(){var sel=[].slice.call(root.querySelectorAll("select")),r=0,bad=[];
+if(sel.some(function(s){return !s.value})){F.className="fb no";F.textContent="Заполните все пропуски и нажмите Check ещё раз.";return}
+sel.forEach(function(s){var i=+s.dataset.g,ok=s.value===gaps[i];if(ok)r++;else bad.push(i);s.nextSibling.textContent=ok?" ✓":" ✗"});
+if(!done){done=1;SC.n+=gaps.length;SC.r+=r;upd()}
+if(!bad.length){F.className="fb ok";F.innerHTML="✓ "+r+" / "+gaps.length+". Excellent! Теперь прочитайте диалог по ролям и поменяйтесь."}
+else{F.className="fb no";F.innerHTML="✗ "+r+" / "+gaps.length+". Исправьте ✗ и нажмите Check ещё раз:<br>"+bad.map(function(i){return"• "+exps[i]}).join("<br>")}};
+$(".l",root).onclick=function(){say(full)};
+root.addEventListener("click",function(e){var h=e.target.closest("[data-h]");if(h){var m=h.dataset.h;[].forEach.call(root.querySelectorAll(".ln"),function(x){x.classList.toggle("blur",m!=="all"&&x.dataset.r===m)});return}
+var ln=e.target.closest(".ln.blur");if(ln)ln.classList.remove("blur")})}
+/* data */
+var W2=[["spleen","/spliːn/","селезёнка; долгий звук [iː]","The spleen is on the left, under the ribs."],
+["pancreas","/ˈpæŋ·kri·əs/","поджелудочная железа; ударение на PAN; единственное число","The pancreas is behind the stomach."],
+["stomach","/ˈstʌm·ək/","желудок; «ch» читается как [k]","The pancreas is behind the stomach."],
+["ribs","/rɪbz/","рёбра; одно ребро — rib","The spleen is under the ribs."],
+["blood","/blʌd/","кровь; «oo» читается как короткое [ʌ], не как в «food»","The spleen cleans your blood."],
+["digest","/daɪˈdʒest/","переваривать; ударение на GEST","The pancreas helps you digest food."]];
+function wd(n){return W2.filter(function(w){return w[0]===n})[0]}
+var CW=[["windpipe","трахея"],["airways","дыхательные пути"],["bronchi","бронхи"],["bronchioles","бронхиолы"],["lungs","лёгкие"],["lobes","доли лёгкого"],["heart","сердце"],["diaphragm","диафрагма"]];
+var Q=[
+["Зона боли: локальная или распространённая?","Can you show me where it hurts? Is it in one place, or is it spread out?","show · where · one place · spread out","📍","It's here, in the middle of my chest. / It's spread out across my chest."],
+["Куда отдаёт боль?","Does the pain go anywhere else? Does it go into your arm, neck or jaw?","go anywhere else · arm · neck · jaw","↗️","Yes, it goes into my left arm. / No, it stays here."],
+["Как долго длится?","How long does the pain last?","how long · last","⏱️","It lasts about five minutes. / It lasts a few seconds."],
+["Связана ли с нагрузкой?","Does the pain come on when you exercise or walk fast?","come on · exercise · walk fast","🏃","Yes, it comes on when I walk fast. It goes away when I rest."],
+["Характер боли","What is the pain like? Is it pressing, stabbing, sharp or aching?","what … like · pressing · stabbing · sharp · aching","💢","It's a pressing pain, like a weight on my chest."],
+["Сколько можете пройти по прямой?","How far can you walk on the flat without stopping?","how far · walk · on the flat","🚶","I can walk about two hundred metres."],
+["На какой этаж можете подняться без остановки?","How many floors can you climb without stopping?","how many floors · climb","🪜","I can climb two floors, then I have to stop."],
+["Есть ли одышка при ходьбе?","Do you get short of breath when you walk?","get short of breath · walk","😮‍💨","Yes, a little. / No, only on the stairs."]];
+var PB=[["Where is the pain?",["in the middle of my chest","on the left side of my chest","behind my breastbone"]],["Does it spread?",["goes into my left arm","goes into my neck","goes into my jaw","stays in one place"]],["How long?",["about two minutes","about five minutes","about twenty minutes"]],["What kind?",["a pressing pain","a stabbing pain","a sharp pain","an aching pain"]],["When?",["when I walk fast","when I climb the stairs","when I am stressed","at rest, at night"]],["Walk?",["100 metres","300 metres","one kilometre"]],["Floors?",["one floor","two floors","four floors"]],["Breath?",["I get short of breath when I walk.","I don't get short of breath."]]];
+var CS=["<b>Case 1:</b> Mr Sidorov, 61. Боль за грудиной, давящая, отдаёт в шею, 5 минут, при быстрой ходьбе, проходит в покое. Проходит 300 м, поднимается на 2 этажа, одышка при ходьбе есть.",
+"<b>Case 2:</b> Mrs Smirnova, 49. Слева, колющая, никуда не отдаёт, несколько секунд, при вдохе, с нагрузкой не связана. Проходит 3 км, поднимается на 5 этажей, одышки нет.",
+"<b>Case 3:</b> Mr Volkov, 66. Посередине груди, ноющая, отдаёт в левую руку, 20 минут, в покое, ночью. Проходит 100 м, поднимается на 1 этаж, одышка при ходьбе есть."];
+var M="I have a 61-year-old man with chest pain. The pain is behind his breastbone and it is a pressing pain. It goes into his neck. It lasts about five minutes. It comes on when he walks fast, and it goes away when he rests. He can walk about 300 metres on the flat and climb two floors. He gets short of breath when he walks.";
+var SIT=[["Пациент с болью в верхней левой части живота спрашивает, где находится селезёнка. Объясните и спросите, где именно болит.","spleen · left · under the ribs · behind the stomach · where does it hurt","Where is the spleen? / It is on the left, under the ribs. / Can you show me where it hurts?"],
+["Пациент спрашивает, что делает поджелудочная железа. Объясните двумя короткими предложениями.","pancreas · behind the stomach · helps you digest food","What does the pancreas do? / It is behind the stomach. / It helps you digest food."],
+["Телефонный разговор: пациент говорит «У меня боль в груди». Задайте четыре вопроса.","where · how long · go anywhere else · come on","Hello, doctor. I have chest pain. / How long does the pain last? / Does the pain go anywhere else?"],
+["Пациент говорит о боли в груди. Расспросите о нагрузке и одышке.","how far · walk on the flat · how many floors · short of breath","How far can you walk on the flat? / How many floors can you climb? / Do you get short of breath when you walk?"]];
+var ORG={spleen:["The spleen is on the left, under your ribs.","It cleans your blood."],
+pancreas:["The pancreas is behind your stomach.","It helps you digest food."],
+diaphragm:["The diaphragm is a muscle under the lungs.","It helps you breathe."],
+windpipe:["The windpipe is the tube to your lungs.","Air goes down the windpipe to the lungs."]};
+var TR=[["Air goes down the windpipe to the lung.","Air goes down the windpipe to the lungs.","Лёгких два: lungs."],
+["The diaphragm helps your breath.","The diaphragm helps you breathe.","help + you + глагол без to. Breath — существительное, breathe — глагол."],
+["I have sharp pain.","I have a sharp pain.","С прилагательным нужен артикль a. Без прилагательного: chest pain."],
+["Does the pain is connected with exercise?","Is the pain connected with exercise?","Does и is вместе не ставим. Лучше: Does the pain come on when you exercise?"],
+["How long the pain last?","How long does the pain last?","Вопрос с глаголом last: нужен does."],
+["Do you get short of breath during you walk?","Do you get short of breath when you walk?","During + существительное; перед целой фразой — when."]];
+/* 1 warm-up */
+mcq("q1",[
+{q:"The diaphragm helps you ___.",o:["breathe","breath","to breath"],a:0,why:"<b>help + you + глагол без to</b>: <i>helps you breathe</i>. <i>Breath</i> — существительное.",say2:"The diaphragm helps you breathe."},
+{q:"Острая боль: I have ___.",o:["a sharp pain","sharp pain","the sharp pain"],a:0,why:"С прилагательным нужен артикль: <b>a sharp pain</b>. Без прилагательного: <i>chest pain</i>.",say2:"I have a sharp pain."},
+{q:"How long ___ the pain last?",o:["does","is","do"],a:0,why:"Вопрос с глаголом <i>last</i> строится с <b>does</b>: <i>How long does the pain last?</i>",say2:"How long does the pain last?"},
+{q:"Do you get short of breath ___ you walk?",o:["when","during","at"],a:0,why:"<i>During</i> + существительное. Перед целой фразой <i>you walk</i> — <b>when</b>.",say2:"Do you get short of breath when you walk?"}]);
+$("#cw").innerHTML=CW.map(function(c){return"<span style='margin-right:.8rem'><b>"+c[0]+"</b> <span class='ru'>"+c[1]+"</span>"+S(c[0])+"</span>"}).join("");
+/* 2 lead-in */
+$("#lead").innerHTML=[["Знают ли ваши пациенты, где находятся их органы?","Do your patients know where their organs are?","Some patients know … / Many patients don't know …"],
+["О чём пациенты спрашивают чаще всего?","What do patients usually ask you?","Patients often ask me …"]].map(function(r,i){return"<tr><td><b>"+(i+1)+"</b></td><td><span class='ru'>"+r[0]+"</span><br><b>"+r[1]+"</b>"+S(r[1])+"</td><td><i>"+r[2]+"</i></td></tr>"}).join("");
+/* 3 new language */
+document.addEventListener("click",function(e){var h=e.target.closest("[data-h]");if(!h||!h.dataset.h||h.tagName.toLowerCase()==="button")return;var w=wd(h.dataset.h);say(w[0]);$("#info").innerHTML="<b style='font-size:1.4rem'>"+h.querySelector("text").textContent+". "+w[0]+"</b> "+S(w[0])+"<br>"+w[1]+"<br><span class='ru'>"+w[2]+"</span><br><i>"+w[3]+"</i>"+S(w[3])});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("hs"))e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))});
+$("#wt").innerHTML=W2.map(function(w){return"<tr><td><b>"+w[0]+"</b>"+S(w[0])+"<br><small>"+w[1]+"</small></td><td class='ru'>"+w[2]+"</td><td><i>"+w[3]+"</i>"+S(w[3])+"</td></tr>"}).join("");
+$("#pw").innerHTML=[["It is on the left side.","Он находится слева."],["It is under the ribs.","Он находится под рёбрами."],["It is behind the stomach.","Он находится позади желудка."]].map(function(r){return"<tr><td><b>"+r[0]+"</b>"+S(r[0])+"</td><td class='ru'>"+r[1]+"</td></tr>"}).join("");
+$("#pf").innerHTML=[["What does it do?","Что он делает?"],["It cleans your blood.","Он очищает кровь."],["It helps you digest food.","Он помогает переваривать пищу."]].map(function(r){return"<tr><td><b>"+r[0]+"</b>"+S(r[0])+"</td><td class='ru'>"+r[1]+"</td></tr>"}).join("");
+function mods(id,arr){$("#"+id).innerHTML=arr.map(function(m){return"<div class='q'>"+m[0]+S(m[0])+"<br><span class='ru'>"+m[1]+"</span></div>"}).join("")}
+mods("mp",[["The spleen is on the left, under the ribs. It cleans your blood.","Селезёнка слева, под рёбрами. Она очищает кровь."],["The pancreas is behind the stomach. It helps you digest food.","Поджелудочная железа позади желудка. Она помогает переваривать пищу."]]);
+/* 4 practice */
+mcq("q4",[
+{q:"Where is the spleen?",o:["On the left, under the ribs.","On the right, behind the heart.","In the middle of the chest."],a:0,why:"<b>Селезёнка</b> — слева, под рёбрами: <i>under the ribs</i>.",say2:"The spleen is on the left, under the ribs."},
+{q:"Where is the pancreas?",o:["Behind the stomach.","Above the lungs.","Inside the heart."],a:0,why:"<b>Поджелудочная железа</b> — позади желудка: <i>behind the stomach</i>.",say2:"The pancreas is behind the stomach."},
+{q:"The pancreas ___ behind the stomach.",o:["is","are"],a:0,why:"<b>Pancreas</b> — единственное число, хотя есть -s: <i>The pancreas is</i>."},
+{q:"Patient: What does the spleen do?<br>Doctor: …",o:["It cleans your blood.","It helps you breathe."],a:0,why:"Селезёнка очищает кровь: <b>It cleans your blood.</b>"},
+{q:"🔊 Listen and choose the word.",say:"spleen",lis:1,o:["spleen","spine","split"],a:0,why:"<b>Spleen</b> /spliːn/ — селезёнка; звук [iː] долгий."}]);
+build("q4",["The spleen is on the left under the ribs.","The pancreas is behind the stomach."]);
+/* 5 dialogues */
+gd("da",[["Patient","Where is my spleen?"],["Doctor","It is on the left, [under|behind] your ribs."],["Patient","What does it do?"],["Doctor","It cleans your [blood|food]."],["Patient","And the pancreas?"],["Doctor","It is [behind|under] your stomach. It helps you [digest|digestion] food."]],
+["Селезёнка слева <b>под</b> рёбрами: <i>under the ribs</i>.","Селезёнка очищает <b>кровь</b>: <i>blood</i>.","Поджелудочная железа лежит <b>позади</b> желудка: <i>behind</i>.","<i>help you + глагол</i>: <i>digest food</i>. <i>Digestion</i> — существительное."]);
+gd("dc",[["Doctor","Can you show me where it [hurts|hurt|hurting]?"],["Patient","Here, in the middle of my chest."],["Doctor","Does the pain [go|goes|going] anywhere else?"],["Patient","Yes, it goes [into|in|at] my left arm."],["Doctor","How [long|much|far] does the pain last?"],["Patient","About five minutes."],["Doctor","Does the pain [come|comes|is] on when you walk fast?"],["Patient","Yes. It goes [away|out|off] when I rest."]],
+["<i>it hurts</i> — с окончанием -s после it.","После <b>does</b> глагол без -s: <i>Does the pain go</i>.","<i>Goes into my arm</i> — отдаёт в руку (into — движение внутрь).","<i>How long</i> — как долго; <i>how far</i> — как далеко.","После <b>does</b> глагол без -s: <i>Does the pain come on</i>.","<i>Go away</i> — проходить, уходить: <i>It goes away when I rest.</i>"]);
+/* 6 circuit */
+var ci=0,sh=0;
+function cue(){var l=$("#lvl").value,q=Q[ci],h="<small class='ru'>Question "+(ci+1)+" / 8 · Ask the patient:</small><br>";h+=l==1?"<b>"+q[2]+"</b>":l==2?"<b>"+q[0]+"</b>":"<b style='font-size:2.2rem'>"+q[3]+"</b>";$("#cue").innerHTML=h;$("#mod").style.display=sh?"block":"none";$("#mod").innerHTML=q[1]+S(q[1])}
+$("#lvl").onchange=function(){sh=0;cue()};
+$("#nx").onclick=function(){ci=(ci+1)%8;sh=0;cue()};
+$("#pv").onclick=function(){ci=(ci+7)%8;sh=0;cue()};
+$("#sm").onclick=function(){sh=!sh;cue();if(sh)say(Q[ci][1])};
+cue();
+$("#pb").innerHTML=PB.map(function(p,i){return"<label>"+p[0]+" <select data-p='"+i+"'>"+p[1].map(function(o){return"<option>"+o+"</option>"}).join("")+"</select></label>"}).join("");
+var hid=0,pt="";
+function ptxt(){var v=[].map.call(document.querySelectorAll("#pb select"),function(s){return s.value});pt="The pain is "+v[0]+". It "+v[1]+". It lasts "+v[2]+". It is "+v[3]+". It comes on "+v[4]+". I can walk about "+v[5]+" on the flat and climb "+v[6]+" without stopping. "+v[7];$("#ptxt").textContent=hid?"…":pt;$("#ph").textContent=hid?"Show text":"Hide text"}
+$("#pb").onchange=ptxt;
+$("#pl").onclick=function(){say(pt)};
+$("#ph").onclick=function(){hid=!hid;ptxt()};
+$("#pr").onclick=function(){[].forEach.call(document.querySelectorAll("#pb select"),function(s){s.selectedIndex=Math.floor(Math.random()*s.options.length)});ptxt()};
+ptxt();
+$("#cases").innerHTML=CS.map(function(c){return"<p class='cs'>"+c+"</p>"}).join("");
+$("#dc3").onclick=function(){var k=Math.floor(Math.random()*CS.length);[].forEach.call(document.querySelectorAll(".cs"),function(p,i){p.classList.toggle("hl",i===k)})};
+$("#cl").innerHTML=Q.map(function(q,i){return"<label class='c'><input type='checkbox'> "+(i+1)+". <span class='ru'>"+q[0]+"</span></label>"}).join("");
+$("#mdl").onclick=function(){var m=$("#mdt");m.style.display="block";m.innerHTML=M+S(M);say(M)};
+/* 7 real life */
+var si=0,swp=0;
+function sit(){var l=$("#sl").value,s=SIT[si],h="<small class='ru'>Situation "+(si+1)+" / "+SIT.length+" · You are the <b>"+(swp?"patient":"doctor")+"</b></small><br><b>"+s[0]+"</b>";
+if(l<3)h+="<br><small>"+s[1]+"</small>";
+if(l==1)h+="<br><small><i>"+s[2].split(" / ").join("<br>")+"</i></small>"+S(s[2].split(" / ").join(". "));
+$("#sit").innerHTML=h}
+$("#sl").onchange=sit;
+$("#sn").onclick=function(){si=(si+1)%SIT.length;swp=0;sit()};
+$("#sb").onclick=function(){si=(si+SIT.length-1)%SIT.length;swp=0;sit()};
+$("#sr").onclick=function(){si=Math.floor(Math.random()*SIT.length);swp=0;sit()};
+$("#sw").onclick=function(){swp=!swp;sit()};
+sit();
+var og=$("#og");og.innerHTML=Object.keys(ORG).map(function(k){return"<option>"+k+"</option>"}).join("");
+$("#ogm").onclick=function(){var o=ORG[og.value],m=$("#ogt");m.style.display="block";m.innerHTML=o[0]+" "+o[1]+S(o[0]+" "+o[1].replace(/ \(.*\)/,""));say(o[0]+" "+o[1].replace(/ \(.*\)/,""))};
+og.onchange=function(){$("#ogt").style.display="none"};
+$("#ogr").onclick=function(){og.selectedIndex=Math.floor(Math.random()*og.options.length);$("#ogt").style.display="none"};
+/* 8 traps */
+$("#tr").insertAdjacentHTML("beforeend",TR.map(function(t){return"<tr><td><span style='color:var(--red)'>✗ "+t[0]+"</span></td><td><b>✓ "+t[1]+"</b>"+S(t[1])+"</td><td class='ru'>"+t[2]+"</td></tr>"}).join(""));
+var di=0,ds=0;
+function dr(){$("#dr").innerHTML="<small class='ru'>"+(di+1)+" / "+TR.length+" · Say the correct sentence:</small><br><b style='color:var(--red)'>"+TR[di][0]+"</b>"+(ds?"<br><b>✓ "+TR[di][1]+"</b>"+S(TR[di][1])+"<br><span class='ru'>"+TR[di][2]+"</span>":"")}
+$("#drs").onclick=function(){ds=1;dr();say(TR[di][1])};
+$("#drn").onclick=function(){di=(di+1)%TR.length;ds=0;dr()};
+$("#drb").onclick=function(){di=(di+TR.length-1)%TR.length;ds=0;dr()};
+dr();
+/* nav, timer */
+var ST=[["s1","1 Warm-up",4],["s2","2 Patients",2],["s3","3 Words",7],["s4","4 Practice",4],["s5","5 Dialogues",6],["s6","6 Circuit",20],["s7","7 Real life",6],["s8","8 Mistakes",3],["s9","9 Finish",2]];
+$("#nav").innerHTML=ST.map(function(s){return'<a href="#'+s[0]+'" id="n'+s[0]+'">'+s[1]+" · "+s[2]+"′</a>"}).join(" ");
+var tt=null,sec=0;
+$("#go").onclick=function(){if(tt){clearInterval(tt);tt=null;$("#go").textContent="▶ Timer";return}
+tt=setInterval(function(){sec++;var m=Math.floor(sec/60);$("#clk").textContent=m+":"+("0"+sec%60).slice(-2);var c=0,k=0;ST.forEach(function(s,i){c+=s[2];if(m>=c-s[2]&&m<c)k=i});ST.forEach(function(s,i){$("#n"+s[0]).className=i==k?"on":""})},1000);$("#go").textContent="⏸ Pause"};
+})();
+</script></body></html>

@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do, does, is, are and chest pain – Homework 5</title>
+<style>
+:root{--ink:#012169;--red:#c8102e;--grey:#5a6482;--line:#9aa5c4;--soft:#eef1f8;--paper:#fff;--serif:Georgia,"Times New Roman",serif;--sans:"Gill Sans","Trebuchet MS",Calibri,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe5f2;color:var(--ink);font-family:var(--serif);font-size:1.05rem;line-height:1.6}
+main{max-width:820px;margin:0 auto;background:var(--paper);padding:0 2rem 3rem}
+h1{font-family:var(--sans);font-weight:400;font-size:2.4rem;margin:2rem 0 1.2rem;display:flex;align-items:center;gap:1rem}
+h1 .n{background:var(--red);color:#fff;font-weight:700;padding:0 .55rem;font-size:2.1rem;line-height:1.15}
+h2{font-family:var(--sans);font-weight:400;font-size:1.5rem;margin:2.8rem 0 .6rem;display:flex;align-items:center;gap:.7rem;scroll-margin-top:3.5rem}
+h2 .l{background:var(--red);color:#fff;font-size:1rem;font-weight:700;width:1.6rem;height:1.6rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
+h2 .t{font-size:.9rem;color:var(--grey);margin-left:auto;white-space:nowrap}
+b,strong{font-weight:700}
+.aim{border:1px solid var(--line);border-left:6px solid var(--red);padding:.8rem 1rem;background:var(--soft);font-family:var(--sans)}
+.aim p{margin:.3rem 0}
+.note{border-left:4px solid var(--red);padding:.3rem 1rem;margin:1rem 0;background:var(--soft);font-family:var(--sans)}
+
+/* sticky score bar */
+#bar{position:sticky;top:0;z-index:10;background:var(--ink);border-bottom:4px solid var(--red);color:#fff;font-family:var(--sans);padding:.55rem 2rem;display:flex;gap:1rem;align-items:center;margin:0 -2rem}
+#bar .track{flex:1;height:8px;border:1px solid #fff}
+#bar .fill{height:100%;background:#fff;width:0;transition:width .3s}
+#bar b{white-space:nowrap}
+
+nav.jump{font-family:var(--sans);margin:1rem 0;display:flex;flex-wrap:wrap;gap:.4rem .6rem}
+nav.jump a{border:1px solid var(--ink);padding:.15rem .7rem;border-radius:999px;color:var(--ink);text-decoration:none;font-size:.95rem}
+nav.jump a:hover{background:var(--ink);color:#fff}
+
+/* exercise boxes (same look as the lesson page) */
+.ex{border:1px solid var(--ink);border-top:4px solid var(--red);margin:1.3rem 0}
+.ex>.hd{background:var(--ink);color:#fff;font-family:var(--sans);padding:.35rem .8rem;display:flex;justify-content:space-between;gap:1rem}
+.ex>.hd .cnt{opacity:.85;white-space:nowrap}
+.ex>.bd{padding:.6rem 1rem 1rem}
+.ex .instr{font-family:var(--sans);color:var(--grey);margin:.2rem 0 .6rem}
+ol.q{padding-left:1.4rem;margin:.3rem 0}
+ol.q>li{margin:.9rem 0;padding-bottom:.7rem;border-bottom:1px dotted var(--line)}
+ol.q>li:last-child{border-bottom:0}
+.p{margin:0 0 .35rem}
+.opts{font-family:var(--sans)}
+.opts label{display:block;padding:.2rem .4rem;cursor:pointer}
+.opts input{accent-color:#012169;margin-right:.55rem}
+.opts.inline label{display:inline-block;margin-right:1rem}
+input.gap,textarea.free,input.fixin{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:.05rem .3rem;min-width:8rem;max-width:100%}
+input.fixin{width:100%;border:1px solid var(--ink);padding:.35rem .6rem;margin:.2rem 0;background:#fff}
+textarea.free{width:100%;border:1px solid var(--ink);padding:.5rem .6rem;min-height:4.2rem;background:#fff;display:block}
+select{font:inherit;font-family:var(--sans);border:1px solid var(--ink);background:#fff;padding:.15rem .4rem;max-width:100%}
+.badline{font-family:var(--sans);background:var(--soft);padding:.25rem .7rem;margin:.1rem 0 .3rem;border-left:4px dashed var(--red)}
+.pool,.built{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0;font-family:var(--sans)}
+.built{min-height:2.6rem;border-bottom:1.5px solid var(--ink);align-items:center;padding-bottom:.25rem}
+button.tok{font:inherit;font-family:var(--sans);border:1px solid var(--ink);background:#fff;padding:.15rem .7rem;border-radius:999px;cursor:pointer}
+button.tok:hover{background:var(--soft)}
+.btn{font-family:var(--sans);font-size:.95rem;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:.3rem 1rem;cursor:pointer;margin:.35rem .4rem 0 0}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+
+/* feedback: solid navy + tick = correct, dashed red + cross = try again */
+.fb{margin:.5rem 0 0;padding:.4rem .8rem;font-family:var(--sans);font-size:.97rem;display:none}
+.fb.ok{display:block;background:var(--soft);border-left:5px solid var(--ink)}
+.fb.ok::before{content:"\2713\00a0";font-weight:700}
+.fb.no{display:block;background:#fff;border:1px dashed var(--red);border-left:5px dashed var(--red)}
+.fb.no::before{content:"\2717\00a0";font-weight:700;color:var(--red)}
+li.done>.p::after{content:"  \2713";font-family:var(--sans);font-weight:700}
+
+#final{border:2px solid var(--ink);border-top:6px solid var(--red);padding:1rem 1.2rem;margin:2.5rem 0 0;font-family:var(--sans)}
+#final h3{margin:.1rem 0 .4rem;font-size:1.3rem;font-weight:400}
+footer{margin-top:2.5rem;border-top:2px solid var(--ink);padding-top:1rem;font-family:var(--sans);font-size:.95rem;color:var(--grey)}
+@media(max-width:620px){main{padding:0 1rem 2rem}#bar{padding:.5rem 1rem;margin:0 -1rem}h1{font-size:1.8rem}h1 .n{font-size:1.5rem}}
+@media print{body{background:#fff}#bar,nav.jump,.btn{display:none}main{padding:0}}
+#bar{flex-wrap:wrap}
+#bar .snb{font-family:var(--sans);background:#fff;color:var(--ink);border:1px solid #fff;padding:.1rem .7rem;border-radius:999px;cursor:pointer;white-space:nowrap}
+#bar select{font-size:.9rem;padding:.1rem .3rem}
+.spk{display:none;font-family:var(--sans);border:1px solid var(--ink);background:#fff;border-radius:999px;padding:0 .6rem;margin:.4rem 0 0;cursor:pointer}
+.snd .spk.always,.snd li.done .spk{display:inline-block}
+.btn.play{margin:.1rem 0 .5rem}
+.pool.dlg,.built.dlg{flex-direction:column;align-items:stretch}
+.pool.dlg .tok,.built.dlg .tok{border-radius:8px;text-align:left}
+.built.dlg{border:2px dashed var(--ink);padding:.4rem;min-height:3.4rem;counter-reset:n;margin:.2rem 0 .8rem}
+.built.dlg .tok{counter-increment:n;background:var(--soft)}
+.built.dlg .tok::before{content:counter(n) ". ";font-weight:700}
+.built.dlg:empty::before{content:"Your dialogue · Ваш диалог: нажимайте на реплики по порядку";color:var(--grey);font-size:.95rem}
+.sendbox{border:2px solid var(--ink);border-top:6px solid var(--red);padding:1rem 1.2rem;margin:1.5rem 0 0;font-family:var(--sans)}
+.sendbox h3{margin:.1rem 0 .4rem;font-size:1.3rem;font-weight:400}
+.sendbox p{margin:.3rem 0}
+.sendbox .grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem .9rem;margin:.8rem 0}
+.sendbox label{display:block;font-size:.9rem;color:var(--grey)}
+.sendbox label.w{grid-column:1/-1}
+.sendbox input,.sendbox textarea{display:block;width:100%;font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--ink);padding:.3rem .5rem;margin-top:.15rem}
+.sendbox input:not([readonly]),.sendbox textarea:not([readonly]){background:#fff}
+@media(max-width:620px){.sendbox .grid{grid-template-columns:1fr}}
+@media print{.sendbox,.spk{display:none}}
+div.warn{margin:1rem 0;padding:.7rem 1rem;background:#fff;border:2px solid var(--red);border-left-width:8px;border-radius:4px;font-family:var(--sans)}
+a.btn{display:inline-block;text-decoration:none;font-family:var(--sans)}
+.sendbox .row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
+.mic{margin-left:.4rem}
+</style>
+</head>
+<body>
+<main>
+
+<div id="bar" role="status" aria-live="polite"><b id="scoreTxt">Score: 0 / 0</b><div class="track"><div class="fill" id="fill"></div></div><button class="snb" id="snd" type="button" aria-pressed="false">🔊 British sound: OFF</button><select id="spd" aria-label="Sound speed"><option value="0.7">Slow</option><option value="0.85" selected>Normal</option><option value="1">Fast</option></select><button class="snb" id="startover" type="button">↺ Start over</button></div>
+
+<h1><span class="n">5</span>Homework 5: questions, grammar and chest pain</h1>
+
+<div class="aim">
+  <p><b>How it works.</b> Do the exercises in any order. Choose an answer, or type it and press <b>Check</b> (or Enter). You get feedback straight away.</p>
+  <p lang="ru"><b>Как это работает.</b> Выполняйте упражнения в любом порядке. Выберите ответ или впишите его и нажмите <b>Check</b> (или Enter). Подсказки и объяснения на русском языке. Ошибаться можно и нужно: после ошибки просто попробуйте ещё раз.</p>
+  <p lang="ru"><b>Звук.</b> Кнопка <b>British sound</b> вверху включает и выключает британское произношение. Лучше всего работает в Microsoft Edge на компьютере.</p>
+</div>
+
+<div class="warn" lang="ru"><b>Важно!</b> Ваша работа сохраняется только <b>в этом браузере и на этом компьютере</b>. Если открыть задание в другом браузере или на другом устройстве, сохранённого не будет, и вы начнёте сначала. Ничего страшного: <b>отправляйте Юлии отчёт по частям</b> (кнопка <b>Send</b> или <b>Copy report</b> внизу страницы), тогда ничего не пропадёт. Чтобы начать всё сначала, нажмите <b>↺ Start over</b>.</div>
+
+<nav class="jump" id="jump" aria-label="Sections"></nav>
+
+<div id="content"></div>
+
+<div id="final" aria-live="polite">
+  <h3>Your result</h3>
+  <p id="finalTxt" lang="ru">Начните выполнять упражнения. Здесь появится ваш результат.</p>
+  <button class="btn alt" id="restart" type="button">↺ Start over · Начать заново</button>
+</div>
+
+<section id="send" class="sendbox">
+  <h3>📨 Send my work to Julia</h3>
+  <p>Press “Send” when you finish. Julia will see your time, your unit and your mistakes.</p>
+  <p lang="ru">Нажмите «Send», когда закончите: Юлия увидит время, раздел и ошибки.</p>
+  <div class="grid">
+    <label>Name · Имя<input id="f_name" value="Elena" autocomplete="off"></label>
+    <label>Date · Дата<input id="f_date" readonly></label>
+    <label>Lesson · Урок<input id="f_lesson" value="5 · 31 October 2026" readonly></label>
+    <label>Page · Страница<input id="f_page" value="Homework 5 · Do/does, is/are and chest pain" readonly></label>
+    <label>Working time (min) · Время работы<input id="f_work" readonly></label>
+    <label>Page open (min)<input id="f_open" readonly></label>
+    <label>Answers checked · Проверено<input id="f_checked" readonly></label>
+    <label>Correct · Верно<input id="f_right" readonly></label>
+    <label>Errors · Ошибки<input id="f_err" readonly></label>
+    <label class="w">Unit / where · Раздел<input id="f_unit" readonly></label>
+    <label class="w">Mistakes · Ошибки подробно<textarea id="f_mist" readonly rows="4"></textarea></label>
+    <label class="w">Message to Julia (optional) · Сообщение<textarea id="f_note" rows="3"></textarea></label>
+    <label class="w">Report text · Текст отчёта (you can copy it)<textarea id="f_report" readonly rows="6" onfocus="this.select()"></textarea></label>
+  </div>
+  <div class="row">
+    <button class="btn" id="f_send" type="button">Send · Отправить</button>
+    <button class="btn alt" id="f_copy" type="button">Copy report · Скопировать</button>
+  </div>
+  <p id="f_msg" lang="ru" aria-live="polite"></p>
+  <p lang="ru">Если кнопка Send не сработает, нажмите <b>Copy report</b> и вставьте текст в письмо на <b>uulia@hotmail.com</b>.</p>
+</section>
+
+<footer>Homework 5 &middot; Lesson 5 &middot; 31 October 2026</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- helpers ---------- */
+var norm = function(s){
+  return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"“”()]/g,"").replace(/\s+/g," ").trim();
+};
+var PRAISE = ["Отлично!","Верно!","Прекрасно!","Совершенно верно!","Так держать!","Именно так!","Блестяще!","Правильно!","Очень хорошо!","Отличная работа!"];
+var SOFT = ["Почти!","Пока не совсем.","Давайте посмотрим внимательнее.","Не совсем так.","Ничего страшного, попробуйте ещё раз."];
+var pi = 0, si = 0;
+var praise = function(){ return PRAISE[pi++ % PRAISE.length]; };
+var soft = function(){ return SOFT[si++ % SOFT.length]; };
+var shuffle = function(a){
+  var r = a.slice(), i, j, t;
+  for(i=r.length-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); t=r[i]; r[i]=r[j]; r[j]=t; }
+  return r;
+};
+var el = function(tag, attrs, html){
+  var e = document.createElement(tag), k;
+  if(attrs){ for(k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if(html!=null) e.innerHTML = html;
+  return e;
+};
+
+/* item constructors */
+var mc   = function(p,o,a,exp,why){ return {t:"mc",p:p,o:o,a:a,exp:exp,why:why||{}}; };
+var sel  = function(p,o,a,exp){ return {t:"sel",p:p,o:o,a:a,exp:exp}; };
+var gap  = function(p,ans,exp,wrong){ return {t:"gap",p:p,ans:ans,exp:exp,wrong:wrong||{}}; };
+var fix  = function(bad,ans,exp){ return {t:"fix",bad:bad,ans:ans,exp:exp}; };
+var ord  = function(words,ans,exp){ return {t:"ord",words:words,ans:ans,exp:exp}; };
+var free = function(p,req,hint,model,checks){ return {t:"free",p:p,req:req,hint:hint,model:model,checks:checks||[]}; };
+
+var lis  = function(word,o,a,exp){ return {t:"lis",word:word,o:o,a:a,exp:exp,why:{}}; };
+var sy   = function(p,ans,exp,wrong){ return {t:"sy",p:p,ans:ans,exp:exp,wrong:wrong||{}}; };
+var dlg  = function(lines,exp){ return {t:"ord",words:lines,ans:[lines.join(" ")],exp:exp,dlg:true}; };
+/* shared option lists */
+var YN = ["not ill","ill"];
+var STAGE = ["getting better","getting worse","going back (relapse)"];
+var RU_SYMP = ["кашель","температура / жар","головная боль","боль в горле","одышка","боль в груди","головокружение","тошнит","мокрота","кашель с мокротой"];
+var RU_SICK = ["утренняя тошнота при беременности","укачивание в транспорте","морская болезнь","сонная болезнь"];
+
+/* ---------- CONTENT ---------- */
+var RU_C=["трахея","дыхательные пути","бронхи","бронхиолы","лёгкие","доли (лёгкого)","сердце","диафрагма"];
+var RU_O=["селезёнка","поджелудочная железа","рёбра","желудок (живот)"];
+var ANS=["It is on the left, under the ribs.","It cleans your blood.","It is behind the stomach.","It goes into my left arm.","It lasts about five minutes.","It comes on when I walk fast.","It goes away when I rest."];
+var D="Doctor: ", P="Patient: ";
+var IS4=["Is","Are","Do","Does"];
+var SECTIONS = [
+
+{ id:"s1", letter:"1", title:"Warm-up: last lesson's mistakes",
+  intro:"Quick revision of the words and mistakes from the start of the lesson. / Короткое повторение: breath, breathe, brief и устойчивые фразы.",
+  ex:[
+  { title:"1.1 Breath, breathe, brief", instr:"Choose the answer or type it.", items:[
+    mc("I get short of ___ when I walk.",["breath","breathe","brief"],0,"<b>Breath</b> /breθ/ — существительное («дыхание»): <i>short of breath</i>. Слово заканчивается на <i>th</i>, без <i>e</i>."),
+    mc("The diaphragm helps you ___.",["breath","breathe"],1,"<b>Breathe</b> /briːð/ — глагол «дышать». После <i>helps you</i> нужен глагол: <i>helps you breathe</i>. Глагол оканчивается на <i>e</i>, слог открытый, поэтому звук долгий."),
+    mc("A ___ pain (недолгая боль)",["brief","breath","breathe"],0,"<b>Brief</b> — краткий: <i>a brief pain</i>. Не путайте с <i>breath</i>."),
+    fix("The diaphragm help you breath.",["the diaphragm helps you breathe","the diaphragm helps you to breathe"],"Две ошибки: <i>diaphragm</i> — один предмет, значит <b>helps</b>; а после <i>you</i> нужен глагол <b>breathe</b>."),
+    fix("Do you have short of breath when you walk?",["do you get short of breath when you walk","do you have shortness of breath when you walk","are you short of breath when you walk"],"Три верных варианта: <b>get short of breath</b>, <b>have shortness of breath</b> или <b>are short of breath</b>. Смешивать <i>have</i> и <i>short of</i> нельзя."),
+    mc("I have ___ pain. (chest)",["chest","a chest"],0,"<b>Chest pain</b> — без артикля."),
+    mc("I have ___ pain. (sharp)",["sharp","a sharp"],1,"С прилагательным нужен артикль: <b>a sharp pain</b>."),
+    mc("I get a lot of rest ___ the weekend.",["during","when"],0,"<b>During</b> + существительное (<i>during the weekend</i>). <b>When</b> + целая фраза (<i>when you walk</i>)."),
+    mc("Do you get short of breath ___ you walk?",["during","when"],1,"После слова идёт целая фраза <i>you walk</i>, поэтому <b>when</b>.")
+  ]}
+]},
+
+{ id:"s2", letter:"2", title:"Do, does, is, are",
+  intro:"<b>Is / are</b> (глагол to be): где находится, какой. <b>Do / does</b>: действие (go, last, come, know, get). После <i>does</i> глагол без -s: <i>Does the pain come on?</i> С <i>can</i> вспомогательный глагол <i>do</i> не нужен: <i>Can you show me?</i>",
+  ex:[
+  { title:"2.1 Is, are, do or does?", instr:"Choose the correct word.", items:[
+    mc("___ the pain in one place?",IS4,0,"Здесь «находится» — глагол <b>to be</b>: <i>Is the pain in one place?</i> Глагола действия нет, поэтому <i>does</i> не нужен."),
+    mc("___ the pain go anywhere else?",IS4,3,"Здесь действие <b>go</b>, а <i>pain</i> — одно (<i>it</i>): <b>Does</b> the pain go anywhere else?"),
+    mc("Where ___ the spleen?",IS4,0,"<b>Where is</b> the spleen? Одна селезёнка, глагол to be."),
+    mc("Where ___ the ribs?",IS4,1,"<i>Ribs</i> — много, поэтому <b>Where are</b> the ribs?"),
+    mc("___ your patients know where their organs are?",IS4,2,"<i>Patients</i> — много, глагол действия <i>know</i>: <b>Do</b> your patients know…?"),
+    mc("What ___ the spleen do?",IS4,3,"Есть глагол действия <b>do</b>, <i>spleen</i> — одно: <b>What does</b> the spleen do?"),
+    mc("How long ___ the pain last?",IS4,3,"<b>How long does</b> the pain last? Глагол действия <i>last</i>."),
+    mc("What ___ the pain like?",IS4,0,"<b>What is</b> the pain like? Здесь <i>like</i> — «какая», не глагол: нужен <i>is</i>."),
+    mc("___ you get short of breath when you walk?",IS4,2,"<b>Do</b> you get…? С <i>you</i> — <i>do</i>."),
+    mc("___ the lungs in the chest?",IS4,1,"<i>Lungs</i> — много, глагол to be: <b>Are</b> the lungs in the chest?")
+  ]},
+  { title:"2.2 Type the word", instr:"Type is, are, do, does, or don't / doesn't.", items:[
+    gap("Where {} my spleen, doctor?",["is"],"<b>Where is</b> my spleen? Одна селезёнка.",{"does":"Глагола действия здесь нет, нужен <b>is</b>."}),
+    gap("{} the pain come on when you walk fast?",["does"],"<b>Does</b> the pain come on…? После <i>does</i> глагол без -s.",{"is":"Здесь действие <i>come on</i>, поэтому нужен <b>does</b>."}),
+    gap("Where {} the lungs?",["are"],"<b>Where are</b> the lungs? Лёгкие — много.",{"is":"<i>Lungs</i> — множественное число: <b>are</b>."}),
+    gap("{} patients usually know where their organs are?",["do"],"<b>Do</b> patients know…? <i>Patients</i> — много.",{"does":"<i>Patients</i> — множественное число: <b>do</b>."}),
+    gap("Is it in one place, or {} it spread out?",["is"],"<b>Is it spread out?</b> Глагол to be.",{"does":"Здесь нет глагола действия: <b>is</b>."}),
+    gap("She {} get short of breath when she walks.",["doesn't","does not"],"<b>She doesn't get</b> short of breath. После <i>doesn't</i> — <i>get</i>, без -s.",{"don't":"С <i>she</i> нужно <b>doesn't</b>."})
+  ]},
+  { title:"2.3 Find and fix your real mistakes", instr:"Write the whole sentence correctly.", items:[
+    fix("Does the pain is in one place?",["is the pain in one place"],"Глагол <b>to be</b> сам идёт в начало: <i>Is the pain in one place?</i> Слово <i>does</i> убираем."),
+    fix("Does the pain comes on when you walk fast?",["does the pain come on when you walk fast"],"После <b>does</b> глагол без -s: <i>come on</i>."),
+    fix("Does the pain goes anywhere else?",["does the pain go anywhere else"],"После <b>does</b> глагол без -s: <i>go</i>."),
+    fix("How far does you walk on the flat?",["how far can you walk on the flat","how far do you walk on the flat"],"С <i>you</i> — <b>do</b> или <b>can</b>, но не <i>does</i>."),
+    fix("How many floors does you climb without stopping?",["how many floors can you climb without stopping","how many floors do you climb without stopping"],"С <i>you</i> — <b>can</b> или <b>do</b>, но не <i>does</i>."),
+    fix("Go away when I rest.",["it goes away when i rest","the pain goes away when i rest"],"В английском всегда нужно подлежащее: <b>It goes away</b>."),
+    fix("It's go into my left arm.",["it goes into my left arm","the pain goes into my left arm"],"После <i>it</i> глагол с -s: <b>It goes into</b> my left arm."),
+    fix("My pain is about ten minutes.",["my pain lasts about ten minutes","the pain lasts about ten minutes","it lasts about ten minutes","my pain lasts about 10 minutes"],"Длительность — это действие: <b>lasts about ten minutes</b>."),
+    fix("It comes on when the patient walk.",["it comes on when the patient walks"],"<i>The patient</i> — один человек: <b>walks</b>."),
+    fix("He get short of breath.",["he gets short of breath"],"С <i>he / she / it</i> глагол с -s: <b>he gets</b>."),
+    fix("She can walk one kilometers.",["she can walk one kilometre","she can walk one kilometer","she can walk 1 kilometre","she can walk 1 kilometer"],"После <i>one</i> слово в единственном числе: <b>one kilometre</b> (британское написание)."),
+    fix("The pain is on the left of chest.",["the pain is on the left side of the chest","the pain is on the left side of my chest","the pain is on the left"],"Скажите <b>on the left</b> или <b>on the left side of the chest</b>.")
+  ]},
+  { title:"2.4 Build the question", instr:"Click the words in the right order.", items:[
+    ord(["Is","the","pain","in","one","place"],["is the pain in one place"],"<b>Is the pain in one place?</b>"),
+    ord(["Does","the","pain","go","anywhere","else"],["does the pain go anywhere else"],"<b>Does the pain go anywhere else?</b>"),
+    ord(["Where","is","the","spleen"],["where is the spleen"],"<b>Where is the spleen?</b>"),
+    ord(["What","does","the","spleen","do"],["what does the spleen do"],"<b>What does the spleen do?</b>"),
+    ord(["How","long","does","the","pain","last"],["how long does the pain last"],"<b>How long does the pain last?</b>"),
+    ord(["Do","you","get","short","of","breath","when","you","walk"],["do you get short of breath when you walk"],"<b>Do you get short of breath when you walk?</b>"),
+    ord(["How","far","can","you","walk","on","the","flat","without","stopping"],["how far can you walk on the flat without stopping"],"<b>How far can you walk on the flat without stopping?</b> С <i>can</i> вспомогательный <i>do</i> не нужен.")
+  ]}
+]},
+
+{ id:"s3", letter:"3", title:"Chest and organs: words and sound",
+  intro:"Turn on <b>British sound</b> and listen to each word. / Включите British sound и слушайте слова.",
+  ex:[
+  { title:"3.1 Airways and chest: English → Russian", instr:"Choose the correct Russian meaning.", items:[
+    sel("windpipe",RU_C,0,"<b>Windpipe</b> — трахея."),
+    sel("airways",RU_C,1,"<b>Airways</b> — дыхательные пути, всегда во множественном числе."),
+    sel("bronchi",RU_C,2,"<b>Bronchi</b> — бронхи. Один бронх — <i>a bronchus</i>."),
+    sel("bronchioles",RU_C,3,"<b>Bronchioles</b> — бронхиолы."),
+    sel("lungs",RU_C,4,"<b>Lungs</b> — лёгкие."),
+    sel("lobes",RU_C,5,"<b>Lobes</b> — доли лёгкого."),
+    sel("heart",RU_C,6,"<b>Heart</b> /hɑːt/ — сердце."),
+    sel("diaphragm",RU_C,7,"<b>Diaphragm</b> /ˈdaɪəfræm/ — диафрагма. Буква <i>g</i> не читается, как в <i>phlegm</i>.")
+  ]},
+  { title:"3.2 Organs: English → Russian", instr:"Choose the correct Russian meaning.", items:[
+    sel("spleen",RU_O,0,"<b>Spleen</b> — селезёнка."),
+    sel("pancreas",RU_O,1,"<b>Pancreas</b> — поджелудочная железа."),
+    sel("ribs",RU_O,2,"<b>Ribs</b> — рёбра."),
+    sel("stomach",RU_O,3,"<b>Stomach</b> — желудок, живот.")
+  ]},
+  { title:"3.3 What do they do and where are they?", instr:"Choose the answer.", items:[
+    mc("The spleen ___ your blood.",["cleans","digests","breathes"],0,"<b>Cleans</b> (или <b>filters</b>) your blood. <i>Digest</i> — переваривать еду."),
+    mc("The pancreas helps you ___ food.",["digest","clean","breathe"],0,"<b>Digest</b> — переваривать: <i>helps you digest food</i>. Информацию тоже «переваривают»: <i>I need to digest this information</i>."),
+    mc("Where is the spleen?",["On the left, under the ribs.","Behind the stomach.","In the middle of the chest."],0,"Селезёнка слева под рёбрами: <b>on the left, under the ribs</b>."),
+    mc("Where is the pancreas?",["Behind the stomach.","On the left, under the ribs.","Under the heart."],0,"Поджелудочная железа за желудком: <b>behind the stomach</b>."),
+    mc("The doctor examines the abdomen with deep pressure. He ___ it.",["palpates","touches"],0,"<b>Palpate</b> — пальпировать (глубокое обследование). <b>Touch</b> — просто дотронуться.")
+  ]},
+  { title:"3.4 Russian → English", instr:"Type the English word.", items:[
+    gap("селезёнка → {}",["spleen"],"<b>Spleen</b> — селезёнка.",{}),
+    gap("поджелудочная железа → {}",["pancreas"],"<b>Pancreas</b> — поджелудочная железа.",{}),
+    gap("рёбра → {}",["ribs"],"<b>Ribs</b>, во множественном числе.",{"rib":"Рёбер много: <b>ribs</b>."}),
+    gap("диафрагма → {}",["diaphragm"],"<b>Diaphragm</b>: <i>g</i> пишется, но не читается.",{"diagram":"<i>Diagram</i> — схема. Диафрагма — <b>diaphragm</b>."}),
+    gap("трахея → {}",["windpipe"],"<b>Windpipe</b>: <i>wind</i> + <i>pipe</i>.",{})
+  ]},
+  { title:"3.5 Listen and choose", instr:"Press Play and choose the word you hear.", items:[
+    lis("breath",["breath","breathe","brief"],0,"<b>Breath</b> /breθ/ — дыхание. <i>Breathe</i> — дышать, <i>brief</i> — краткий."),
+    lis("breathe",["breath","breathe","brief"],1,"<b>Breathe</b> /briːð/ — дышать, звук долгий."),
+    lis("brief",["breath","breathe","brief"],2,"<b>Brief</b> /briːf/ — краткий."),
+    lis("floor",["floor","flow","flaw"],0,"<b>Floor</b> /flɔː/ — этаж. <i>Flow</i> — течение."),
+    lis("diaphragm",["diaphragm","diagram","dialogue"],0,"<b>Diaphragm</b> — диафрагма. <i>Diagram</i> — схема.")
+  ]}
+]},
+
+{ id:"s4", letter:"4", title:"Talking to a patient about organs",
+  intro:"Patients often ask: <i>Where is my spleen? What does it do?</i> Learn the answers.",
+  ex:[
+  { title:"4.1 Complete the sentence", instr:"Type the missing word.", items:[
+    gap("Some patients know where their organs are, but many {} know.",["don't","do not"],"<b>Many don't know</b>. <i>Many</i> — много, поэтому <i>don't</i>.",{"doesn't":"<i>Many patients</i> — множественное число: <b>don't</b>."}),
+    gap("Patients often {} me where their organs are. (спрашивают)",["ask"],"<b>Ask me</b> — спрашивают меня.",{}),
+    gap("Patients ask me what they must do to {} better.",["get"],"<b>To get better</b> — выздороветь, поправиться.",{}),
+    gap("The pancreas {} behind the stomach.",["is"],"<b>Is</b> — глагол to be: находится.",{"does":"Глагола действия нет, нужен <b>is</b>."}),
+    gap("It helps you {} food.",["digest"],"<b>Helps you digest</b> food.",{"digests":"После <i>helps you</i> глагол без -s: <b>digest</b>."})
+  ]},
+  { title:"4.2 Patient and doctor: put the dialogue in order", instr:"Click the lines in the right order.", items:[
+    dlg([P+"Where is my spleen, doctor?",D+"It is on the left, under your ribs.",P+"What does it do?",D+"It cleans your blood.",P+"And the pancreas?",D+"It is behind your stomach. It helps you digest food."],"Сначала вопрос о месте, потом о функции, затем следующий орган.")
+  ]}
+]},
+
+{ id:"s5", letter:"5", title:"Chest pain: questions and answers (learn them whole)",
+  intro:"These questions and answers are the core of our lesson. Say each one aloud.",
+  ex:[
+  { title:"5.1 Match the question to the answer", instr:"Choose the best answer for each question.", items:[
+    sel("Where is the spleen?",ANS,0,"На вопрос о месте: <b>It is on the left, under the ribs.</b>"),
+    sel("What does the spleen do?",ANS,1,"На вопрос о функции: <b>It cleans your blood.</b>"),
+    sel("Where is the pancreas?",ANS,2,"<b>It is behind the stomach.</b>"),
+    sel("Does the pain go anywhere else?",ANS,3,"<b>It goes into my left arm.</b>"),
+    sel("How long does the pain last?",ANS,4,"<b>It lasts about five minutes.</b>"),
+    sel("Does the pain come on when you exercise or walk fast?",ANS,5,"<b>It comes on when I walk fast.</b>"),
+    sel("Does the pain go away when you rest?",ANS,6,"<b>It goes away when I rest.</b>")
+  ]},
+  { title:"5.2 Build the doctor's questions", instr:"Click the words in the right order.", items:[
+    ord(["Can","you","show","me","where","it","hurts"],["can you show me where it hurts"],"<b>Can you show me where it hurts?</b>"),
+    ord(["Is","it","in","one","place","or","is","it","spread","out"],["is it in one place or is it spread out"],"<b>Is it in one place, or is it spread out?</b>"),
+    ord(["Does","it","go","into","your","arm","neck","or","jaw"],["does it go into your arm neck or jaw"],"<b>Does it go into your arm, neck or jaw?</b>"),
+    ord(["What","is","the","pain","like"],["what is the pain like"],"<b>What is the pain like?</b> (Здесь <i>like</i> = «какая».)"),
+    ord(["Is","it","pressing","stabbing","sharp","or","aching"],["is it pressing stabbing sharp or aching"],"<b>Is it pressing, stabbing, sharp or aching?</b>"),
+    ord(["How","many","floors","can","you","climb","without","stopping"],["how many floors can you climb without stopping"],"<b>How many floors can you climb without stopping?</b>")
+  ]},
+  { title:"5.3 Consultation 1: put the dialogue in order", instr:"Click the lines in the right order.", items:[
+    dlg([D+"Can you show me where it hurts?",P+"Here, in the middle of my chest.",D+"Does the pain go anywhere else?",P+"Yes, it goes into my left arm.",D+"How long does the pain last?",P+"It lasts about five minutes."],"Логика: где болит, куда отдаёт, сколько длится."),
+    dlg([D+"Does the pain come on when you exercise or walk fast?",P+"Yes, it comes on when I walk fast.",D+"Does the pain go away when you rest?",P+"Yes, it goes away when I rest.",D+"Do you get short of breath when you walk?",P+"Yes, a little."],"Логика: когда появляется, проходит ли в покое, есть ли одышка.")
+  ]},
+  { title:"5.4 Complete the dialogue", instr:"Type the missing words.", items:[
+    gap("Doctor: Can you show me where it {}?  Patient: Here, in the middle of my chest.",["hurts"],"<b>Where it hurts</b> — где болит. С <i>it</i> глагол с -s.",{"hurt":"С <i>it</i> нужно <b>hurts</b>."}),
+    gap("Doctor: Does the pain go anywhere else?  Patient: Yes, it {} into my left arm.",["goes"],"<b>It goes into</b> my left arm.",{"go":"С <i>it</i> нужно <b>goes</b>."}),
+    gap("Doctor: How long does the pain {}?  Patient: It lasts about five minutes.",["last"],"После <b>does</b> — <i>last</i> без -s.",{"lasts":"После <i>does</i> глагол без -s: <b>last</b>."}),
+    gap("Doctor: Does the pain come on when you walk fast?  Patient: Yes, it {} on when I walk fast.",["comes"],"<b>It comes on</b> when I walk fast. Нужен глагол и -s.",{"come":"С <i>it</i> нужно <b>comes</b>."}),
+    gap("Doctor: Does the pain go away when you rest?  Patient: Yes, it goes {} when I rest.",["away"],"<b>Goes away</b> — проходит, уходит.",{}),
+    gap("Doctor: How far can you walk on the {} without stopping?",["flat"],"<b>On the flat</b> — по ровной поверхности.",{})
+  ]}
+]},
+
+{ id:"s6", letter:"6", title:"Patient stories: tell it to a colleague",
+  intro:"Present a patient to a colleague in English. Say your story aloud first, then write it. / Сначала расскажите историю вслух, потом напишите её.",
+  ex:[
+  { title:"6.1 Case cards: write the story", instr:"Say it aloud first, then write 4-6 sentences. Press Check.", items:[
+    free("<b>Mr Sidorov, 61.</b> Боль за грудиной, давящая, отдаёт в шею, длится 5 минут, появляется при быстрой ходьбе, проходит в покое. Проходит 300 метров, поднимается на 2 этажа. Одышка при ходьбе есть. Tell a colleague.",[/press/i,/neck/i],"Используйте слова <b>pressing</b> и <b>neck</b>.","<i>I have a 61-year-old man. The pain is in the chest. It is a pressing pain. It goes into his neck. It lasts about five minutes. It comes on when he walks fast. It goes away when he rests. He can walk 300 metres and climb two floors. He gets short of breath.</i>",[{re:/\bthe patient walk\b/i,msg:"После <i>the patient</i> — <b>walks</b>."},{re:/\bhe get\b/i,msg:"С <i>he</i> нужно <b>gets</b>."},{re:/\bdoes (.+) goes\b/i,msg:"После <i>does</i> глагол без -s."}]),
+    free("<b>Mrs Smirnova, 49.</b> Слева, колющая, никуда не отдаёт, несколько секунд, не связана с нагрузкой. Проходит 3 километра, поднимается на 5 этажей. Одышки нет. Tell a colleague.",[/stab/i,/(doesn't|does not) go anywhere/i],"Используйте слова <b>stabbing</b> и <b>It doesn't go anywhere</b>.","<i>I have a 49-year-old woman. The pain is on the left. It is a stabbing pain. It doesn't go anywhere. It lasts a few seconds. It doesn't come on when she walks fast or exercises. She can walk three kilometres and climb five floors. She doesn't get short of breath.</i>",[{re:/\bthree kilometre\b/i,msg:"После <i>three</i> — <b>kilometres</b>."},{re:/\bshe doesn't gets\b/i,msg:"После <i>doesn't</i> глагол без -s."}])
+  ]}
+]}
+
+];
+
+/* ---------- STATE ---------- */
+var curSec = "", curEx = "";
+/* ---------- microphone (optional) ---------- */
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function micFor(inp){
+  var b = el("button",{type:"button","class":"btn alt mic"},"🎤 Speak");
+  b.addEventListener("click", function(){
+    try{
+      var r = new SR(); r.lang = "en-GB"; r.interimResults = false; r.maxAlternatives = 1;
+      b.textContent = "🎤 Listening…";
+      r.onresult = function(e){ inp.value = e.results[0][0].transcript.replace(/[.?!]+$/,""); };
+      r.onerror = function(){ b.textContent = "🎤 Try again"; };
+      r.onend = function(){ if(b.textContent.indexOf("Listening") > -1) b.textContent = "🎤 Speak"; };
+      r.start();
+    }catch(e){ b.textContent = "🎤 Not available"; }
+  });
+  return b;
+}
+
+/* ---------- saved progress ---------- */
+var SEEN = {};
+function skeyFor(it, sec){
+  var k = sec + "|" + it.t + "|" + String(it.p || it.bad || (it.words && it.words.join(" ")) || it.word || "").slice(0,70);
+  SEEN[k] = (SEEN[k] || 0) + 1; return k + "#" + SEEN[k];
+}
+var KEY = "hw5_elena_v2", REPLAY = false, NOSAVE = false, SAVE = {items:{}}, saveT = 0;
+function store(){
+  if(NOSAVE || REPLAY) return;
+  try{
+    SAVE.log = LOG; SAVE.act = act; SAVE.openMs = Date.now() - T0;
+    SAVE.name = F("f_name").value; SAVE.note = F("f_note").value; SAVE.scroll = window.pageYOffset;
+    localStorage.setItem(KEY, JSON.stringify(SAVE));
+  }catch(e){}
+}
+function answerData(li){
+  var it = li._it, q, i;
+  if(it.t === "mc"){ var r = li.querySelectorAll("input[type=radio]"); for(i=0;i<r.length;i++){ if(r[i].checked) return i; } return it.a; }
+  if(it.t === "sel") return li.querySelector("select").value;
+  if(it.t === "ord") return Array.prototype.map.call(li.querySelector(".built").children, function(c){ return c.textContent; });
+  q = li.querySelector("input.gap,input.fixin,textarea.free"); return q ? q.value : "";
+}
+function saveItem(li){ if(REPLAY || !li._uid) return; SAVE.items[li._uid] = answerData(li); store(); }
+function replayItem(li, v){
+  var it = li._it, q, c;
+  if(it.t === "mc"){ var r = li.querySelectorAll("input[type=radio]")[v]; if(r){ r.checked = true; r.dispatchEvent(new Event("change",{bubbles:true})); } }
+  else if(it.t === "sel"){ var s = li.querySelector("select"); s.value = v; s.dispatchEvent(new Event("change",{bubbles:true})); }
+  else if(it.t === "ord"){
+    v.forEach(function(t){ var b = Array.prototype.filter.call(li.querySelectorAll(".pool .tok"), function(x){ return x.textContent === t; })[0]; if(b) b.click(); });
+    c = li.querySelector(".btn"); if(c) c.click();
+  }
+  else { q = li.querySelector("input.gap,input.fixin,textarea.free"); if(q){ q.value = v; c = li.querySelector(".btn"); if(c) c.click(); } }
+}
+function loadSave(){
+  var raw = null, s;
+  try{ raw = localStorage.getItem(KEY); }catch(e){}
+  if(!raw) return;
+  try{ s = JSON.parse(raw); }catch(e){ return; }
+  SAVE = s; SAVE.items = SAVE.items || {};
+  if(s.log) LOG = s.log;
+  act = s.act || 0; T0 = Date.now() - (s.openMs || 0);
+  if(s.name) F("f_name").value = s.name;
+  if(s.note) F("f_note").value = s.note;
+  REPLAY = true;
+  Array.prototype.forEach.call(document.querySelectorAll("#content li"), function(li){
+    if(li._uid && SAVE.items.hasOwnProperty(li._uid)) replayItem(li, SAVE.items[li._uid]);
+  });
+  REPLAY = false;
+  if(s.scroll) setTimeout(function(){ window.scrollTo(0, s.scroll); }, 60);
+}
+function startOver(btn){
+  if(!btn.getAttribute("data-t")) btn.setAttribute("data-t", btn.textContent);
+  if(!btn.getAttribute("data-sure")){
+    btn.setAttribute("data-sure","1"); btn.textContent = "Sure? Click again · Точно? Нажмите ещё раз";
+    setTimeout(function(){ btn.removeAttribute("data-sure"); btn.textContent = btn.getAttribute("data-t"); }, 4000);
+    return;
+  }
+  NOSAVE = true;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  window.location.reload();
+}
+
+
+/* ---------- British sound ---------- */
+var SND = {ok: !!(window.speechSynthesis && window.SpeechSynthesisUtterance), on: false, rate: 0.85, voice: null};
+function pickVoice(){
+  if(!SND.ok) return;
+  var vs = speechSynthesis.getVoices().filter(function(v){ return /^en[-_]GB/i.test(v.lang); });
+  var pref = [/natural|online/i, /sonia|libby|ryan|maisie|thomas/i, /google uk/i, /serena|kate|daniel|martha|arthur|oliver/i], i, k;
+  SND.voice = null;
+  for(i=0;i<pref.length && !SND.voice;i++){ for(k=0;k<vs.length;k++){ if(pref[i].test(vs[k].name)){ SND.voice = vs[k]; break; } } }
+  if(!SND.voice && vs.length) SND.voice = vs[0];
+}
+function say(t){
+  if(!SND.ok || !SND.on || !t) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(t);
+  u.lang = "en-GB"; u.rate = SND.rate;
+  if(SND.voice) u.voice = SND.voice;
+  speechSynthesis.speak(u);
+}
+function syncSnd(){
+  var b = document.getElementById("snd");
+  document.body.classList.toggle("snd", SND.on);
+  b.textContent = SND.ok ? "🔊 British sound: " + (SND.on ? "ON" : "OFF") : "Sound not available";
+  b.setAttribute("aria-pressed", SND.on ? "true" : "false");
+  b.disabled = !SND.ok;
+  try{ localStorage.setItem("hw3snd", SND.on ? "1" : "0"); }catch(e){}
+}
+function plain(s){ return String(s).replace(/<[^>]*>/g,"").replace(/\([^)]*\)/g,"").replace(/\s+/g," ").trim(); }
+function fullText(it){
+  var ru = /[А-Яа-яЁё]/;
+  if(it.t === "gap"){ var s = plain(it.p.replace("{}", it.ans[0])); return ru.test(s) ? it.ans[0] : s; }
+  if(it.t === "ord") return it.dlg ? it.words.map(function(w){ return w.replace(/^(Doctor|Patient): /,""); }).join(". ") : it.words.join(" ");
+  if(it.t === "fix" || it.t === "sy") return it.ans[0];
+  if(it.t === "sel") return plain(it.p);
+  if(it.t === "mc"){
+    if(it.word) return it.word;
+    var p = plain(it.p), o = it.o[it.a];
+    if(ru.test(p) || ru.test(o)) return "";
+    return /_{3}/.test(p) ? p.replace(/_{3}/, o) : o;
+  }
+  return "";
+}
+function addSpk(li,it){
+  if(it.word || it.t === "free") return;
+  var b = el("button",{type:"button","class":"spk" + (it.t === "sel" ? " always" : ""),"aria-label":"Listen"}, "🔊");
+  b.addEventListener("click", function(){ say(fullText(it)); });
+  li.appendChild(b);
+}
+function autoSay(li){ if(REPLAY) return; var t = fullText(li._it); if(SND.on && t) say(t); }
+if(SND.ok){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+
+/* ---------- report for Julia ---------- */
+var LOG = {checks:0, right:0, wrong:0, secs:{}, mist:[], last:""};
+function ansOf(li){
+  var q;
+  if((q = li.querySelector("input.gap,input.fixin,textarea.free"))) return q.value;
+  if((q = li.querySelector("input[type=radio]:checked"))) return q.parentNode.textContent;
+  if((q = li.querySelector("select"))) return q.options[q.selectedIndex].text;
+  if((q = li.querySelector(".built"))) return Array.prototype.map.call(q.children,function(c){ return c.textContent; }).join(" ");
+  return "";
+}
+function wantOf(it){ if(it.ans) return it.ans[0]; if(it.o) return it.o[it.a]; if(it.model) return it.model; return ""; }
+function logTry(li, ok){
+  var it = li._it; if(!it || REPLAY) return;
+  var typed = ansOf(li);
+  if(!ok){
+    if(!typed.trim()) return;
+    if(it.t === "ord" && li.querySelector(".pool").children.length) return;
+    if(it.t === "free" && typed.trim().split(/\s+/).length < 4) return;
+  }
+  LOG.checks++;
+  var s = LOG.secs[li._sec] || (LOG.secs[li._sec] = {n:0, r:0}); s.n++; LOG.last = li._sec;
+  if(ok){ LOG.right++; s.r++; }
+  else {
+    LOG.wrong++;
+    var pe = li.querySelector(".badline") || li.querySelector(".p");
+    var pr = it.word ? "(audio) " + it.word : (it.t === "ord" ? "word order" : plain(pe ? pe.textContent.replace(/^✗\s*/,"") : ""));
+    if(LOG.mist.length < 80) LOG.mist.push("[" + li._ex + "] " + pr.slice(0,90) + " | typed: " + plain(typed).slice(0,90) + " | correct: " + plain(wantOf(it)).slice(0,90));
+  }
+  fillForm(); store();
+}
+var T0 = Date.now(), act = 0, lastAct = Date.now();
+["pointerdown","keydown","input","touchstart","scroll","change"].forEach(function(e){ document.addEventListener(e, function(){ lastAct = Date.now(); }, true); });
+setInterval(function(){ if(!document.hidden && Date.now() - lastAct < 60000) act++; fillForm(); if(act % 5 === 0) store(); }, 1000);
+function F(id){ return document.getElementById(id); }
+function reportText(){
+  return ["Homework 5 report",
+    "Name: " + F("f_name").value, "Date: " + F("f_date").value, "Lesson: " + F("f_lesson").value, "Page: " + F("f_page").value,
+    "Working time (min): " + F("f_work").value, "Page open (min): " + F("f_open").value, "Answers checked: " + F("f_checked").value,
+    "Correct: " + F("f_right").value, "Errors: " + F("f_err").value, "Unit / where: " + F("f_unit").value,
+    "Mistakes:\n" + (F("f_mist").value || "none"), "Message to Julia: " + (F("f_note").value || "-")].join("\n");
+}
+function fillForm(){
+  if(!F("f_work")) return;
+  var d = new Date();
+  F("f_date").value = d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}) + ", " + d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+  F("f_work").value = (act/60).toFixed(1);
+  F("f_open").value = ((Date.now()-T0)/60000).toFixed(1);
+  F("f_checked").value = LOG.checks; F("f_right").value = LOG.right; F("f_err").value = LOG.wrong;
+  F("f_unit").value = Object.keys(LOG.secs).map(function(k){ var s = LOG.secs[k]; return "Unit " + k + ": " + s.r + "/" + s.n; }).join("; ") + (LOG.last ? " (last: unit " + LOG.last + ")" : "");
+  F("f_mist").value = LOG.mist.join("\n");
+  var rt = reportText();
+  if(document.activeElement !== F("f_report")) F("f_report").value = rt;
+}
+function copyReport(silent){
+  fillForm();
+  var ta = F("f_report"), t = ta.value, msg = F("f_msg");
+  function ok(){ msg.textContent = silent ? msg.textContent + " Текст отчёта уже скопирован: вставьте его Юлии." : "Скопировано! Теперь вставьте текст в сообщение Юлии: uulia@hotmail.com. / Copied! Paste it to Julia."; }
+  function manual(){
+    ta.focus(); ta.select();
+    try{ if(document.execCommand("copy")){ ok(); return; } }catch(e){}
+    msg.textContent = (silent ? msg.textContent + " " : "") + "Текст выделен в поле «Report text»: скопируйте его (Ctrl+C, на телефоне «Копировать») и вставьте Юлии. / The text is selected: copy it and paste it to Julia.";
+  }
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(ok, manual); } else manual();
+}
+function sendWork(){
+  var btn = F("f_send"), msg = F("f_msg"); fillForm();
+  var d = {_subject:"Homework 5 - " + F("f_name").value + " - " + F("f_date").value, _captcha:"false", _template:"table",
+    "Name":F("f_name").value, "Date":F("f_date").value, "Lesson":F("f_lesson").value, "Page":F("f_page").value,
+    "Working time (min)":F("f_work").value, "Page open (min)":F("f_open").value, "Answers checked":F("f_checked").value,
+    "Correct":F("f_right").value, "Errors":F("f_err").value, "Unit / where":F("f_unit").value,
+    "Mistakes":F("f_mist").value || "none", "Message to Julia":F("f_note").value};
+  btn.disabled = true; msg.textContent = "Отправляю… / Sending…";
+  function fail(why){
+    btn.disabled = false;
+    msg.textContent = "Не получилось отправить автоматически (" + why + "). Ничего страшного: нажмите «Copy report» и вставьте текст Юлии.";
+    copyReport(true);
+  }
+  var ac = window.AbortController ? new AbortController() : null;
+  var to = setTimeout(function(){ if(ac) ac.abort(); }, 12000);
+  fetch("https://formsubmit.co/ajax/uulia@hotmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(d),signal:ac ? ac.signal : undefined})
+    .then(function(r){ return r.json(); })
+    .then(function(j){
+      clearTimeout(to);
+      if(j && (j.success === true || j.success === "true")){ btn.disabled = false; msg.textContent = "Отправлено! Юлия получила вашу работу. / Sent! Julia has your work."; }
+      else fail(j && /activat/i.test(j.message || "") ? "форма ещё не активирована" : "ошибка отправки");
+    })
+    .catch(function(){ clearTimeout(to); fail("нет связи с сервисом"); });
+}
+
+var total = 0, correct = 0;
+var scoreTxt = document.getElementById("scoreTxt");
+var fill = document.getElementById("fill");
+var finalTxt = document.getElementById("finalTxt");
+
+function updateBar(){
+  scoreTxt.textContent = "Score: " + correct + " / " + total;
+  fill.style.width = (total ? Math.round(100*correct/total) : 0) + "%";
+  var msg;
+  if(correct === 0){ msg = "Начните выполнять упражнения. Здесь появится ваш результат."; }
+  else {
+    var pc = Math.round(100*correct/total);
+    msg = "Вы выполнили верно <b>" + correct + " из " + total + "</b> заданий (" + pc + "%). ";
+    if(correct === total) msg += "Блестящий результат, Елена! Вы освоили весь материал урока.";
+    else if(pc >= 80) msg += "Очень хороший результат! Осталось совсем немного. Вернитесь к заданиям, где были ошибки.";
+    else if(pc >= 50) msg += "Хорошая работа, вы уже прошли больше половины. Продолжайте, повторение закрепляет слова.";
+    else msg += "Хорошее начало! Не спешите, повторяйте упражнения несколько раз, и слова запомнятся.";
+  }
+  finalTxt.innerHTML = msg + (correct ? " Не забудьте нажать <b>Send</b> ниже, чтобы отправить работу Юлии." : "");
+}
+
+/* ---------- ITEM BUILDERS ---------- */
+function makeFb(li){
+  var f = el("div", {"class":"fb","lang":"ru","aria-live":"polite"});
+  li.appendChild(f);
+  return f;
+}
+function showOk(li, fb, exp, extra){
+  fb.className = "fb ok";
+  fb.innerHTML = praise() + " " + exp + (extra ? " " + extra : "");
+  li.classList.add("done");
+}
+function showNo(fb, text){
+  logTry(fb.parentNode,false);
+  fb.className = "fb no";
+  fb.innerHTML = soft() + " " + text;
+}
+function lock(li){
+  var c = li.querySelectorAll("input,select,textarea,button");
+  for(var i=0;i<c.length;i++){ if(!/spk|play/.test(c[i].className)) c[i].disabled = true; }
+}
+function win(li, fb, exp, extra){
+  logTry(li,true); correct++; showOk(li, fb, exp, extra); lock(li); updateBar(); autoSay(li); saveItem(li);
+}
+
+var uid = 0;
+function renderItem(it){
+  var li = el("li"), fb, tries = 0, done = false;
+  uid++;
+  var id = "i" + uid;
+
+  var orig = it;
+  if(it.t === "lis"){
+    var pb = el("button",{type:"button","class":"btn play"},"▶ Play");
+    pb.addEventListener("click", function(){ if(!SND.ok) return; SND.on = true; syncSnd(); say(orig.word); });
+    li.appendChild(pb);
+    it = {t:"mc",p:"Listen and choose the word you hear:",o:orig.o,a:orig.a,exp:orig.exp,why:{},word:orig.word};
+  }
+  if(it.t === "mc"){
+    li.appendChild(el("div",{"class":"p"}, it.p));
+    var grp = el("div",{"class":"opts" + (it.o.length === 2 || it.o.join("").length < 40 ? " inline" : ""),"role":"radiogroup"});
+    it.o.forEach(function(opt, k){
+      var lab = el("label");
+      var inp = el("input",{type:"radio",name:id,value:k});
+      lab.appendChild(inp); lab.appendChild(document.createTextNode(opt));
+      inp.addEventListener("change", function(){
+        if(done) return;
+        if(k === it.a){ done = true; win(li, fb, it.exp); }
+        else {
+          tries++;
+          showNo(fb, (it.why[k] || it.exp) + (tries >= 2 ? " Правильный ответ: <b>" + it.o[it.a] + "</b>." : ""));
+        }
+      });
+      grp.appendChild(lab);
+    });
+    li.appendChild(grp); fb = makeFb(li);
+  }
+
+  else if(it.t === "sel"){
+    li.appendChild(el("div",{"class":"p"}, "<b>" + it.p + "</b>"));
+    var s = el("select",{"aria-label":it.p});
+    s.appendChild(el("option",{value:""}," — choose — "));
+    it.o.forEach(function(opt,k){ s.appendChild(el("option",{value:k}, opt)); });
+    s.addEventListener("change", function(){
+      if(done || s.value === "") return;
+      if(+s.value === it.a){ done = true; win(li, fb, it.exp); }
+      else { tries++; showNo(fb, "Это не тот перевод. " + (tries >= 2 ? "Правильный ответ: <b>" + it.o[it.a] + "</b>. " : "") + it.exp); }
+    });
+    li.appendChild(s); fb = makeFb(li);
+  }
+
+  else if(it.t === "gap"){
+    var parts = it.p.split("{}");
+    var p = el("div",{"class":"p"});
+    p.appendChild(el("span",null,parts[0]));
+    var inp2 = el("input",{type:"text","class":"gap",autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"Your answer"});
+    p.appendChild(inp2);
+    p.appendChild(el("span",null,parts[1] || ""));
+    li.appendChild(p);
+    var btn = el("button",{type:"button","class":"btn"},"Check");
+    li.appendChild(btn); fb = makeFb(li);
+    var check = function(){
+      if(done) return;
+      var v = norm(inp2.value);
+      if(!v){ showNo(fb, "Впишите ответ в пропуск."); return; }
+      var pre = parts[0].trim().split(/\s+/).pop() || "", post = (parts[1] || "").trim().split(/\s+/)[0] || "", cands = it.ans.slice();
+      it.ans.forEach(function(a){ cands.push(pre + " " + a, a + " " + post, parts[0] + a + (parts[1] || "")); });
+      if(cands.map(norm).indexOf(v) > -1){
+        done = true; win(li, fb, it.exp);
+      } else {
+        tries++;
+        var w = null, key;
+        for(key in it.wrong){ if(norm(key) === v){ w = it.wrong[key]; break; } }
+        showNo(fb, (w || it.exp) + (tries >= 2 ? " Правильный ответ: <b>" + it.ans[0] + "</b>." : ""));
+      }
+    };
+    btn.addEventListener("click", check);
+    inp2.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); check(); } });
+  }
+
+  else if(it.t === "fix"){
+    li.appendChild(el("div",{"class":"p"},"Correct this sentence:"));
+    li.appendChild(el("div",{"class":"badline"},"✗ " + it.bad));
+    var inp3 = el("input",{type:"text","class":"fixin",autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"Corrected sentence"});
+    li.appendChild(inp3);
+    var btn3 = el("button",{type:"button","class":"btn"},"Check");
+    li.appendChild(btn3); fb = makeFb(li);
+    var check3 = function(){
+      if(done) return;
+      var v = norm(inp3.value);
+      if(!v){ showNo(fb, "Напишите исправленное предложение."); return; }
+      if(it.ans.map(norm).indexOf(v) > -1){
+        done = true; win(li, fb, it.exp, "<br>Верный вариант: <i>" + it.ans[0].charAt(0).toUpperCase() + it.ans[0].slice(1) + ".</i>");
+      } else {
+        tries++;
+        var same = (v === norm(it.bad));
+        showNo(fb, (same ? "Вы переписали то же предложение, ошибку нужно исправить. " : "Ошибка осталась или появилась новая. ") + it.exp +
+          (tries >= 2 ? " Правильный вариант: <i>" + it.ans[0].charAt(0).toUpperCase() + it.ans[0].slice(1) + ".</i>" : ""));
+      }
+    };
+    btn3.addEventListener("click", check3);
+    inp3.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); check3(); } });
+  }
+
+  else if(it.t === "sy"){
+    li.appendChild(el("div",{"class":"p"}, "🗣 <b>" + it.p + "</b>"));
+    var inp6 = el("input",{type:"text","class":"fixin",autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"English sentence"});
+    li.appendChild(inp6);
+    var btn6 = el("button",{type:"button","class":"btn"},"Check");
+    li.appendChild(btn6);
+    if(SR) li.appendChild(micFor(inp6));
+    fb = makeFb(li);
+    var check6 = function(){
+      if(done) return;
+      var v = norm(inp6.value);
+      if(!v){ showNo(fb, "Скажите фразу вслух и впишите её."); return; }
+      if(it.ans.map(norm).indexOf(v) > -1){ done = true; win(li, fb, it.exp, "<br>Скажите её вслух ещё два раза."); }
+      else {
+        tries++;
+        var w = null, key;
+        for(key in it.wrong){ if(norm(key) === v){ w = it.wrong[key]; break; } }
+        showNo(fb, (w || "Почти. Проверьте слова и порядок слов.") + (tries >= 2 ? " Правильный ответ: <i>" + it.ans[0].charAt(0).toUpperCase() + it.ans[0].slice(1) + ".</i> " + it.exp : ""));
+      }
+    };
+    btn6.addEventListener("click", check6);
+    inp6.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); check6(); } });
+  }
+
+  else if(it.t === "ord"){
+    li.appendChild(el("div",{"class":"p"}, it.dlg ? "Tap the lines in the right order. Tap a line in your dialogue to take it back:" : "Put the words in order:"));
+    var pool = el("div",{"class":"pool"+(it.dlg?" dlg":"")}), built = el("div",{"class":"built"+(it.dlg?" dlg":""),"aria-label":"Your sentence"});
+    var order = shuffle(it.words), tries4 = 0;
+    var tmp = 0;
+    while(order.join(" ") === it.words.join(" ") && tmp++ < 10) order = shuffle(it.words);
+    var mk = function(word){
+      var b = el("button",{type:"button","class":"tok"}, word);
+      b.addEventListener("click", function(){
+        if(done) return;
+        if(b.parentNode === pool) built.appendChild(b); else pool.appendChild(b);
+      });
+      return b;
+    };
+    order.forEach(function(w){ pool.appendChild(mk(w)); });
+    if(it.dlg){ li.appendChild(built); li.appendChild(pool); } else { li.appendChild(pool); li.appendChild(built); }
+    var btn4 = el("button",{type:"button","class":"btn"},"Check");
+    var rst = el("button",{type:"button","class":"btn alt"},"Reset");
+    li.appendChild(btn4); li.appendChild(rst); fb = makeFb(li);
+    rst.addEventListener("click", function(){
+      if(done) return;
+      while(built.firstChild) pool.appendChild(built.firstChild);
+      fb.className = "fb"; fb.innerHTML = "";
+    });
+    btn4.addEventListener("click", function(){
+      if(done) return;
+      if(pool.children.length){ showNo(fb, "Используйте все слова."); return; }
+      var v = norm(Array.prototype.map.call(built.children, function(c){ return c.textContent; }).join(" "));
+      if(it.ans.map(norm).indexOf(v) > -1){
+        done = true;
+        var sentence = Array.prototype.map.call(built.children, function(c){ return c.textContent; }).join(" ");
+        win(li, fb, it.exp);
+      } else {
+        tries4++;
+        showNo(fb, "Порядок слов нарушен. " + it.exp + (tries4 >= 2 ? " Правильный ответ: <i>" + it.words.join(it.dlg ? "<br>" : " ") + "</i>." : ""));
+      }
+    });
+  }
+
+  else if(it.t === "free"){
+    li.appendChild(el("div",{"class":"p"}, it.p));
+    var ta = el("textarea",{"class":"free",autocomplete:"off",spellcheck:"false","aria-label":"Your sentence"});
+    li.appendChild(ta);
+    var btn5 = el("button",{type:"button","class":"btn"},"Check");
+    li.appendChild(btn5); fb = makeFb(li);
+    btn5.addEventListener("click", function(){
+      if(done) return;
+      var raw = ta.value.trim();
+      if(raw.split(/\s+/).filter(Boolean).length < 4){ showNo(fb, "Напишите целое предложение (не меньше четырёх слов)."); return; }
+      var i, bad = null;
+      for(i=0;i<it.req.length;i++){ if(!it.req[i].test(raw)){ showNo(fb, it.hint); return; } }
+      for(i=0;i<it.checks.length;i++){ if(it.checks[i].re.test(raw)){ bad = it.checks[i].msg; break; } }
+      if(bad){ showNo(fb, bad + " Исправьте и нажмите Check ещё раз."); return; }
+      done = true;
+      win(li, fb, "Вы сами составили предложение, это самое трудное! Для сравнения: " + it.model + " Страница проверяет только ключевые слова, остальную грамматику покажите преподавателю.");
+    });
+  }
+
+  li._uid = skeyFor(it, curSec); li._it = it; li._sec = curSec; li._ex = curEx; addSpk(li,it);
+  total++;
+  return li;
+}
+
+/* ---------- RENDER ---------- */
+var content = document.getElementById("content");
+var jump = document.getElementById("jump");
+
+SECTIONS.forEach(function(sec){
+  var a = el("a",{href:"#"+sec.id}, sec.letter + ". " + sec.title);
+  jump.appendChild(a);
+
+  var h2 = el("h2",{id:sec.id}, '<span class="l">' + sec.letter + '</span>' + sec.title);
+  content.appendChild(h2);
+  content.appendChild(el("p",null,sec.intro));
+
+  sec.ex.forEach(function(ex){
+    if(ex.items[0].t === "lis" && !SND.ok){ content.appendChild(el("div",{"class":"note","lang":"ru"},"Упражнения на слух доступны в браузерах со звуком, например в Microsoft Edge.")); return; }
+    curSec = sec.letter; curEx = ex.title;
+    var box = el("div",{"class":"ex"});
+    var n = ex.items.length;
+    box.appendChild(el("div",{"class":"hd"}, "<span>" + ex.title + "</span><span class=\"cnt\">" + n + (n===1?" item":" items") + "</span>"));
+    var bd = el("div",{"class":"bd"});
+    bd.appendChild(el("p",{"class":"instr"}, ex.instr));
+    var ol = el("ol",{"class":"q"});
+    ex.items.forEach(function(it){ ol.appendChild(renderItem(it)); });
+    bd.appendChild(ol); box.appendChild(bd);
+    content.appendChild(box);
+  });
+});
+
+document.getElementById("restart").addEventListener("click", function(){ startOver(this); });
+F("startover").addEventListener("click", function(){ startOver(this); });
+F("f_copy").addEventListener("click", function(){ copyReport(false); });
+F("f_name").addEventListener("input", store); F("f_note").addEventListener("input", store);
+window.addEventListener("scroll", function(){ clearTimeout(saveT); saveT = setTimeout(store, 400); });
+window.addEventListener("pagehide", store);
+document.addEventListener("visibilitychange", function(){ if(document.hidden) store(); });
+
+F("f_send").addEventListener("click", sendWork);
+F("snd").addEventListener("click", function(){ SND.on = !SND.on; if(!SND.on && SND.ok) speechSynthesis.cancel(); syncSnd(); });
+F("spd").addEventListener("change", function(){ SND.rate = parseFloat(this.value); });
+try{ if(SND.ok && localStorage.getItem("hw3snd") === "1") SND.on = true; }catch(e){}
+loadSave(); syncSnd(); fillForm(); updateBar();
+})();
+</script>
+</body>
+</html>

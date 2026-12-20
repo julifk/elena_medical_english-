@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health and illness – Exercises</title>
+<style>
+:root{--ink:#012169;--red:#c8102e;--grey:#5a6482;--line:#9aa5c4;--soft:#eef1f8;--paper:#fff;--serif:Georgia,"Times New Roman",serif;--sans:"Gill Sans","Trebuchet MS",Calibri,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe5f2;color:var(--ink);font-family:var(--serif);font-size:1.05rem;line-height:1.6}
+main{max-width:820px;margin:0 auto;background:var(--paper);padding:0 2rem 3rem}
+h1{font-family:var(--sans);font-weight:400;font-size:2.4rem;margin:2rem 0 1.2rem;display:flex;align-items:center;gap:1rem}
+h1 .n{background:var(--red);color:#fff;font-weight:700;padding:0 .55rem;font-size:2.1rem;line-height:1.15}
+h2{font-family:var(--sans);font-weight:400;font-size:1.5rem;margin:2.8rem 0 .6rem;display:flex;align-items:center;gap:.7rem;scroll-margin-top:3.5rem}
+h2 .l{background:var(--red);color:#fff;font-size:1rem;font-weight:700;width:1.6rem;height:1.6rem;display:inline-flex;align-items:center;justify-content:center;flex:none}
+h2 .t{font-size:.9rem;color:var(--grey);margin-left:auto;white-space:nowrap}
+b,strong{font-weight:700}
+.aim{border:1px solid var(--line);border-left:6px solid var(--red);padding:.8rem 1rem;background:var(--soft);font-family:var(--sans)}
+.aim p{margin:.3rem 0}
+.note{border-left:4px solid var(--red);padding:.3rem 1rem;margin:1rem 0;background:var(--soft);font-family:var(--sans)}
+
+/* sticky score bar */
+#bar{position:sticky;top:0;z-index:10;background:var(--ink);border-bottom:4px solid var(--red);color:#fff;font-family:var(--sans);padding:.55rem 2rem;display:flex;gap:1rem;align-items:center;margin:0 -2rem}
+#bar .track{flex:1;height:8px;border:1px solid #fff}
+#bar .fill{height:100%;background:#fff;width:0;transition:width .3s}
+#bar b{white-space:nowrap}
+
+nav.jump{font-family:var(--sans);margin:1rem 0;display:flex;flex-wrap:wrap;gap:.4rem .6rem}
+nav.jump a{border:1px solid var(--ink);padding:.15rem .7rem;border-radius:999px;color:var(--ink);text-decoration:none;font-size:.95rem}
+nav.jump a:hover{background:var(--ink);color:#fff}
+
+/* exercise boxes (same look as the lesson page) */
+.ex{border:1px solid var(--ink);border-top:4px solid var(--red);margin:1.3rem 0}
+.ex>.hd{background:var(--ink);color:#fff;font-family:var(--sans);padding:.35rem .8rem;display:flex;justify-content:space-between;gap:1rem}
+.ex>.hd .cnt{opacity:.85;white-space:nowrap}
+.ex>.bd{padding:.6rem 1rem 1rem}
+.ex .instr{font-family:var(--sans);color:var(--grey);margin:.2rem 0 .6rem}
+ol.q{padding-left:1.4rem;margin:.3rem 0}
+ol.q>li{margin:.9rem 0;padding-bottom:.7rem;border-bottom:1px dotted var(--line)}
+ol.q>li:last-child{border-bottom:0}
+.p{margin:0 0 .35rem}
+.opts{font-family:var(--sans)}
+.opts label{display:block;padding:.2rem .4rem;cursor:pointer}
+.opts input{accent-color:#012169;margin-right:.55rem}
+.opts.inline label{display:inline-block;margin-right:1rem}
+input.gap,textarea.free,input.fixin{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--ink);padding:.05rem .3rem;min-width:8rem;max-width:100%}
+input.fixin{width:100%;border:1px solid var(--ink);padding:.35rem .6rem;margin:.2rem 0;background:#fff}
+textarea.free{width:100%;border:1px solid var(--ink);padding:.5rem .6rem;min-height:4.2rem;background:#fff;display:block}
+select{font:inherit;font-family:var(--sans);border:1px solid var(--ink);background:#fff;padding:.15rem .4rem;max-width:100%}
+.badline{font-family:var(--sans);background:var(--soft);padding:.25rem .7rem;margin:.1rem 0 .3rem;border-left:4px dashed var(--red)}
+.pool,.built{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0;font-family:var(--sans)}
+.built{min-height:2.6rem;border-bottom:1.5px solid var(--ink);align-items:center;padding-bottom:.25rem}
+button.tok{font:inherit;font-family:var(--sans);border:1px solid var(--ink);background:#fff;padding:.15rem .7rem;border-radius:999px;cursor:pointer}
+button.tok:hover{background:var(--soft)}
+.btn{font-family:var(--sans);font-size:.95rem;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:.3rem 1rem;cursor:pointer;margin:.35rem .4rem 0 0}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+
+/* feedback: solid navy + tick = correct, dashed red + cross = try again */
+.fb{margin:.5rem 0 0;padding:.4rem .8rem;font-family:var(--sans);font-size:.97rem;display:none}
+.fb.ok{display:block;background:var(--soft);border-left:5px solid var(--ink)}
+.fb.ok::before{content:"\2713\00a0";font-weight:700}
+.fb.no{display:block;background:#fff;border:1px dashed var(--red);border-left:5px dashed var(--red)}
+.fb.no::before{content:"\2717\00a0";font-weight:700;color:var(--red)}
+li.done>.p::after{content:"  \2713";font-family:var(--sans);font-weight:700}
+
+#final{border:2px solid var(--ink);border-top:6px solid var(--red);padding:1rem 1.2rem;margin:2.5rem 0 0;font-family:var(--sans)}
+#final h3{margin:.1rem 0 .4rem;font-size:1.3rem;font-weight:400}
+footer{margin-top:2.5rem;border-top:2px solid var(--ink);padding-top:1rem;font-family:var(--sans);font-size:.95rem;color:var(--grey)}
+@media(max-width:620px){main{padding:0 1rem 2rem}#bar{padding:.5rem 1rem;margin:0 -1rem}h1{font-size:1.8rem}h1 .n{font-size:1.5rem}}
+@media print{body{background:#fff}#bar,nav.jump,.btn{display:none}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+
+<div id="bar" role="status" aria-live="polite"><b id="scoreTxt">Score: 0 / 0</b><div class="track"><div class="fill" id="fill"></div></div></div>
+
+<h1><span class="n">2</span>Health and illness: exercises</h1>
+
+<div class="aim">
+  <p><b>How it works.</b> Do the exercises in any order. Choose an answer, or type it and press <b>Check</b> (or Enter). You get feedback straight away.</p>
+  <p lang="ru"><b>Как это работает.</b> Выполняйте упражнения в любом порядке. Выберите ответ или впишите его и нажмите <b>Check</b> (или Enter). Подсказки и объяснения на русском языке. Ошибаться можно и нужно: после ошибки просто попробуйте ещё раз.</p>
+</div>
+
+<nav class="jump" id="jump" aria-label="Sections"></nav>
+
+<div id="content"></div>
+
+<div id="final" aria-live="polite">
+  <h3>Your result</h3>
+  <p id="finalTxt" lang="ru">Начните выполнять упражнения. Здесь появится ваш результат.</p>
+  <button class="btn alt" id="restart" type="button">Start again</button>
+</div>
+
+<footer>Health and illness &middot; Exercises &middot; Lesson 2 &middot; 10 October 2026</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- helpers ---------- */
+var norm = function(s){
+  return String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"“”()]/g,"").replace(/\s+/g," ").trim();
+};
+var PRAISE = ["Отлично!","Верно!","Прекрасно!","Совершенно верно!","Так держать!","Именно так!","Блестяще!","Правильно!","Очень хорошо!","Отличная работа!"];
+var SOFT = ["Почти!","Пока не совсем.","Давайте посмотрим внимательнее.","Не совсем так.","Ничего страшного, попробуйте ещё раз."];
+var pi = 0, si = 0;
+var praise = function(){ return PRAISE[pi++ % PRAISE.length]; };
+var soft = function(){ return SOFT[si++ % SOFT.length]; };
+var shuffle = function(a){
+  var r = a.slice(), i, j, t;
+  for(i=r.length-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); t=r[i]; r[i]=r[j]; r[j]=t; }
+  return r;
+};
+var el = function(tag, attrs, html){
+  var e = document.createElement(tag), k;
+  if(attrs){ for(k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k, attrs[k]); } }
+  if(html!=null) e.innerHTML = html;
+  return e;
+};
+
+/* item constructors */
+var mc   = function(p,o,a,exp,why){ return {t:"mc",p:p,o:o,a:a,exp:exp,why:why||{}}; };
+var sel  = function(p,o,a,exp){ return {t:"sel",p:p,o:o,a:a,exp:exp}; };
+var gap  = function(p,ans,exp,wrong){ return {t:"gap",p:p,ans:ans,exp:exp,wrong:wrong||{}}; };
+var fix  = function(bad,ans,exp){ return {t:"fix",bad:bad,ans:ans,exp:exp}; };
+var ord  = function(words,ans,exp){ return {t:"ord",words:words,ans:ans,exp:exp}; };
+var free = function(p,req,hint,model,checks){ return {t:"free",p:p,req:req,hint:hint,model:model,checks:checks||[]}; };
+
+/* shared option lists */
+var YN = ["not ill","ill"];
+var STAGE = ["getting better","getting worse","going back (relapse)"];
+var RU_SYMP = ["кашель","температура / жар","головная боль","боль в горле","одышка","боль в груди","головокружение","тошнит","мокрота","кашель с мокротой"];
+var RU_SICK = ["утренняя тошнота при беременности","укачивание в транспорте","морская болезнь","сонная болезнь"];
+
+/* ---------- CONTENT ---------- */
+var SECTIONS = [
+
+{ id:"s1", letter:"1", title:"Grammar traps from your homework",
+  intro:"Small words, big difference: <b>pain</b>, <b>advice</b>, <b>fever</b>, <b>patient / patients</b> and articles.",
+  ex:[
+  { title:"1.1 Countable or uncountable?", instr:"Choose the correct answer.", items:[
+    mc("Doctor: What is the problem? Patient: I have ___.", ["chest pain","a chest pain","chest pains"], 0,
+       "<b>Pain</b> в общем значении неисчисляемое: <i>I have chest pain, leg pain</i>. Без <i>a</i> и без <i>-s</i>."),
+    mc("The patient points to one exact spot: “I have ___ here.”", ["a pain","pains","a pains"], 0,
+       "Когда боль в одном конкретном месте («вот здесь»), говорим <b>a pain</b> — одна локальная боль."),
+    mc("My ___ for you is to rest more.", ["advices","advice","advise"], 1,
+       "<b>Advice</b> — существительное «совет», оно неисчисляемое: не <i>advices</i>. А <i>advise</i> — это глагол («советовать»)."),
+    mc("I have two ___ for you.", ["pieces of advice","advices","advice"], 0,
+       "Чтобы посчитать, используем <b>a piece of advice / two pieces of advice</b>. В обычной речи проще сказать <i>my advice for you</i>."),
+    mc("Which word is <b>countable</b>?", ["advice","fever","pain","symptom"], 3,
+       "<b>Symptom</b>, <i>patient</i>, <i>headache</i> можно посчитать (<i>two symptoms</i>). <i>Advice</i>, <i>fever</i> и <i>pain</i> в общем смысле неисчисляемые."),
+    mc("Which question is more professional for a doctor?", ["Do I get that right?","Do I understand you correctly?"], 1,
+       "Оба варианта правильные, но <b>Do I understand you correctly?</b> звучит профессиональнее и естественнее для врача.")
+  ]},
+  { title:"1.2 Fill in the gap", instr:"Type one word or a short phrase.", items:[
+    gap("My patient {} take any medication. (not)", ["doesn't","does not"],
+        "<b>Patient</b> — единственное число, значит <i>doesn't / does not</i>.",
+        {"don't":"Здесь <i>patient</i> в единственном числе, поэтому <b>doesn't</b>. Форма <i>don't</i> нужна для <i>patients</i>.","do not":"Здесь <i>patient</i> в единственном числе, поэтому <b>does not</b>. Форма <i>do not</i> нужна для <i>patients</i>."}),
+    gap("My patients {} take any medication. (not)", ["don't","do not"],
+        "<b>Patients</b> — множественное число, значит <i>don't / do not</i>.",
+        {"doesn't":"<i>Patients</i> — множественное число, поэтому <b>don't</b>.","does not":"<i>Patients</i> — множественное число, поэтому <b>do not</b>."}),
+    gap("The part of my job I enjoy most is making {}.", ["a diagnosis","diagnoses"],
+        "Нужен артикль (<b>a diagnosis</b>) или множественное число (<b>diagnoses</b>).",
+        {"diagnosis":"Слово <i>diagnosis</i> без артикля здесь не подходит. Скажите <b>a diagnosis</b> или <b>diagnoses</b>.","diagnosises":"Множественное число от <i>diagnosis</i> — <b>diagnoses</b> (как <i>analysis → analyses</i>)."}),
+    gap("Do I {} you correctly?", ["understand"],
+        "Профессиональная фраза: <b>Do I understand you correctly?</b>",
+        {"get":"<i>Do I get that right?</i> — отдельная фраза. Здесь нужна профессиональная: <b>understand</b>."}),
+    gap("“{} advice for you is to rest.” (<i>мой</i>)", ["my"],
+        "<b>My advice for you</b> — простая и естественная формула. Люди редко говорят <i>a piece of advice</i>.",
+        {})
+  ]},
+  { title:"1.3 Find and fix the mistake", instr:"Write the whole sentence correctly. Keep the meaning.", items:[
+    fix("I have two advices for you.", ["i have two pieces of advice for you","i have two pieces of advice"],
+        "<b>Advice</b> неисчисляемое. Считаем через <i>pieces</i>: <b>two pieces of advice</b>."),
+    fix("My patients does not take medication.", ["my patients do not take medication","my patients don't take medication","my patient does not take medication","my patient doesn't take medication"],
+        "Подлежащее и глагол должны совпадать: <i>patients → do not / don't</i>, <i>patient → does not / doesn't</i>."),
+    fix("I am relapsed.", ["i have relapsed","i relapsed"],
+        "<b>Relapse</b> — глагол: <i>I have relapsed</i> («у меня случился рецидив»). Форма <i>I am relapsed</i> — ошибка."),
+    fix("Do you have an allergies?", ["do you have any allergies","do you have allergies"],
+        "<b>Allergies</b> — множественное число, перед ним нет <i>an</i>. В вопросе лучше: <b>Do you have any allergies?</b>"),
+    fix("He has recovered the illness.", ["he has got over the illness","he got over the illness","he has recovered from the illness","he recovered from the illness","he has gotten over the illness"],
+        "После <i>recover</i> нужен предлог: <b>recover from</b> an illness. Или скажите <b>get over</b> an illness."),
+    fix("I have a chest pains.", ["i have chest pain","i have a chest pain","i have a pain in my chest"],
+        "<b>Pain</b> неисчисляемое, без <i>-s</i>: <b>I have chest pain</b>. Если боль в одном месте: <i>I have a pain in my chest</i>.")
+  ]}
+]},
+
+{ id:"s2", letter:"2", title:"Doctor and patient: questions",
+  intro:"Questions you ask at the start of a consultation.",
+  ex:[
+  { title:"2.1 Choose the best question", instr:"Choose the natural, correct question.", items:[
+    mc("You start the consultation:", ["What is your main problem?","What seems to be the problem?","What are you problem?"], 1,
+       "<b>What seems to be the problem?</b> — стандартный вежливый вопрос врача. <i>What is your main problem?</i> тоже понятно, но звучит менее естественно."),
+    mc("You want to know where the pain is:", ["Where does it hurt?","Where is hurting?","How hurt you?"], 0,
+       "<b>Where does it hurt?</b> — устойчивый вопрос врача. Глагол <i>hurt</i> здесь вопросительный, нужен <i>does</i>."),
+    mc("You ask the patient to describe the pain:", ["Could you describe it to me?","Could you describe me?","Could you describe for I?"], 0,
+       "<i>Describe me</i> значит «опишите меня» (самого говорящего). Нужно <b>describe it to me</b> — «опишите это мне»."),
+    mc("You ask about medicines:", ["What medication do you usually take at home?","What medication you take usually at home?","Which medication do you usual taking?"], 0,
+       "Порядок слов вопроса: <i>What medication + do + you + usually + take</i>. Не забывайте вспомогательный <b>do</b>."),
+    mc("You ask about allergies:", ["Do you have any allergies?","Are you have allergies?","Do you has any allergy?"], 0,
+       "С <i>you</i> вспомогательный глагол <b>do</b>, а после него основной глагол без изменений: <b>Do you have</b>. <i>Any</i> — для вопросов."),
+    mc("You want to show concern:", ["What worries you most?","What do you worries most?","What worry you most?"], 0,
+       "<i>What</i> здесь подлежащее, поэтому глагол в 3 лице: <b>worries</b>. Вспомогательный <i>do</i> не нужен.")
+  ]},
+  { title:"2.2 Build the question", instr:"Click the words in the right order. Click a word in your answer to take it back.", items:[
+    ord(["Do","you","have","any","allergies"], ["do you have any allergies"], "Порядок: <i>Do + you + have + any + allergies</i>."),
+    ord(["What","seems","to","be","the","problem"], ["what seems to be the problem"], "Фраза целиком: <b>What seems to be the problem?</b>"),
+    ord(["What","medication","do","you","usually","take","at","home"], ["what medication do you usually take at home"], "Вопросительное слово, потом <i>do you</i>, потом наречие <i>usually</i>, потом глагол."),
+    ord(["Where","does","it","hurt"], ["where does it hurt"], "С <i>it</i> вспомогательный глагол — <b>does</b>."),
+    ord(["Have","you","got","any","pain"], ["have you got any pain"], "<b>Have you got</b> — британский вариант вопроса. <i>Pain</i> здесь неисчисляемое.")
+  ]},
+  { title:"2.3 Complete the consultation", instr:"Type the missing word.", items:[
+    gap("Doctor: What is your {} health like?", ["general"],
+        "<b>General</b> — прилагательное, стоит перед существительным: <i>general health</i>.",
+        {"generally":"<i>Generally</i> — наречие. Перед существительным <i>health</i> нужно прилагательное <b>general</b>."}),
+    gap("Doctor: How is your health, {}?", ["generally"],
+        "<b>Generally</b> — наречие, стоит в конце: <i>How is your health, generally?</i>",
+        {"general":"В конце вопроса нужно наречие: <b>generally</b>. Прилагательное <i>general</i> стоит перед существительным."}),
+    gap("Patient: I'm in poor {}.", ["health"],
+        "<b>In poor health</b> — «в плохом состоянии здоровья». Устойчивое выражение.",
+        {"poorly":"<i>I'm feeling poorly</i> — тоже верно, но фраза <i>I'm in poor …</i> заканчивается существительным <b>health</b>."}),
+    gap("Doctor: Do you feel {}?", ["sick"],
+        "<b>Do you feel sick?</b> — «Вас тошнит?»",
+        {"nauseous":"Тоже подходит по смыслу, но в этом диалоге мы используем слово из урока: <b>sick</b>.","ill":"<i>Ill</i> — болезнь вообще. Для тошноты в разговоре говорим <b>sick</b>."}),
+    gap("Patient: Yes, I {} sick this morning. (<i>меня тошнило / вырвало</i>)", ["was"],
+        "<b>I was sick this morning</b> — «меня вырвало утром». Прошедшее время: <i>was</i>.",
+        {"am":"<i>This morning</i> — прошедшее время, поэтому <b>was</b>.","felt":"<i>I felt sick</i> — тоже верно, но здесь нужна форма с <b>was</b>: I was sick (меня вырвало)."})
+  ]}
+]},
+
+{ id:"s3", letter:"3", title:"Symptoms",
+  intro:"The words you need most when a patient comes to see you.",
+  ex:[
+  { title:"3.1 English → Russian", instr:"Choose the correct Russian meaning.", items:[
+    sel("cough", RU_SYMP, 0, "<b>Cough</b> — кашель."),
+    sel("fever", RU_SYMP, 1, "<b>Fever</b> — повышенная температура, жар. Uncountable: <i>Do you have fever?</i>"),
+    sel("headache", RU_SYMP, 2, "<b>Headache</b> — головная боль. Одно слово."),
+    sel("sore throat", RU_SYMP, 3, "<b>Sore throat</b> — боль в горле. Устойчивое выражение."),
+    sel("shortness of breath", RU_SYMP, 4, "<b>Shortness of breath</b> — одышка."),
+    sel("chest pain", RU_SYMP, 5, "<b>Chest pain</b> — боль в груди."),
+    sel("dizziness", RU_SYMP, 6, "<b>Dizziness</b> — головокружение. Прилагательное: <i>dizzy</i>."),
+    sel("nauseous", RU_SYMP, 7, "<b>Nauseous</b> — тошнит. Американское произношение «NAW-shus», британское «NAW-zee-us»."),
+    sel("phlegm / sputum", RU_SYMP, 8, "<b>Phlegm</b> (общее слово) / <b>sputum</b> — мокрота."),
+    sel("productive cough", RU_SYMP, 9, "<b>Productive cough</b> — кашель с мокротой.")
+  ]},
+  { title:"3.2 Russian → English", instr:"Type the English word or phrase.", items:[
+    gap("кашель → {}", ["cough"], "<b>Cough</b> — кашель.", {}),
+    gap("температура, жар → {}", ["fever"], "<b>Fever</b> — повышенная температура.",
+        {"temperature":"<i>Temperature</i> — это просто число на градуснике. Повышенная температура как симптом — <b>fever</b>."}),
+    gap("головная боль → {}", ["headache"], "<b>Headache</b> — одно слово.",
+        {"head pain":"Для головной боли есть отдельное слово: <b>headache</b>.","head ache":"Пишется слитно: <b>headache</b>."}),
+    gap("боль в горле → {}", ["sore throat"], "<b>Sore throat</b> — устойчивое выражение.",
+        {"throat pain":"Так обычно не говорят. Нужно устойчивое выражение <b>sore throat</b>.","pain in throat":"Так обычно не говорят. Нужно устойчивое выражение <b>sore throat</b>."}),
+    gap("одышка → {}", ["shortness of breath"], "<b>Shortness of breath</b> — одышка.",
+        {"short of breath":"<i>Short of breath</i> — прилагательное («мне не хватает воздуха»). Как название симптома — <b>shortness of breath</b>.","shortness of breathe":"<b>Breath</b> (дыхание) — существительное, без <i>e</i> на конце. <i>Breathe</i> — глагол."}),
+    gap("боль в груди → {}", ["chest pain"], "<b>Chest pain</b> — без <i>-s</i> и без <i>a</i>.",
+        {"chest pains":"<b>Pain</b> неисчисляемое: <i>chest pain</i>, без <i>-s</i>."}),
+    gap("головокружение → {}", ["dizziness"], "<b>Dizziness</b> — существительное.",
+        {"dizzy":"<i>Dizzy</i> — прилагательное (<i>I feel dizzy</i>). Название симптома — <b>dizziness</b>."}),
+    gap("I am {}. (<i>меня тошнит</i>)", ["nauseous"], "<b>Nauseous</b> — «меня тошнит».",
+        {"nausea":"<i>Nausea</i> — существительное (тошнота). После <i>I am</i> нужно прилагательное <b>nauseous</b>.","nauseus":"Проверьте написание: <b>nauseous</b>."}),
+    gap("мокрота (общее слово) → {}", ["phlegm","sputum"], "<b>Phlegm</b> — общее слово. Оно может быть <i>clear, white, yellow</i> или <i>green</i>.",
+        {})
+  ]},
+  { title:"3.3 More about symptoms", instr:"Choose or type the answer.", items:[
+    gap("Phlegm can be clear, white, {} or green.", ["yellow"], "<b>Yellow</b> — жёлтая.", {}),
+    gap("A cough with phlegm is called a {} cough.", ["productive"], "<b>Productive cough</b> — продуктивный кашель, то есть с мокротой.", {}),
+    mc("In <b>American</b> English, <i>nauseous</i> is usually pronounced:", ["NAW-shus","NAW-zee-us"], 0,
+       "В США: <b>«NAW-shus»</b>. В Британии: «NAW-zee-us». Выберите один вариант и придерживайтесь его."),
+    mc("In <b>British</b> English, <i>nauseous</i> is usually pronounced:", ["NAW-shus","NAW-zee-us"], 1,
+       "В Британии: <b>«NAW-zee-us»</b>. В США: «NAW-shus». Оба варианта верны, просто не смешивайте их.")
+  ]}
+]},
+
+{ id:"s4", letter:"4", title:"General health: well, healthy, fit",
+  intro:"How to say that you are not ill, and how to say that you are.",
+  ex:[
+  { title:"4.1 Ill or not ill?", instr:"Is each word or phrase <b>not ill</b> or <b>ill</b>?", items:[
+    mc("healthy", YN, 0, "<b>Healthy</b> — здоров.", {}),
+    mc("in poor health", YN, 1, "<b>In poor health</b> — со слабым здоровьем, болеет.", {}),
+    mc("fit and well", YN, 0, "<b>Fit and well</b> — в форме и здоров.", {}),
+    mc("poorly", YN, 1, "<b>Poorly</b> — плохо себя чувствует (<i>I'm feeling poorly</i>).", {}),
+    mc("very well", YN, 0, "<b>Very well</b> — очень хорошо себя чувствует.", {}),
+    mc("unfit", YN, 1, "<b>Unfit</b> — не в форме. Приставка <b>un-</b> даёт противоположное значение.", {}),
+    mc("in good health", YN, 0, "<b>In good health</b> — в хорошем состоянии здоровья.", {}),
+    mc("unwell", YN, 1, "<b>Unwell</b> — нездоров. Приставка <b>un-</b> = «не».", {}),
+    mc("not very well", YN, 1, "<b>Not very well</b> — не очень хорошо себя чувствует.", {}),
+    mc("unhealthy", YN, 1, "<b>Unhealthy</b> — нездоровый. Приставка <b>un-</b> = «не».", {})
+  ]},
+  { title:"4.2 The opposite with un-", instr:"Type the opposite word.", items:[
+    gap("healthy → {}", ["unhealthy"], "<b>Healthy → unhealthy</b>.", {}),
+    gap("fit → {}", ["unfit"], "<b>Fit → unfit</b>.", {"not fit":"Нужно одно слово с приставкой <b>un-</b>: <i>unfit</i>."}),
+    gap("well → {}", ["unwell"], "<b>Well → unwell</b>.", {"not well":"<i>Not well</i> — тоже верно, но здесь нужно одно слово с приставкой <b>un-</b>: <i>unwell</i>."})
+  ]},
+  { title:"4.3 Fit, healthy and your answers", instr:"Choose or type the answer.", items:[
+    mc("A man has no illness, but he gets tired after walking for five minutes. He is healthy, but not ___.", ["fit","ill","poorly"], 0,
+       "<b>Healthy</b> = нет болезни. <b>Fit</b> = в хорошей физической форме. Можно быть здоровым, но не в форме."),
+    gap("This blouse is my size and comfortable. It {} me.", ["fits"], "<b>It fits me</b> — подходит по размеру. <i>It</i> — 3 лицо, поэтому <i>-s</i>.", {"fit":"<i>It</i> — 3 лицо ед. числа, поэтому глагол с <b>-s</b>: <i>fits</i>."}),
+    gap("What do you do to stay {}?", ["fit"], "<b>Stay fit</b> — оставаться в хорошей форме.", {}),
+    mc("Doctor: What is your general health like? Patient: ___", ["I'm well.","I like well.","I'm like healthy."], 0,
+       "<b>I'm well</b> (или <i>I'm healthy</i>). Слово <i>like</i> в вопросе значит «какое?», а в ответе оно не нужно."),
+    mc("“I'm feeling poorly” means:", ["I feel unwell","I feel very well","I did a bad job"], 0,
+       "<b>Poorly</b> = плохо себя чувствую. А <i>poor job</i> («плохая работа») — другое употребление слова."),
+    mc("Which is the best answer to “How are you today?” when you are healthy?", ["I'm well, thank you.","I'm unwell.","I'm in poor health."], 0,
+       "Если здоровы: <b>I'm well</b>, <i>I'm healthy</i>, <i>I'm fit</i>. Остальные варианты — про плохое самочувствие.")
+  ]}
+]},
+
+{ id:"s5", letter:"5", title:"Ill or sick?",
+  intro:"<b>Illness</b> = disease in general. <b>Sickness</b> often means nausea and vomiting.",
+  ex:[
+  { title:"5.1 What does it mean?", instr:"Choose the correct answer.", items:[
+    mc("“I feel sick.” means:", ["I am nauseous","I have a broken leg","I am very fit"], 0,
+       "<b>I feel sick</b> = меня тошнит (<i>I am nauseous</i>, <i>I feel the need to vomit</i>)."),
+    mc("“I was sick this morning.” means:", ["I vomited this morning","I slept this morning","I was fit this morning"], 0,
+       "<b>I was sick</b> = меня вырвало. Можно сказать и общее <i>I was ill / I felt unwell</i>."),
+    mc("Which one is <b>not</b> a kind of sickness?", ["morning sickness","travel sickness","seasickness","remission"], 3,
+       "<b>Remission</b> — ремиссия, это про течение болезни. Остальные — виды тошноты и укачивания."),
+    mc("“Sickness and diarrhoea” means:", ["vomiting and diarrhoea","fever and cough","headache and dizziness"], 0,
+       "<b>Sickness and diarrhoea</b> = рвота и понос."),
+    mc("Which word is the general word for disease?", ["illness","nausea","vomiting"], 0,
+       "<b>Illness</b> — болезнь вообще. <i>Nausea</i> — тошнота, <i>vomiting</i> — рвота.")
+  ]},
+  { title:"5.2 Kinds of sickness", instr:"Choose the correct Russian meaning.", items:[
+    sel("morning sickness", RU_SICK, 0, "<b>Morning sickness</b> — утренняя тошнота при беременности."),
+    sel("travel sickness", RU_SICK, 1, "<b>Travel sickness</b> — укачивание в транспорте."),
+    sel("seasickness", RU_SICK, 2, "<b>Seasickness</b> — морская болезнь. Пишется слитно."),
+    sel("sleeping sickness", RU_SICK, 3, "<b>Sleeping sickness</b> — сонная болезнь (название конкретного заболевания).")
+  ]},
+  { title:"5.3 Complete the sentences", instr:"Type the missing word.", items:[
+    gap("A pregnant woman feels nauseous in the morning. She has morning {}.", ["sickness"], "<b>Morning sickness</b> — утренняя тошнота при беременности.", {"sick":"Нужно существительное: <b>sickness</b>. <i>Sick</i> — прилагательное."}),
+    gap("Many people feel nauseous on a ship. They have {}.", ["seasickness","sea sickness"], "<b>Seasickness</b> — морская болезнь.", {}),
+    gap("He feels nauseous in a car. He has travel {}.", ["sickness"], "<b>Travel sickness</b> — укачивание в транспорте.", {"sick":"Нужно существительное: <b>sickness</b>."}),
+    gap("I feel {}. I need to vomit.", ["sick","nauseous"], "<b>I feel sick / nauseous</b> — меня тошнит.", {"ill":"<i>Ill</i> — болезнь вообще. Если тошнит, говорим <b>sick</b> или <b>nauseous</b>."}),
+    gap("Say it another way. “I was sick this morning.” = I {} this morning.", ["vomited"], "<b>I vomited this morning</b> — меня вырвало утром.", {"vomit":"Нужно прошедшее время: <b>vomited</b> (<i>this morning</i> уже прошло).","vomiting":"Нужна простая форма прошедшего времени: <b>vomited</b>."}),
+    gap("Say it another way. “I feel sick.” = I am {}.", ["nauseous"], "<b>I am nauseous</b> — меня тошнит.", {"nausea":"После <i>I am</i> нужно прилагательное <b>nauseous</b>."})
+  ]}
+]},
+
+{ id:"s6", letter:"6", title:"Getting better, getting worse",
+  intro:"<b>improve</b>, <b>recover</b>, <b>get over</b>, <b>deteriorate</b>, <b>relapse</b>, <b>remission</b>.",
+  ex:[
+  { title:"6.1 Which direction?", instr:"Is the patient getting better, getting worse, or going back?", items:[
+    mc("improve", STAGE, 0, "<b>Improve</b> — улучшаться."),
+    mc("deteriorate", STAGE, 1, "<b>Deteriorate</b> — ухудшаться. Всё идёт в неправильном направлении."),
+    mc("recover", STAGE, 0, "<b>Recover</b> — выздоравливать."),
+    mc("relapse", STAGE, 2, "<b>Relapse</b> — рецидив: стало лучше, а потом снова хуже. Запомните: <i>lap</i> — круг по стадиону, возвращаемся к началу."),
+    mc("get over an illness", STAGE, 0, "<b>Get over an illness</b> — оправиться от болезни. Как будто перешагнули через препятствие."),
+    mc("get worse", STAGE, 1, "<b>Get worse</b> — разговорный вариант слова <i>deteriorate</i>."),
+    mc("get better", STAGE, 0, "<b>Get better</b> — разговорный вариант слова <i>improve</i>."),
+    mc("a full recovery", STAGE, 0, "<b>A full recovery</b> — полное выздоровление.")
+  ]},
+  { title:"6.2 Formal or spoken?", instr:"Match each formal word with its spoken form.", items:[
+    sel("recover → get …", ["get over","get better","get worse"], 0, "<b>Recover = get over</b> (an illness)."),
+    sel("improve → get …", ["get over","get better","get worse"], 1, "<b>Improve = get better</b>."),
+    sel("deteriorate → get …", ["get over","get better","get worse"], 2, "<b>Deteriorate = get worse</b>.")
+  ]},
+  { title:"6.3 Complete the sentences", instr:"Type the missing word.", items:[
+    gap("The patient made a {} recovery. (good / full / complete)", ["good","full","complete"], "Подходят все три: <b>good, full, complete</b> recovery.", {}),
+    gap("Yesterday he was ill. Today he feels better. He is {}.", ["improving","getting better"], "<b>He is improving</b> — ему становится лучше.", {"improved":"Здесь настоящее время, процесс идёт сейчас: <b>is improving</b>.","improve":"После <i>is</i> нужна форма на <b>-ing</b>: <i>improving</i>."}),
+    gap("Her condition got worse. It {}.", ["deteriorated"], "<b>It deteriorated</b> — её состояние ухудшилось.", {"deteriorating":"Действие уже произошло, поэтому прошедшее время: <b>deteriorated</b>.","deteriorate":"Нужно прошедшее время: <b>deteriorated</b>."}),
+    gap("She was better, but now she is ill again. She has {}.", ["relapsed"], "<b>She has relapsed</b> — у неё рецидив.", {"relapse":"После <i>has</i> нужна третья форма глагола: <b>relapsed</b>.","relaxed":"Осторожно, это другое слово! <i>Relax</i> — расслабляться. <b>Relapsed</b> — случился рецидив."}),
+    gap("Two years later she remains in complete {}.", ["remission"], "<b>Remission</b> — ремиссия: болезнь не прогрессирует.", {"remition":"Проверьте написание: <b>remission</b>.","recovery":"<i>Recovery</i> — выздоровление. А <b>remission</b> — ремиссия, это не полное выздоровление."}),
+    gap("He {} the illness very quickly. (<i>оправился</i>)", ["got over"], "<b>He got over the illness</b> — он быстро оправился от болезни.", {"get over":"Здесь прошедшее время: <b>got over</b>.","has got over":"Это тоже верно, но здесь подходит простое прошедшее: <b>got over</b>."}),
+    gap("After two weeks of treatment, the patient remains in {}.", ["remission"], "<b>Remains in remission</b> — остаётся в ремиссии.", {"remittion":"Проверьте написание: <b>remission</b>."}),
+    gap("The patient has {} from pneumonia.", ["recovered"], "<b>Recover from</b> — выздороветь после чего-то.", {"recover":"После <i>has</i> нужна форма <b>recovered</b>.","got over":"<i>Get over</i> — тоже верно, но после <i>from</i> нужен глагол <b>recovered</b>."}),
+    gap("His condition is {}. (<i>ухудшается</i>)", ["deteriorating"], "<b>Is deteriorating</b> — состояние ухудшается.", {"deteriorated":"Здесь процесс идёт сейчас: <b>is deteriorating</b>.","deteriorate":"После <i>is</i> нужна форма на <b>-ing</b>: <i>deteriorating</i>."})
+  ]},
+  { title:"6.4 Check your understanding", instr:"Choose the correct answer.", items:[
+    mc("The opposite of <i>improving</i> is …", ["deteriorating","recovering","remaining"], 0,
+       "<b>Deteriorating</b> — ухудшение. Запомните ассоциацию: <i>disorientation</i> — всё идёт не туда."),
+    mc("A patient is better, then gets worse again. The patient has …", ["relapsed","recovered","improved"], 0,
+       "<b>Relapsed</b> — рецидив. Круг по стадиону (<i>lap</i>): вернулись к началу."),
+    mc("<i>Remission</i> means …", ["the disease is stable or improving, but not cured","the patient is cured forever","the patient got worse","the patient vomited"], 0,
+       "<b>Ремиссия</b> — болезнь не прогрессирует: состояние стабильное или лучше, но это ещё не выздоровление."),
+    mc("Which is correct?", ["I am relapsed.","I have relapsed.","I relapse yesterday."], 1,
+       "<b>I have relapsed</b>. <i>Relapse</i> — глагол, а не прилагательное. С <i>yesterday</i> нужно прошедшее время: <i>I relapsed</i>."),
+    mc("<i>Get over an illness</i> means …", ["recover","get worse","catch a disease"], 0,
+       "<b>Get over</b> = оправиться от болезни. Как будто перешагнули через забор."),
+    mc("“The patient made a ___ recovery.” Which word is <b>not</b> possible?", ["good","full","complete","worse"], 3,
+       "<b>Good, full, complete</b> — подходят. <i>Worse</i> противоречит смыслу слова recovery."),
+    mc("Which two words look similar but have different meanings?", ["relapse and relax","relapse and recover","improve and recover"], 0,
+       "<b>Relapse</b> (рецидив) и <b>relax</b> (расслабляться) легко перепутать. Следите за звуком <i>-pse</i>.")
+  ]},
+  { title:"6.5 Tell the story", instr:"Choose the best sentence for each story.", items:[
+    mc("Monday: ill → Wednesday: better → Friday: well.", ["He got over the illness. He made a full recovery.","Her condition deteriorated.","The patient relapsed.","She remains in remission."], 0,
+       "Болезнь → лучше → здоров: <b>got over the illness / made a full recovery</b>."),
+    mc("Monday: ill → Tuesday: worse.", ["He got over the illness. He made a full recovery.","Her condition deteriorated.","The patient relapsed.","She remains in remission."], 1,
+       "Стало хуже: <b>her condition deteriorated</b> (she got worse)."),
+    mc("Monday: better → Thursday: ill again.", ["He got over the illness. He made a full recovery.","Her condition deteriorated.","The patient relapsed.","She remains in remission."], 2,
+       "Сначала лучше, потом снова болезнь: <b>the patient relapsed</b>."),
+    mc("Two years after cancer: no illness.", ["He got over the illness. He made a full recovery.","Her condition deteriorated.","The patient relapsed.","She remains in remission."], 3,
+       "Два года после рака, болезни нет: <b>she remains in remission</b>.")
+  ]}
+]},
+
+{ id:"s7", letter:"7", title:"Build full sentences",
+  intro:"Put the words in order to make sentences you can use with your patients.",
+  ex:[
+  { title:"7.1 Word order", instr:"Click the words in the right order. Click a word in your answer to take it back.", items:[
+    ord(["The","patient","made","a","full","recovery"], ["the patient made a full recovery"], "<b>The patient made a full recovery.</b> Глагол <i>make</i> здесь употребляется со словом recovery."),
+    ord(["His","condition","is","deteriorating"], ["his condition is deteriorating"], "<b>His condition is deteriorating.</b> Состояние ухудшается прямо сейчас."),
+    ord(["She","remains","in","complete","remission"], ["she remains in complete remission"], "<b>She remains in complete remission.</b> Для <i>she</i> глагол с <i>-s</i>."),
+    ord(["He","got","over","the","illness","very","quickly"], ["he got over the illness very quickly"], "<b>He got over the illness very quickly.</b> Наречие <i>very quickly</i> стоит в конце."),
+    ord(["After","two","weeks","of","treatment","the","patient","remains","in","remission"], ["after two weeks of treatment the patient remains in remission"], "<b>After two weeks of treatment, the patient remains in remission.</b>"),
+    ord(["She","was","better","but","now","she","has","relapsed"], ["she was better but now she has relapsed"], "<b>She was better, but now she has relapsed.</b> Рецидив: <i>has relapsed</i>."),
+    ord(["Do","I","understand","you","correctly"], ["do i understand you correctly"], "<b>Do I understand you correctly?</b> Вежливая, профессиональная фраза для врача.")
+  ]}
+]},
+
+{ id:"s8", letter:"8", title:"Your turn: write your own sentences",
+  intro:"The page checks key words and a few common mistakes. It cannot check all of your grammar, so show your sentences to your teacher too.",
+  ex:[
+  { title:"8.1 Write", instr:"Write one full sentence. Then press Check.", items:[
+    free("Write one sentence about a patient who is getting better. Use <b>improving</b> or <b>getting better</b>.",
+         [/improv|getting better|got better/i], "Используйте слово <b>improving</b> или <b>getting better</b>.",
+         "<i>My patient is improving.</i> / <i>He is getting better every day.</i>",
+         [{re:/\badvices\b/i,msg:"Слово <b>advice</b> неисчисляемое: без <i>-s</i>."},{re:/\b(am|is|are) relapsed\b/i,msg:"Правильно <b>has relapsed</b>, а не <i>is relapsed</i>."}]),
+    free("Write one sentence with the word <b>remission</b>.",
+         [/remission/i], "Используйте слово <b>remission</b>.",
+         "<i>After two years of treatment, she remains in remission.</i>",
+         [{re:/\b(am|is|are) in a remission\b/i,msg:"<b>Remission</b> здесь без артикля: <i>in remission</i>."},{re:/\badvices\b/i,msg:"Слово <b>advice</b> неисчисляемое: без <i>-s</i>."}]),
+    free("Write one sentence about a patient who <b>relapsed</b>.",
+         [/relaps/i], "Используйте глагол <b>relapsed</b> или <b>has relapsed</b>.",
+         "<i>The patient was better, but he has relapsed.</i>",
+         [{re:/\b(am|is|are) relapsed\b/i,msg:"Правильно <b>has relapsed</b> или <b>relapsed</b>, а не <i>is relapsed</i>."},{re:/\brelaxed\b/i,msg:"Осторожно: <i>relaxed</i> — другое слово («расслабился»). Нужно <b>relapsed</b>."}]),
+    free("Write <b>two questions</b> a doctor can ask a patient about general health or feeling sick.",
+         [/\?[\s\S]*\?/, /health|sick|feel|pain|allerg|medication|problem/i], "Напишите два вопроса со знаком <b>?</b> про здоровье, самочувствие, боль, аллергию или лекарства.",
+         "<i>What is your general health like? Do you feel sick?</i>",
+         [{re:/\bdo you has\b/i,msg:"После <i>you</i> — <b>do you have</b>, а не <i>do you has</i>."},{re:/\bany pains\b/i,msg:"<b>Pain</b> неисчисляемое: <i>any pain</i>, без <i>-s</i>."}]),
+    free("Write a short sentence about <b>your own</b> health today. Use words from this lesson.",
+         [/well|healthy|fit|unwell|poorly|poor health|good health|sick|ill\b/i], "Используйте слова из урока: <b>well, healthy, fit, unwell, poorly, in good health, in poor health</b>.",
+         "<i>Today I'm healthy and fit.</i> / <i>I'm feeling poorly today.</i>",
+         [{re:/\bi am like\b|\bi like well\b/i,msg:"Без <i>like</i>: <b>I'm well</b>, <b>I'm healthy</b>."},{re:/\badvices\b/i,msg:"Слово <b>advice</b> неисчисляемое: без <i>-s</i>."}])
+  ]}
+]}
+
+];
+
+/* ---------- STATE ---------- */
+var total = 0, correct = 0;
+var scoreTxt = document.getElementById("scoreTxt");
+var fill = document.getElementById("fill");
+var finalTxt = document.getElementById("finalTxt");
+
+function updateBar(){
+  scoreTxt.textContent = "Score: " + correct + " / " + total;
+  fill.style.width = (total ? Math.round(100*correct/total) : 0) + "%";
+  var msg;
+  if(correct === 0){ msg = "Начните выполнять упражнения. Здесь появится ваш результат."; }
+  else {
+    var pc = Math.round(100*correct/total);
+    msg = "Вы выполнили верно <b>" + correct + " из " + total + "</b> заданий (" + pc + "%). ";
+    if(correct === total) msg += "Блестящий результат, Елена! Вы освоили весь материал урока.";
+    else if(pc >= 80) msg += "Очень хороший результат! Осталось совсем немного. Вернитесь к заданиям, где были ошибки.";
+    else if(pc >= 50) msg += "Хорошая работа, вы уже прошли больше половины. Продолжайте, повторение закрепляет слова.";
+    else msg += "Хорошее начало! Не спешите, повторяйте упражнения несколько раз, и слова запомнятся.";
+  }
+  finalTxt.innerHTML = msg;
+}
+
+/* ---------- ITEM BUILDERS ---------- */
+function makeFb(li){
+  var f = el("div", {"class":"fb","lang":"ru","aria-live":"polite"});
+  li.appendChild(f);
+  return f;
+}
+function showOk(li, fb, exp, extra){
+  fb.className = "fb ok";
+  fb.innerHTML = praise() + " " + exp + (extra ? " " + extra : "");
+  li.classList.add("done");
+}
+function showNo(fb, text){
+  fb.className = "fb no";
+  fb.innerHTML = soft() + " " + text;
+}
+function lock(li){
+  var c = li.querySelectorAll("input,select,textarea,button");
+  for(var i=0;i<c.length;i++) c[i].disabled = true;
+}
+function win(li, fb, exp, extra){
+  correct++; showOk(li, fb, exp, extra); lock(li); updateBar();
+}
+
+var uid = 0;
+function renderItem(it){
+  var li = el("li"), fb, tries = 0, done = false;
+  uid++;
+  var id = "i" + uid;
+
+  if(it.t === "mc"){
+    li.appendChild(el("div",{"class":"p"}, it.p));
+    var grp = el("div",{"class":"opts" + (it.o.length === 2 || it.o.join("").length < 40 ? " inline" : ""),"role":"radiogroup"});
+    it.o.forEach(function(opt, k){
+      var lab = el("label");
+      var inp = el("input",{type:"radio",name:id,value:k});
+      lab.appendChild(inp); lab.appendChild(document.createTextNode(opt));
+      inp.addEventListener("change", function(){
+        if(done) return;
+        if(k === it.a){ done = true; win(li, fb, it.exp); }
+        else {
+          tries++;
+          showNo(fb, (it.why[k] || it.exp) + (tries >= 2 ? " Правильный ответ: <b>" + it.o[it.a] + "</b>." : ""));
+        }
+      });
+      grp.appendChild(lab);
+    });
+    li.appendChild(grp); fb = makeFb(li);
+  }
+
+  else if(it.t === "sel"){
+    li.appendChild(el("div",{"class":"p"}, "<b>" + it.p + "</b>"));
+    var s = el("select",{"aria-label":it.p});
+    s.appendChild(el("option",{value:""}," — choose — "));
+    it.o.forEach(function(opt,k){ s.appendChild(el("option",{value:k}, opt)); });
+    s.addEventListener("change", function(){
+      if(done || s.value === "") return;
+      if(+s.value === it.a){ done = true; win(li, fb, it.exp); }
+      else { tries++; showNo(fb, "Это не тот перевод. " + (tries >= 2 ? "Правильный ответ: <b>" + it.o[it.a] + "</b>. " : "") + it.exp); }
+    });
+    li.appendChild(s); fb = makeFb(li);
+  }
+
+  else if(it.t === "gap"){
+    var parts = it.p.split("{}");
+    var p = el("div",{"class":"p"});
+    p.appendChild(el("span",null,parts[0]));
+    var inp2 = el("input",{type:"text","class":"gap",autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"Your answer"});
+    p.appendChild(inp2);
+    p.appendChild(el("span",null,parts[1] || ""));
+    li.appendChild(p);
+    var btn = el("button",{type:"button","class":"btn"},"Check");
+    li.appendChild(btn); fb = makeFb(li);
+    var check = function(){
+      if(done) return;
+      var v = norm(inp2.value);
+      if(!v){ showNo(fb, "Впишите ответ в пропуск."); return; }
+      if(it.ans.map(norm).indexOf(v) > -1){
+        done = true; win(li, fb, it.exp);
+      } else {
+        tries++;
+        var w = null, key;
+        for(key in it.wrong){ if(norm(key) === v){ w = it.wrong[key]; break; } }
+        showNo(fb, (w || it.exp) + (tries >= 2 ? " Правильный ответ: <b>" + it.ans[0] + "</b>." : ""));
+      }
+    };
+    btn.addEventListener("click", check);
+    inp2.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); check(); } });
+  }
+
+  else if(it.t === "fix"){
+    li.appendChild(el("div",{"class":"p"},"Correct this sentence:"));
+    li.appendChild(el("div",{"class":"badline"},"✗ " + it.bad));
+    var inp3 = el("input",{type:"text","class":"fixin",autocomplete:"off",autocapitalize:"off",spellcheck:"false","aria-label":"Corrected sentence"});
+    li.appendChild(inp3);
+    var btn3 = el("button",{type:"button","class":"btn"},"Check");
+    li.appendChild(btn3); fb = makeFb(li);
+    var check3 = function(){
+      if(done) return;
+      var v = norm(inp3.value);
+      if(!v){ showNo(fb, "Напишите исправленное предложение."); return; }
+      if(it.ans.map(norm).indexOf(v) > -1){
+        done = true; win(li, fb, it.exp, "<br>Верный вариант: <i>" + it.ans[0].charAt(0).toUpperCase() + it.ans[0].slice(1) + ".</i>");
+      } else {
+        tries++;
+        var same = (v === norm(it.bad));
+        showNo(fb, (same ? "Вы переписали то же предложение, ошибку нужно исправить. " : "Ошибка осталась или появилась новая. ") + it.exp +
+          (tries >= 2 ? " Правильный вариант: <i>" + it.ans[0].charAt(0).toUpperCase() + it.ans[0].slice(1) + ".</i>" : ""));
+      }
+    };
+    btn3.addEventListener("click", check3);
+    inp3.addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); check3(); } });
+  }
+
+  else if(it.t === "ord"){
+    li.appendChild(el("div",{"class":"p"},"Put the words in order:"));
+    var pool = el("div",{"class":"pool"}), built = el("div",{"class":"built","aria-label":"Your sentence"});
+    var order = shuffle(it.words), tries4 = 0;
+    var tmp = 0;
+    while(order.join(" ") === it.words.join(" ") && tmp++ < 10) order = shuffle(it.words);
+    var mk = function(word){
+      var b = el("button",{type:"button","class":"tok"}, word);
+      b.addEventListener("click", function(){
+        if(done) return;
+        if(b.parentNode === pool) built.appendChild(b); else pool.appendChild(b);
+      });
+      return b;
+    };
+    order.forEach(function(w){ pool.appendChild(mk(w)); });
+    li.appendChild(pool); li.appendChild(built);
+    var btn4 = el("button",{type:"button","class":"btn"},"Check");
+    var rst = el("button",{type:"button","class":"btn alt"},"Reset");
+    li.appendChild(btn4); li.appendChild(rst); fb = makeFb(li);
+    rst.addEventListener("click", function(){
+      if(done) return;
+      while(built.firstChild) pool.appendChild(built.firstChild);
+      fb.className = "fb"; fb.innerHTML = "";
+    });
+    btn4.addEventListener("click", function(){
+      if(done) return;
+      if(pool.children.length){ showNo(fb, "Используйте все слова."); return; }
+      var v = norm(Array.prototype.map.call(built.children, function(c){ return c.textContent; }).join(" "));
+      if(it.ans.map(norm).indexOf(v) > -1){
+        done = true;
+        var sentence = Array.prototype.map.call(built.children, function(c){ return c.textContent; }).join(" ");
+        win(li, fb, it.exp);
+      } else {
+        tries4++;
+        showNo(fb, "Порядок слов нарушен. " + it.exp + (tries4 >= 2 ? " Правильный ответ: <i>" + it.words.join(" ") + "</i>." : ""));
+      }
+    });
+  }
+
+  else if(it.t === "free"){
+    li.appendChild(el("div",{"class":"p"}, it.p));
+    var ta = el("textarea",{"class":"free",autocomplete:"off",spellcheck:"false","aria-label":"Your sentence"});
+    li.appendChild(ta);
+    var btn5 = el("button",{type:"button","class":"btn"},"Check");
+    li.appendChild(btn5); fb = makeFb(li);
+    btn5.addEventListener("click", function(){
+      if(done) return;
+      var raw = ta.value.trim();
+      if(raw.split(/\s+/).filter(Boolean).length < 4){ showNo(fb, "Напишите целое предложение (не меньше четырёх слов)."); return; }
+      var i, bad = null;
+      for(i=0;i<it.req.length;i++){ if(!it.req[i].test(raw)){ showNo(fb, it.hint); return; } }
+      for(i=0;i<it.checks.length;i++){ if(it.checks[i].re.test(raw)){ bad = it.checks[i].msg; break; } }
+      if(bad){ showNo(fb, bad + " Исправьте и нажмите Check ещё раз."); return; }
+      done = true;
+      win(li, fb, "Вы сами составили предложение, это самое трудное! Для сравнения: " + it.model + " Страница проверяет только ключевые слова, остальную грамматику покажите преподавателю.");
+    });
+  }
+
+  total++;
+  return li;
+}
+
+/* ---------- RENDER ---------- */
+var content = document.getElementById("content");
+var jump = document.getElementById("jump");
+
+SECTIONS.forEach(function(sec){
+  var a = el("a",{href:"#"+sec.id}, sec.letter + ". " + sec.title);
+  jump.appendChild(a);
+
+  var h2 = el("h2",{id:sec.id}, '<span class="l">' + sec.letter + '</span>' + sec.title);
+  content.appendChild(h2);
+  content.appendChild(el("p",null,sec.intro));
+
+  sec.ex.forEach(function(ex){
+    var box = el("div",{"class":"ex"});
+    var n = ex.items.length;
+    box.appendChild(el("div",{"class":"hd"}, "<span>" + ex.title + "</span><span class=\"cnt\">" + n + (n===1?" item":" items") + "</span>"));
+    var bd = el("div",{"class":"bd"});
+    bd.appendChild(el("p",{"class":"instr"}, ex.instr));
+    var ol = el("ol",{"class":"q"});
+    ex.items.forEach(function(it){ ol.appendChild(renderItem(it)); });
+    bd.appendChild(ol); box.appendChild(bd);
+    content.appendChild(box);
+  });
+});
+
+document.getElementById("restart").addEventListener("click", function(){
+  window.location.reload();
+});
+
+updateBar();
+})();
+</script>
+</body>
+</html>

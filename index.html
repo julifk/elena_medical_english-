@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elena's Medical English</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f1a3d;--bg:#f3f5fb;--card:#fff;--teal:#012169;--red:#c8102e;--teal2:#e2e8f6;--amb:#c8102e;--ok:#1d8a4e;--okb:#e1f4e8;--no:#b4372f;--nob:#fbe7e4;--mut:#5a6485;--line:#d5dbec}
+@media(prefers-color-scheme:dark){:root{--ink:#e8ecfa;--bg:#0b1233;--card:#141d4a;--teal:#9db4ff;--red:#ff6b7d;--teal2:#1d2a63;--amb:#ff6b7d;--ok:#6fd09a;--okb:#16372a;--no:#f08a82;--nob:#40201e;--mut:#a3add0;--line:#2b3a78}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+.wrap{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+nav{background:#012169;border-right:5px solid #c8102e;color:#fff;padding:24px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+@media(prefers-color-scheme:dark){nav{background:#070d2b}}
+nav .logo{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:22px}
+nav .lh{margin:20px 0 6px;font-weight:700;font-size:14px;color:#b8c6f0}
+nav button.n{display:flex;justify-content:space-between;width:100%;text-align:left;background:none;border:0;color:#e6eef4;font:inherit;padding:9px 12px;border-radius:8px;cursor:pointer}
+nav button.n:hover{background:#ffffff14}nav button.n.on{background:#ffffff22;font-weight:700}
+nav button.n small{color:#b8c6f0}
+nav .rs{margin-top:28px;background:none;border:1px solid #ffffff55;color:#e6eef4;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;width:100%}
+main{padding:36px clamp(16px,4vw,56px) 80px;max-width:860px}
+.hero{background:var(--card);border-left:8px solid var(--red);border-radius:14px;padding:28px 30px;margin-bottom:26px}
+.hero h1{font-size:clamp(30px,5vw,46px)}.hero p{color:var(--mut);margin:12px 0 0;max-width:56ch}
+.key{background:var(--teal2);border-radius:12px;padding:14px 18px;margin:18px 0 0;font-size:18px}
+.card{background:var(--card);border-radius:14px;padding:24px 26px;margin:0 0 22px;border:1px solid var(--line)}
+.card h3{font-size:25px}.in{color:var(--mut);margin:6px 0 14px}
+.tip{background:var(--teal2);padding:10px 14px;border-radius:10px;margin:0 0 14px;font-size:15.5px}
+ol{padding:0;margin:0;list-style:none}ol li{padding:11px 0;border-top:1px solid var(--line)}
+.pr{font-weight:700;margin-bottom:4px}.ln{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:5px 9px;max-width:100%}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--amb);outline-offset:1px}
+li.ok input,li.ok select{border-color:var(--ok)}li.no input,li.no select{border-color:var(--no)}
+.fb{font-size:15.5px;margin-top:5px}li.ok .fb{color:var(--ok)}li.no .fb{color:var(--no)}li.md .fb{color:var(--teal)}
+.bar{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.b1,.b2{font:inherit;font-weight:700;border-radius:10px;padding:10px 20px;cursor:pointer}
+.b1{background:var(--teal);color:#fff;border:2px solid var(--teal)}@media(prefers-color-scheme:dark){.b1{color:#0b1233}}
+.b2{background:none;color:var(--ink);border:2px solid var(--line)}
+.msg{margin-top:14px;padding:12px 16px;border-radius:10px;font-weight:600;display:none}.msg.s{display:block;background:var(--okb);color:var(--ok)}.msg.t{display:block;background:var(--teal2)}
+.lessons{display:grid;gap:16px}.ls{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+.ls h2{font-size:26px;margin-bottom:10px}.ls .row{display:flex;gap:10px;flex-wrap:wrap}.ls button{font:inherit;font-weight:700;padding:9px 16px;border-radius:10px;border:2px solid var(--teal);background:none;color:var(--teal);cursor:pointer}
+.ru{font-style:italic;color:var(--mut);font-size:15.5px}.tip .ru{color:inherit;opacity:.85}.soon{opacity:.75}.page-rs{margin-top:10px;text-align:center}.page-rs button{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;cursor:pointer}
+.fr{display:flex;flex-direction:column;gap:8px}.fr .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.fr .top h1{font-size:clamp(24px,4vw,34px)}.fr .top a{color:var(--teal);font-weight:700;font-size:15px}.fr iframe{width:100%;height:calc(100vh - 110px);height:calc(100dvh - 110px);min-height:480px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.sp{font:inherit;padding:1px 7px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;margin-left:4px}.mute .sp{display:none}.mini{font:inherit;font-size:14px;padding:2px 9px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.gv{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}.gv>div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.bb{border-radius:12px;padding:9px 13px;margin:8px 0;max-width:88%}.pt{background:var(--teal2)}.dr{background:var(--okb);margin-left:auto}
+.dlo button[data-pk]{display:block;margin:5px 0;font:inherit;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}.dlo button.ok{border-color:var(--ok);background:var(--okb)}.dlo button.no{border-color:var(--no);background:var(--nob)}
+#pf{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}#pf label{font-weight:700;font-size:14px;margin-top:8px}#pf input,#pf textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:6px 9px}#pf .f{grid-column:1/-1}#pf [readonly]{opacity:.85}@media(max-width:600px){#pf{display:block}}
+#toast{position:fixed;bottom:16px;right:16px;background:var(--teal);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9}
+@media(max-width:760px){.wrap{display:block}nav{position:static;height:auto;padding:14px}nav .lh{margin:10px 0 4px}}
+</style></head><body>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div><div id="toast"></div>
+<script>
+const K='elena-medical-english-v1',$=s=>document.querySelector(s);
+const norm=s=>String(s||'').toLowerCase().replace(/[’‘]/g,"'").replace(/[.,?!]/g,'').replace(/\s+/g,' ').trim();
+let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const RU=["кашель","жар, температура","головная боль","боль в горле","одышка","боль в груди","головокружение","тошнит"];
+const EN=["cough","fever","headache","sore throat","shortness of breath","chest pain","dizziness","nauseous"];
+const A=(a,x)=>x;
+const CW=[
+{id:'c1',t:'1. The language of symptoms',i:'Choose the English word for each Russian meaning.',items:RU.map((r,i)=>({q:r+' ___',o:EN,a:[[EN[i]]]}))},
+{id:'c2',t:'2. Build the question',i:'Put the words in the correct order. Write the whole question.',tip:'The word order in English is fixed: question word, helper verb (do / are), subject, main verb.<br><span class="ru">Порядок слов в английском строго фиксированный: вопросительное слово, вспомогательный глагол, подлежащее, основной глагол.</span>',items:[
+['feeling / are / How / you / today?','How are you feeling today'],['this / How long / had / you / have?','How long have you had this'],['you / any medication / taking / Are?','Are you taking any medication'],['pain / you / Do / have / any?','Do you have any pain'],['allergies / Do / have / you / any?','Do you have any allergies'],['your symptoms / When / start / did?','When did your symptoms start']].map(x=>({p:x[0],q:'___',w:'min(26em,80vw)',a:[[x[1]]]}))},
+{id:'c3',t:'3. When you don\'t understand',i:'Complete the phrases. Even experienced doctors need these!',items:[
+['Could you ___ that, please?','repeat','Ask someone to say it again. (Попросить повторить.)'],['Could you speak a little ___?','slower','Also useful: louder. (Медленнее; louder — громче.)'],['I\'m sorry, I didn\'t ___.','understand','No "it" at the end. (В конце не нужно «it».)'],['What do you ___ by this?','mean','Asks for an explanation. (Просим пояснить.)'],['Let me make sure I ___ correctly.','understand','Your key phrase! (Ключевая фраза: проверить, что вы поняли.)']].map(x=>({q:x[0],a:[[x[1]]],e:x[2],w:'8em'}))},
+{id:'c4',t:'4. Your key phrase',i:'Take this phrase with you.',tip:'<b>Let me make sure I understand.</b><br>Use it to check that you understood the patient.<br><span class="ru">Используйте, чтобы проверить, правильно ли вы поняли пациента.</span>',items:[
+{q:'Let me make ___ I understand.',a:[['sure']],w:'6em'},
+{q:'Let me make sure I ___.',a:[['understand']],w:'8em'},
+{p:'The patient says: "I\'ve been ill for five days and I have a dry cough." What do you say? (Say it out loud, then write it.)',q:'___',w:'min(26em,80vw)',m:'Let me make sure I understand. You have been ill for five days and you have a dry cough.'}]}];
+const HW=[
+{id:'h1',t:'1. Match the symptom with the Russian',i:'Choose the Russian translation.',items:EN.map((e,i)=>({q:e+' ___',o:RU,a:[[RU[i]]]}))},
+{id:'h2',t:'2. Complete the questions',i:'Choose a word from the list.',items:[
+['___ are you feeling today?','How'],['How ___ have you been ill?','long'],['Is your cough ___ or productive?','dry'],['What ___ is your phlegm?','colour'],['Do you have ___ allergies?','any'],['Are you ___ any medication?','taking']].map(x=>({q:x[0],o:['How','long','dry','colour','any','taking'],a:[[x[1]]]}))},
+{id:'h3',t:'3. Find and correct the mistake',i:'Each sentence has one mistake. Write the corrected sentence.',tip:'Every sentence needs a subject (I, it, you…). Pain is uncountable: no "a".<br><span class="ru">В английском предложении всегда нужно подлежащее (I, it, you…). Pain — неисчисляемое слово: без «a».</span>',items:[
+['Please explain me what you are feeling.',['Please explain to me what you are feeling'],'After "explain" we say "to me". (После explain нужно «to me».)'],
+['Easier for me is reading.',['It is easier for me to read','It\'s easier for me to read','Reading is easier for me','It is easier for me to read books'],'Start with a subject. (Нужно подлежащее: «Reading is easier for me».)'],
+['I enjoy read books.',['I enjoy reading books'],'After "enjoy" we use -ing. (После enjoy глагол с -ing.)'],
+['What are you feeling today?',['How are you feeling today'],'Doctors say "How are you feeling?". (Врачи спрашивают «How…?», а не «What…?».)'],
+['I have a chest pain.',['I have chest pain'],'Pain is uncountable: no "a". (Pain — неисчисляемое, без «a».)'],
+['I have short of breath.',['I am short of breath','I\'m short of breath','I have shortness of breath'],'Say "I am short of breath" or "I have shortness of breath". (Нужно «am» или «shortness».)']].map(x=>({p:x[0],q:'___',w:'min(26em,80vw)',a:[x[1]],e:x[2]}))},
+{id:'h4',t:'4. Articles: "a" or nothing?',i:'Choose a, or – for nothing.',tip:'Uncountable words (pain, medication) have no "a". Use "a" before one countable thing: a headache, a cough, a mild fever.<br><span class="ru">Неисчисляемые слова (pain, medication) — без «a». «A» ставим перед одним предметом: a headache, a cough.</span>',items:[
+['I have ___ headache.','a'],['I have ___ chest pain.','–'],['She has ___ mild fever.','a'],['He takes ___ medication for blood pressure.','–'],['The patient has ___ cough.','a']].map(x=>({q:x[0],o:['a','–'],a:[[x[1]]]}))},
+{id:'h5',t:'5. Present Simple',i:'Write the verb in brackets in the correct form.',tip:'He / she / it + -s (takes). Questions and negatives: do / does + base verb.<br><span class="ru">Для he / she / it добавляем -s. В вопросах и отрицаниях: do / does + глагол без -s.</span>',items:[
+['I ___ (work) in a hospital.',[['work']]],['She ___ (not / speak) English at work.',[["doesn't speak",'does not speak']]],['___ you ___ (read) in English?',[['do'],['read']]],['He ___ (take) medication every morning.',[['takes']]],['What time ___ you ___ (finish) work?',[['do'],['finish']]],['My patients ___ (not / understand) Russian.',[["don't understand",'do not understand']]]].map(x=>({q:x[0],a:x[1],w:'8em'}))},
+{id:'h6',t:'6. Put the dialogue in order',i:'Choose a number from 1 to 6.',items:[
+['I\'ve been ill for five days.',4],['Good morning. I haven\'t been feeling well for a few days.',1],['Is your cough dry or productive?',5],['How long have you been ill?',3],['I\'m sorry to hear that. How are you feeling now?',2],['It\'s dry. I don\'t have any phlegm.',6]].map(x=>({q:'___ '+x[0],o:[1,2,3,4,5,6],a:[[String(x[1])]]}))},
+{id:'h7',t:'7. What do you say?',i:'Write one polite sentence. There is no score here: compare with the model answer. (Здесь нет баллов: сравните с образцом.)',items:[
+['You did not hear the patient.','Could you repeat that, please?'],['The patient speaks too fast.','Could you speak a little slower, please?'],['You want to check that you understood.','Let me make sure I understand correctly.'],['You want more detail about "chest pain".','What do you mean by chest pain? Can you tell me more about the pain?']].map(x=>({p:x[0],q:'___',w:'min(26em,80vw)',m:x[1]}))}];
+const PAGES={l3c:{t:'Classwork 3',src:'lesson3.html',l:3},l3h:{t:'Homework 3',src:'homework3.html',l:3},l1c:{t:'Classwork 1',s:CW,l:1},l1h:{t:'Homework 1',s:HW,l:1},l2c:{t:'Classwork 2',src:'lesson2.html',l:2},l2h:{t:'Homework 2',src:'exercises.html',l:2},l4c:{t:'Classwork 4',src:'lesson4.html',l:4},l4h:{t:'Homework 4',src:'homework4.html',l:4},l5c:{t:'Classwork 5',src:'lesson5.html',l:5},l5h:{t:'Homework 5',src:'homework5.html',l:5},l6c:{t:'Classwork 6',src:'lesson6.html',l:6},l6h:{t:'Homework 6',src:'homework6.html',l:6},l7c:{t:'Classwork 7',src:'lesson7.html',l:7},l7h:{t:'Homework 7',src:'homework7.html',l:7},l8c:{t:'Classwork 8',src:'lesson8.html',l:8},l8h:{t:'Homework 8',src:'homework8.html',l:8},l9c:{t:'Classwork 9',src:'lesson9.html',l:9},l10c:{t:'Classwork 10',src:'lesson10.html',l:10},l11c:{t:'Classwork 11',src:'lesson11.html',l:11},l11h:{t:'Homework 11',src:'homework12.html',l:11},l11b:{t:'Homework 11b',src:'homework11b.html',l:11}};
+const LESSONS=[['Lesson 1 · 2 October','l1c','l1h'],['Lesson 2 · 10 October','l2c','l2h'],['Lesson 3 · 16 October','l3c','l3h'],['Lesson 4 · 24 October','l4c','l4h'],['Lesson 5 · 31 October','l5c','l5h'],['Lesson 6 · 12 November','l6c','l6h'],['Lesson 7 · 14 November','l7c','l7h'],['Lesson 8 · 26 November','l8c','l8h'],['Lesson 9 · 28 November · Forest and Market','l9c'],['Lesson 10 · Forest and Market, part 2','l10c'],['Lesson 11 · Forest and Market, part 3 · 19 December · Ballet and Forest and Market, part 4','l11c','l11h','l11b']];
+const SOON={};
+const FS='uulia@hotmail.com';
+function fsend(d,beacon){d._subject='Elena – English: '+(d.page||'')+' · '+(d.errors||0)+' errors · '+(d.minutes_active||0)+' min';d._captcha='false';d._template='table';
+if(beacon&&navigator.sendBeacon)return navigator.sendBeacon('https://formsubmit.co/'+FS,new Blob([new URLSearchParams(d).toString()],{type:'application/x-www-form-urlencoded'}));
+return fetch('https://formsubmit.co/ajax/'+FS,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(r=>{if(!r.ok)throw 0})}
+function snap(){const w=TK.log.filter(x=>!x.ok);return{sent:new Date().toLocaleString('en-GB'),lesson:(LESSONS.find(l=>l.includes(cur))||['–'])[0],page:PAGES[cur]?PAGES[cur].t:cur,minutes_active:Math.round(TK.act/60),minutes_open:Math.round((Date.now()-TK.t0)/60000),answers_checked:TK.log.length,correct:TK.log.length-w.length,errors:w.length,where:[...new Set(TK.log.map(x=>x.k.split(' › #')[0]))].join(' | '),error_details:w.map(x=>x.k+': '+x.q+' | wrote: '+(x.g||'(empty)')+' | correct: '+x.a).join('\n')}}
+function fill(){const f=$('#pf');if(!f)return;const d=snap();for(const k in d)if(f.elements[k])f.elements[k].value=d[k]}
+function sendCard(){const r=(n,l,t)=>'<label>'+l+'<input name="'+n+'" readonly></label>';return '<section class="card" id="sendf"><h3>📨 Send my work to Julia</h3><p class="in">Press “Send” when you finish. Julia will see your time, your unit and your mistakes.<br><span class="ru">Нажмите «Send», когда закончите: Юлия увидит время, раздел и ошибки.</span></p><form id="pf"><label>Name · Имя<input name="student" value="Elena"></label>'+r('sent','Date · Дата')+r('lesson','Lesson · Урок')+r('page','Page · Страница')+r('minutes_active','Working time (min) · Время работы')+r('minutes_open','Page open (min)')+r('answers_checked','Answers checked · Проверено')+r('correct','Correct · Верно')+r('errors','Errors · Ошибки')+'<label class="f">Unit / where · Раздел<input name="where" readonly></label><label class="f">Mistakes · Ошибки подробно<textarea name="error_details" rows="4" readonly></textarea></label><label class="f">Message to Julia (optional) · Сообщение<input name="message" placeholder="..."></label><div class="f bar"><button class="b1" type="submit">Send · Отправить</button></div></form></section>'}
+document.addEventListener('submit',e=>{if(e.target.id!='pf')return;e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.trigger='form';d.device=navigator.userAgent.slice(0,80);
+fsend(d).then(()=>{toast('Sent to Julia ✓ · Отправлено Юлии ✓');TK.log=[];TK.act=0;TK.t0=Date.now();e.target.elements.message.value='';fill()}).catch(()=>toast('Not sent · Не отправлено. Try again · Попробуйте ещё раз'))});
+setInterval(fill,15000);
+let snd=1,DS={ok:0,n:0},ti=0;
+function say(t){if(!snd)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;const v=speechSynthesis.getVoices().filter(x=>x.lang.startsWith('en')),f=/Sonia|Libby|Hazel|Susan|Female|Serena|Kate|Fiona/i;u.voice=v.find(x=>x.lang=='en-GB'&&f.test(x.name))||v.find(x=>x.lang=='en-GB')||v[0];speechSynthesis.speak(u)}
+speechSynthesis.getVoices();
+const TK={t0:Date.now(),act:0,la:Date.now(),log:[]};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3500)}
+function logR(s,i,it,gv,good){TK.log.push({k:PAGES[cur].t+' › '+s.t+' › #'+(i+1),q:(it.p?it.p+' ':'')+it.q,g:gv.join(' / '),a:it.a.map(a=>a[0]).join(' / '),ok:good})}
+function report(why){if(!TK.log.length&&(TK.act<60||(PAGES[cur]&&PAGES[cur].src)))return;const w=TK.log.filter(x=>!x.ok),tot=TK.log.length;
+const d={'form-name':'progress',student:'Elena',sent:new Date().toLocaleString('en-GB'),lesson:(LESSONS.find(l=>l.includes(cur))||['–'])[0],page:PAGES[cur]?PAGES[cur].t:cur,minutes_active:Math.round(TK.act/60),minutes_open:Math.round((Date.now()-TK.t0)/60000),answers_checked:tot,correct:tot-w.length,errors:w.length,where:[...new Set(TK.log.map(x=>x.k.split(' › #')[0]))].join(' | '),error_details:w.map(x=>x.k+': '+x.q+' | wrote: '+(x.g||'(empty)')+' | correct: '+x.a).join('\n'),trigger:why,device:navigator.userAgent.slice(0,80)};
+if(why=='leave')fsend(d,true);else fsend(d).then(()=>toast('Sent to Julia ✓ · Отправлено Юлии ✓')).catch(()=>toast('Not sent · Не отправлено'));
+TK.log=[];TK.act=0;TK.t0=Date.now()}
+['click','keydown','input'].forEach(ev=>document.addEventListener(ev,()=>TK.la=Date.now(),true));
+setInterval(()=>{if(document.visibilityState=='visible'&&(Date.now()-TK.la<12e4||(PAGES[cur]&&PAGES[cur].src)))TK.act+=5},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden')report('leave')});addEventListener('pagehide',()=>report('leave'));
+function special(s){let h='<section class="card" id="'+s.id+'"><h3>'+s.t+'</h3><p class="in">'+s.i+'</p>';
+if(s.type=='voc')h+='<div class="gv">'+s.w.map(b=>'<div><b>'+b[0]+'</b><button class="sp" data-say="'+b[0]+'">🔊</button> <span class="ru">'+b[1]+'</span>'+(b[2]?'<br><i>'+b[2]+'</i><button class="sp" data-say="'+b[2]+'">🔊</button>':'')+'</div>').join('')+'</div>';
+if(s.type=='dlg')h+='<div id="dl"></div>';
+if(s.type=='role')h+=s.h+'<div class="bar"><button class="b1" data-act="nc">🎲 New patient card</button></div><div class="tip" id="card" style="margin-top:12px">…</div>';
+return h+'</section>'}
+function nc(){const r=R[Math.floor(Math.random()*R.length)].split(' → ');$('#card').innerHTML='<b>🩺 '+r.join(' → ')+'</b><br><span class="ru">'+r.map(w=>BM[w].split(' (')[0]).join(' → ')+'</span>'}
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+function dl0(){ti=0;DS={ok:0,n:0};$('#dl').innerHTML='';dn()}
+function dn(){const D=$('#dl'),t=DL[ti];if(!t){D.insertAdjacentHTML('beforeend','<div class="tip">🎤 <b>Your turn – say it aloud:</b> “Let me summarise: you have back pain. It starts in the back and goes down the right thigh to the knee.” <button class="sp" data-say="Let me summarise: you have back pain. It starts in the back and goes down the right thigh to the knee.">🔊</button><br><span class="ru">Скажите вслух, затем повторите по памяти. Потом поменяйтесь ролями: вы — пациент.</span></div><div class="bar"><button class="b2" data-act="dl0">Play again · Ещё раз</button></div>');S.l3d={d:1,sc:DS.ok+'/'+DS.n};save();nav();return}
+D.insertAdjacentHTML('beforeend','<div class="bb pt"><b>Patient:</b> '+t[0]+'<button class="sp" data-say="'+t[0]+'">🔊</button> <button class="mini" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">RU</button><span class="ru" hidden> '+t[1]+'</span></div><div class="dlo" data-t="'+ti+'">'+sh(t[2].split('|')).map(x=>'<button data-pk="1">'+x+'</button>').join('')+'<button class="mini" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">💡 Подсказка</button><span class="ru" hidden> '+t[4]+'</span><div class="fb"></div></div>');say(t[0])}
+function pk(b){const o=b.closest('.dlo'),i=+o.dataset.t,t=DL[i],c=t[2].split('|')[0],good=b.textContent==c;
+logR({t:'8 · Dialogue'},i,{q:'Patient: '+t[0],a:[[c]]},[b.textContent],good);fill();
+o.querySelector('.fb').innerHTML=(good?'✓ ':'✗ Попробуйте ещё раз. ')+t[3];
+if(!good){b.className='no';o.dataset.b=1;return}
+if(!o.dataset.b)DS.ok++;DS.n++;o.querySelectorAll('button[data-pk]').forEach(x=>x.disabled=true);b.className='ok';
+o.insertAdjacentHTML('afterend','<div class="bb dr"><b>You:</b> '+b.textContent+'</div>');say(b.textContent);ti++;setTimeout(dn,2300)}
+let cur=(location.hash||'#home').slice(1);
+const isDone=s=>S[s.id]&&S[s.id].d;
+const prog=p=>{if(PAGES[p].src)return'';const ss=PAGES[p].s.filter(x=>x.items||x.type=='dlg');return ss.filter(isDone).length+'/'+ss.length};
+function nav(){let h='<div class="logo">Medical English</div><button class="n'+(cur=='home'?' on':'')+'" data-go="home">Welcome</button>';
+LESSONS.forEach(l=>{h+='<div class="lh">'+l[0]+'</div>';l.slice(1).forEach(p=>{h+='<button class="n'+(cur==p?' on':'')+'" data-go="'+p+'">'+(PAGES[p]?PAGES[p].t+'<small>'+prog(p)+'</small>':SOON[p]+'<small>soon</small>')+'</button>'})});
+h+='<button class="rs" data-act="snd">'+(snd?'🔊 Sound ON':'🔇 Sound OFF')+'</button><button class="rs" style="margin-top:8px" data-act="send">📨 Send my work to Julia</button><button class="rs" style="margin-top:8px" data-act="rsall">Start everything over · Начать заново</button>';$('#nav').innerHTML=h}
+function sec(s){if(s.type)return special(s);const st=S[s.id]||{v:{}};let h='<section class="card" id="'+s.id+'"><h3>'+s.t+'</h3><p class="in">'+s.i+'</p>'+(s.tip?'<p class="tip">💡 '+s.tip+'</p>':'')+'<ol>';
+s.items.forEach((it,i)=>{const ps=it.q.split('___');h+='<li data-i="'+i+'">'+(it.p?'<div class="pr">'+it.p+'</div>':'')+'<div class="ln">';
+ps.forEach((p,g)=>{h+=p;if(g<ps.length-1){const k=i+'_'+g,v=st.v&&st.v[k]!=null?String(st.v[k]):'';
+h+=it.o?'<select data-k="'+k+'" aria-label="answer"><option value="">…</option>'+it.o.map(o=>'<option'+(String(o)==v?' selected':'')+'>'+o+'</option>').join('')+'</select>':'<input data-k="'+k+'" value="'+v.replace(/"/g,'&quot;')+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer" style="width:'+(it.w||'12em')+'">'}});
+h+='</div><div class="fb"></div></li>'});
+return h+'</ol><div class="bar"><button class="b1" data-act="chk">Check my answers</button><button class="b2" data-act="rst">Try again</button></div><div class="msg"></div></section>'}
+function all(){const ss=PAGES[cur]&&PAGES[cur].s?PAGES[cur].s:[];return ss}
+function find(id){for(const p in PAGES){const s=(PAGES[p].s||[]).find(x=>x.id==id);if(s)return s}}
+function check(s,persist){const el=document.getElementById(s.id);S[s.id]=S[s.id]||{v:{}};let ok=0,tot=0;
+el.querySelectorAll('li').forEach((li,i)=>{const it=s.items[i],fb=li.querySelector('.fb');
+if(it.m){li.className='md';fb.innerHTML='Model answer: <b>'+it.m+'</b>';return}
+tot++;const good=it.a.every((acc,g)=>{const v=li.querySelector('[data-k="'+i+'_'+g+'"]').value;return acc.some(a=>norm(a)==norm(v))});
+li.className=good?'ok':'no';const gv=[...li.querySelectorAll('[data-k]')].map(x=>x.value),sy=(it.q=='___'?it.a[0][0]:it.a.reduce((q,a)=>q.replace('___',a[0]),it.q)).replace(/"/g,''),sb=' <button class="sp" data-say="'+sy+'">🔊</button>';
+if(persist)logR(s,i,it,gv,good);
+if(good){ok++;fb.innerHTML='✓ Correct! '+(it.e||'')+sb}else fb.innerHTML='✗ Not yet. Answer: <b>'+it.a.map(a=>a[0]).join(' … ')+'</b>. '+(it.e||'')+sb});
+const m=el.querySelector('.msg');
+if(tot){const r=ok/tot;m.className='msg '+(r==1?'s':'t');m.innerHTML=r==1?'Perfect! '+ok+'/'+tot+'. You are speaking like a doctor. 🩺':r>=.7?ok+'/'+tot+'. Great work! Read the tips, then try the red ones again.':ok+'/'+tot+'. Good try! Mistakes help you learn. Read the tips and press "Try again".<br><i>Ошибки — это нормально. Прочитайте подсказки и попробуйте ещё раз.</i>';}
+else{m.className='msg t';m.innerHTML='Great! Now say your answers out loud. Speaking is the goal.<br><i>Теперь прочитайте ответы вслух.</i>'}
+if(persist){S[s.id].d=1;S[s.id].sc=tot?ok+'/'+tot:'';save();nav();fill()}}
+function render(){nav();const M=$('#main');
+if(cur=='home'){M.innerHTML='<div class="hero"><h1>Good morning, Elena. How are you feeling today?</h1><p>This is your study space. Do the classwork again and again. Then do your homework. Your answers are saved, but you can press "Start over" at any time. A bad score does not stay forever.</p><p class="ru">Здесь вы можете повторять урок сколько угодно раз. Результаты сохраняются, но кнопка «Start over» (начать заново) стирает их в любой момент.</p></div><div class="lessons">'+LESSONS.map(l=>'<div class="ls'+(PAGES[l[1]]?'':' soon')+'"><h2>'+l[0]+'</h2><div class="row">'+l.slice(1).map(p=>'<button data-go="'+p+'">'+(PAGES[p]?PAGES[p].t+(prog(p)?' · '+prog(p):''):SOON[p]+' · coming soon')+'</button>').join('')+'</div></div>').join('')+'</div>';return}
+if(!PAGES[cur]){M.innerHTML='<div class="hero"><h1>'+SOON[cur]+'</h1><p>Coming after the next lesson. See you then! — Julia</p><p class="ru">Скоро будет. До встречи!</p></div>';return}
+const P=PAGES[cur];if(P.src){M.innerHTML='<div class="fr"><div class="top"><h1>'+P.t+'</h1><a href="'+P.src+'" target="_blank" rel="noopener">Open in a new tab · Открыть в новой вкладке ↗</a></div><iframe src="'+P.src+'" title="'+P.t+'" allow="clipboard-write"></iframe></div>';scrollTo(0,0);if(/^https?:/.test(location.protocol)){const c=cur;fetch(P.src,{method:'HEAD',cache:'no-store'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{if(cur===c)M.innerHTML='<div class="hero"><h1>'+P.t+'</h1><p>Coming soon. See you at the next lesson! — Julia</p><p class="ru">Скоро будет. До встречи!</p></div>'})}return}
+M.innerHTML='<div class="hero"><h1>'+P.t+'</h1><p>'+((cur=='l1c'||cur=='l3c')?'Revise the lesson. Check your answers, read the tips, and try again.</p><p class="ru">Повторяем урок: проверяйте ответы, читайте подсказки и пробуйте снова.':'Do it, check it, and send your answers to Julia before Saturday.</p><p class="ru">Выполните, проверьте и отправьте ответы Юлии до субботы.')+'</p></div>'+P.s.map(sec).join('')+sendCard()+'<div class="page-rs"><button data-act="rsp">Start this page over · Начать страницу заново</button></div>';
+P.s.forEach(s=>{if(s.items&&isDone(s))check(s,false)});if(P.s.some(x=>x.type=='dlg'))dl0();fill();scrollTo(0,0)}
+function go(p){cur=p;history.replaceState(null,'','#'+p);render()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.go)return go(b.dataset.go);
+if(b.dataset.say)return say(b.dataset.say);if(b.dataset.pk)return pk(b);
+const a=b.dataset.act,card=b.closest('.card'),s=card&&find(card.id);
+if(a=='snd'){snd=!snd;speechSynthesis.cancel();document.body.classList.toggle('mute',!snd);return nav()}
+if(a=='send'){const f=$('#sendf');if(f)f.scrollIntoView({behavior:'smooth'});else if(!TK.log.length&&TK.act<60)toast('Nothing new yet · Пока нечего отправлять');else report('button');return}
+if(a=='nc')return nc();if(a=='dl0')return dl0();
+if(a=='chk')check(s,true);
+if(a=='rst'){delete S[s.id];save();render()}
+if(a=='rsp'){if(confirm('Clear all answers on this page? / Стереть все ответы на этой странице?')){all().forEach(x=>delete S[x.id]);save();render()}}
+if(a=='rsall'){if(confirm('Start everything over? All answers and scores will be cleared. / Начать всё заново? Все ответы и результаты будут стёрты.')){S={};save();go('home')}}});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const card=e.target.closest('.card'),li=e.target.closest('li');
+S[card.id]=S[card.id]||{v:{}};S[card.id].v=S[card.id].v||{};S[card.id].v[li.dataset.i+'_'+k.split('_')[1]]=e.target.value;save()});
+document.addEventListener('change',e=>{if(e.target.tagName=='SELECT')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+render();
+</script></body></html>

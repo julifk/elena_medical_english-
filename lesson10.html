@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Forest and the Market · English A1–A2</title>
+<style>
+:root{--bg:#f3f6f1;--ink:#1d2b24;--moss:#2f5d46;--bark:#7a4e2d;--card:#fff;--ok:#1f7a4d;--bad:#b3392f;--line:#cfdccf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16201a;--ink:#e8efe9;--moss:#8fcfae;--bark:#d9a374;--card:#202d25;--ok:#77d9a4;--bad:#ff8f84;--line:#385041}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:2rem;margin:.3em 0 0;color:var(--moss)}
+h2{font-size:1.35rem;color:var(--bark);margin:0 0 .4em}
+.sub{color:var(--bark);margin:0 0 1em}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.ru{font-family:system-ui,sans-serif;font-size:.9rem;opacity:.8}
+button{font:inherit;cursor:pointer;border:1px solid var(--moss);background:transparent;color:var(--moss);border-radius:6px;padding:4px 10px;margin:2px}
+button.on,button:hover{background:var(--moss);color:var(--card)}
+button:focus-visible{outline:3px solid var(--bark)}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;display:flex;justify-content:space-between;align-items:center}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.w{border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.w b{display:block}
+.line{margin:.3em 0;cursor:pointer}.line b{color:var(--moss)}
+.q{margin:14px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.fb{font-family:system-ui,sans-serif;font-size:.92rem;margin-top:4px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.frame{background:var(--bg);border-left:4px solid var(--moss);padding:6px 12px;margin:8px 0}
+.role{border:2px solid var(--moss);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+body{background:linear-gradient(180deg,#dcebd6 0,var(--bg) 220px)}
+@media (prefers-color-scheme:dark){body{background:linear-gradient(180deg,#0f1a13 0,var(--bg) 220px)}}
+h1::before{content:"🌲🌳🌲 ";font-size:1.4rem}
+h1::after{content:" 🐺";font-size:1.6rem}
+.sub::after{content:" 🍄 🐟 🧂"}
+section{border-left:6px solid var(--moss);box-shadow:0 2px 0 var(--line);position:relative}
+section:nth-of-type(1) h2::before{content:"🍃 "}
+section:nth-of-type(2) h2::before{content:"🍄 "}
+section:nth-of-type(3) h2::before{content:"🎬 "}
+section:nth-of-type(4) h2::before{content:"🌿 "}
+section:nth-of-type(5) h2::before{content:"🦊 "}
+section:nth-of-type(6) h2::before{content:"🏡 "}
+.w{background:linear-gradient(135deg,transparent,rgba(47,93,70,.08))}
+.role{background:rgba(143,207,174,.12);border-style:dashed}
+.frame{border-left-color:var(--bark)}
+input{font:inherit;width:5.5em;border:1px solid var(--moss);border-radius:6px;padding:2px 6px;background:var(--card);color:var(--ink)}
+
+select{font:inherit;max-width:100%;margin-top:4px;background:var(--card);color:var(--ink);border:1px solid var(--moss);border-radius:6px}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar{top:env(safe-area-inset-top,0px)}
+.pic{text-align:center;cursor:pointer}.pic svg{display:block;margin:0 auto 4px}
+.pic.ok{border-color:var(--ok)}.pic.no{border-color:var(--bad)}
+button.tw{padding:6px 12px}button:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<main>
+<div class="bar"><span class="ru">Нажимайте на слова и предложения, чтобы услышать их.</span><button id="snd" aria-pressed="true" class="on">🔊 British sound: ON</button></div>
+<h1>The Forest and the Market</h1>
+<p class="sub">English A1–A2 · 60 minutes · episode 2: the book, the fight, the spirit</p>
+
+<section><h2>1. Recap (5 min)</h2>
+<div class="role">▶ “Previously on…” · Start <input value="0:03" aria-label="start"> Stop <input value="0:33" aria-label="stop"></div>
+<div class="frame">Retell last time’s story: <i>First, … Then, … At the end, …</i> · Who is Ren? · Who is Khan? · Who is the Kanath commander?</div></section>
+
+<section><h2>2. Pre-listening (10 min): guess the words</h2>
+<p class="ru">Угадайте значение про себя. Нажмите на карточку: услышите слово и увидите перевод.</p>
+<div class="words" id="words"></div>
+<h3>Quick check</h3><div id="q-vocab"></div>
+<h3>Match the pictures</h3>
+<p class="ru">Нажмите на слово внизу, потом на картинку.</p>
+<div class="words" id="pics"></div><div id="mbank"></div></section>
+
+<section><h2>3. Watch the video (16 min)</h2>
+<p class="ru">Четыре части. Перед каждой — прочитайте задание. Смотрите 2–3 раза. Потом отвечайте.</p><div id="parts"></div>
+<h3>After watching: who said it? what happened?</h3><div id="q-after"></div></section>
+
+<section><h2>4. Grammar (11 min)</h2>
+<div class="frame"><b>Past simple, irregular:</b> tell → <b>told</b> · leave → <b>left</b> · give → <b>gave</b> · find → <b>found</b> · send → <b>sent</b> · keep → <b>kept</b><br><i>He told me how to catch them. · I left you to keep you safe. · Khan gave it to you.</i></div>
+<div class="frame"><b>tell + someone + to + verb:</b> I told you <b>to stay</b> away from him. <span class="ru">«Я сказал тебе держаться подальше».</span></div>
+<div class="frame"><b>Questions:</b> Are you hurt? · Why <b>are</b> you afraid of him? (be) · How <b>do</b> you know him? (do) · afraid <b>of</b> him<br><b>Orders:</b> Take it! · Look out! · Get away from her! · Stay away! · Don’t leave me!</div>
+<div id="q-gram"></div></section>
+
+<section><h2>5. Speaking (12 min)</h2>
+<h3>A. Opinion (4 min)</h3>
+<div class="frame">Is Khan a friend or trouble? Why? · Is Ren’s father right to be afraid? · Is Ren a good daughter? Why? Why not?<br><i>I agree / I disagree because… · In my opinion… · I think he is… because…</i></div>
+<h3>B. Give advice (3 min)</h3>
+<div class="frame">Choose <b>any character</b> and give advice: <i>Why don’t you…? · You should… · You shouldn’t… · Don’t…</i></div>
+<h3>C. Predict (3 min)</h3>
+<div class="frame">Who is the new vessel? Is Ren in danger? Will Khan help? <i>I think… · Maybe… · I don’t think…</i></div>
+<h3>D. Game (2 min)</h3>
+<div class="frame"><b>Two truths and one lie</b> about the episode.</div></section>
+
+<section><h2>6. Retell plan (6 min)</h2>
+<p class="ru">Нажмите на слово — услышите и увидите перевод.</p>
+<div class="words" id="bank"></div>
+<div class="frame"><b>Plan:</b> 1. Ren’s brother pretends to be a Marked One. · 2. The book at home and the fight with Da. · 3. The danger. · 4. The spirit and the new vessel.</div>
+<h3>I can…</h3><div id="can"></div>
+<p class="ru">Домашнее задание: пересказ эпизода, 6–8 предложений (на листочке или запись на телефон).</p></section>
+</main>
+<script>
+var sound=true;
+var snd=document.getElementById("snd");
+snd.onclick=function(){sound=!sound;snd.classList.toggle("on",sound);snd.setAttribute("aria-pressed",sound);snd.textContent="🔊 British sound: "+(sound?"ON":"OFF");if(!sound)speechSynthesis.cancel()};
+function say(t){if(!sound||!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.85;var v=speechSynthesis.getVoices().filter(function(x){return x.lang==="en-GB"})[0];if(v)u.voice=v;speechSynthesis.speak(u)}
+document.querySelectorAll(".say").forEach(function(e){e.onclick=function(){say(e.textContent)}});
+
+function quiz(id,items){var box=document.getElementById(id);items.forEach(function(it,i){var q=document.createElement("div");q.className="q";q.innerHTML="<div>"+(i+1)+". "+it.q+"</div>";var fb=document.createElement("div");fb.className="fb";it.o.forEach(function(o){var b=document.createElement("button");b.textContent=o;b.onclick=function(){var good=o===it.a;fb.className="fb "+(good?"ok":"no");fb.textContent=good?"✔ Correct! "+it.w:"✘ Правильно: «"+it.a+"». "+it.w;if(good)say(it.say||it.q.replace(/_+/,it.a).replace(/<[^>]+>/g,""))};q.appendChild(b)});q.appendChild(fb);box.appendChild(q)})}
+
+function quiz(id,items){var box=document.getElementById(id);items.forEach(function(it,i){var q=document.createElement("div");q.className="q";q.innerHTML="<div>"+(i+1)+". "+it.q+"</div>";var fb=document.createElement("div");fb.className="fb";it.o.forEach(function(o){var b=document.createElement("button");b.textContent=o;b.onclick=function(){var good=o===it.a;fb.className="fb "+(good?"ok":"no");fb.textContent=good?"✔ Correct! "+it.w:"✘ Правильно: «"+it.a+"». "+it.w;if(good)say(it.say||it.q.replace(/_+/,it.a).replace(/<[^>]+>/g,""))};q.appendChild(b)});q.appendChild(fb);box.appendChild(q)})}
+
+function quiz(id,items){var box=document.getElementById(id);items.forEach(function(it,i){var q=document.createElement("div");q.className="q";q.innerHTML="<div>"+(i+1)+". "+it.q+"</div>";var fb=document.createElement("div");fb.className="fb";it.o.forEach(function(o){var b=document.createElement("button");b.textContent=o;b.onclick=function(){var good=o===it.a;fb.className="fb "+(good?"ok":"no");fb.textContent=good?"✔ Correct! "+it.w:"✘ Правильно: «"+it.a+"». "+it.w;if(good)say(it.say||it.q.replace(/_+/,it.a).replace(/<[^>]+>/g,""))};q.appendChild(b)});q.appendChild(fb);box.appendChild(q)})}
+
+function quiz(id,items){var box=document.getElementById(id);items.forEach(function(it,i){var q=document.createElement("div");q.className="q";q.innerHTML="<div>"+(i+1)+". "+it.q+"</div>";var fb=document.createElement("div");fb.className="fb";it.o.forEach(function(o){var b=document.createElement("button");b.textContent=o;b.onclick=function(){var good=o===it.a;fb.className="fb "+(good?"ok":"no");fb.textContent=good?"✔ Correct! "+it.w:"✘ Правильно: «"+it.a+"». "+it.w;if(good)say(it.say||it.q.replace(/_+/,it.a).replace(/<[^>]+>/g,""))};q.appendChild(b)});q.appendChild(fb);box.appendChild(q)})}
+function card(box,w){var d=document.createElement("div");d.className="w";d.tabIndex=0;d.innerHTML="<b>"+w[0]+"</b><span class=ru style='visibility:hidden'>"+w[1]+"</span>";d.onclick=function(){d.lastChild.style.visibility="visible";say(w[0])};d.onkeydown=function(e){if(e.key==="Enter")d.onclick()};box.appendChild(d)}
+var W=[["pretend","притворяться"],["trouble","неприятности"],["afraid","испуганный"],["hidden","спрятанный"],["danger","опасность"],["provide","обеспечивать"],["starve","голодать"],["hurt","причинить боль"],["spirit","дух"],["vessel","сосуд"],["worthless","ничего не стоящий"],["strange","странный"]];
+W.forEach(function(w){card(document.getElementById("words"),w)});
+quiz("q-vocab",W.map(function(w,i){var o=[w[1],W[(i+3)%12][1],W[(i+7)%12][1]];o.sort(function(a,b){return (a+i).length*7%5-(b+i).length*7%5||a.localeCompare(b)});return{q:"What does <b>"+w[0]+"</b> mean?",o:o,a:w[1],w:w[0]+" = "+w[1]+".",say:w[0]}}));
+function ico(x){return '<svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:var(--moss)" aria-hidden="true">'+x+'</svg>'}
+var F='fill="rgba(47,93,70,.18)"';
+var PIC=[["a book",'<path d="M12 10H48Q52 10 52 14V54H16Q12 54 12 50Z" '+F+'/><path d="M20 10V54M26 22H44M26 30H44"/>'],
+["a spirit",'<path d="M14 56V28Q14 8 32 8Q50 8 50 28V56L42 48L32 56L22 48Z" '+F+'/><circle cx="25" cy="28" r="3" fill="currentColor"/><circle cx="39" cy="28" r="3" fill="currentColor"/>'],
+["a vessel",'<path d="M24 8H40M26 8V18Q10 26 12 42Q14 58 32 58Q50 58 52 42Q54 26 38 18V8" '+F+'/>'],
+["Wait! (stop)",'<path d="M20 34V16M28 30V10M36 30V12M44 32V18M20 34Q14 30 12 36L22 54Q28 60 40 58Q52 54 52 40V32" '+F+'/>']];
+var sel=null,pc=document.getElementById("pics"),mb=document.getElementById("mbank");
+PIC.forEach(function(p){var d=document.createElement("div");d.className="w pic";d.tabIndex=0;d.innerHTML=ico(p[1])+"<span>?</span>";
+d.onclick=function(){if(!sel||d.classList.contains("ok"))return;if(sel.t===p[0]){d.className="w pic ok";d.lastChild.textContent="✔ "+p[0];sel.b.disabled=true;sel.b.classList.remove("on");sel=null;say(p[0])}else{d.classList.add("no");setTimeout(function(){d.classList.remove("no")},700)}};pc.appendChild(d)});
+PIC.map(function(p){return p[0]}).sort().forEach(function(t){var b=document.createElement("button");b.className="tw";b.textContent=t;b.onclick=function(){if(sel)sel.b.classList.remove("on");sel={t:t,b:b};b.classList.add("on")};mb.appendChild(b)});
+
+var P=[
+{t:"Part 1 · Ren’s brother pretends to be a Marked One",s:"1:06",e:"2:07",from:"“Look, I’m a Marked One…”",to:"“…I just want you to be safe.”",look:"Look: Who pretends? Who is angry? What are they afraid of?",
+ q:[{q:"Who pretended to be a Marked One?",o:["Ren’s brother","Ren","Khan"],a:"Ren’s brother",w:"Это был брат Рен, не Рен."},
+    {q:"Why is it a bad idea to pretend to be a Marked One?",o:["It can bring trouble to the family","It is very difficult","It is boring"],a:"It can bring trouble to the family",w:"«It’s going to get us all in trouble.»"},
+    {q:"“I don’t want my family under his watchful eye.” Who is “he”?",o:["The Kanath commander","Khan","Dahlia"],a:"The Kanath commander",w:"watchful eye = пристальное наблюдение."},
+    {q:"“Pretending is trouble.” Pretend =",o:["притворяться","убегать","искать"],a:"притворяться",w:"pretend = притворяться."},
+    {q:"“I just hope they’re only passing through.” The speaker hopes the Kanath will…",o:["leave soon","stay a long time","fight"],a:"leave soon",w:"passing through = проезжают мимо."},
+    {q:"“There are no Marked Ones here, so whatever they’re looking for has nothing to do with us.” True or false?",o:["True","False"],a:"True",w:"Так говорит герой: «It has nothing to do with us»."}],
+ open:["Would you pretend to be dangerous for fun? Why? Why not?","Why is the speaker afraid of the Kanath?"],fr:"I would / wouldn’t… because… · He is afraid because…"},
+{t:"Part 2 · The book and the fight with Da",s:"2:13",e:"3:42",from:"“What’s this? Is it yours?”",to:"“…It’s for your own good.”",look:"Look: Who is angry? What is the fight about?",
+ q:[{q:"“Why would you bring the book into this house?” Da is…",o:["angry","happy","sleepy"],a:"angry",w:"angry = злой."},
+    {q:"“Khan gave it to you, didn’t he?” Who gave Ren the book?",o:["Khan","her mother","a trader"],a:"Khan",w:"«Khan gave it to you, didn’t he?»"},
+    {q:"“I told you to stay away from him.” Who is “him”?",o:["Khan","the commander","Dahlia"],a:"Khan",w:"Da говорит про Khan."},
+    {q:"“Without him we’d starve.” Ren says Khan…",o:["helps the family get food","takes the family’s food","writes books"],a:"helps the family get food",w:"«He told me how to catch them.»"},
+    {q:"Ren says: “Khan cares more than you do. He was there when you walked out on us.” What does she mean?",o:["Khan stayed with the family. Da left.","Khan is richer than Da.","Khan is older than Da."],a:"Khan stayed with the family. Da left.",w:"walk out on = бросить, уйти."},
+    {q:"“I left you to keep you safe.” Why did Da leave?",o:["to keep the family safe","to find work","to go to the market"],a:"to keep the family safe",w:"«I left you to keep you safe.»"},
+    {q:"“It’s for your own good.” Da wants…",o:["to protect Ren","to punish Ren","to sell the book"],a:"to protect Ren",w:"for your own good = для твоего блага."}],
+ open:["Who is right: Ren or Da? What would you do?","Is the book a good gift or a danger? Why?"],fr:"I think Ren/Da is right because… · I would… · The book is… because…"},
+{t:"Part 3 · Danger",s:"4:27",e:"7:14",from:"“Are you hurt?”",to:"“…Marked Ones don’t exist.”",look:"Look: Is it quiet or dangerous? Who helps whom? Who is the new person?",
+ q:[{q:"“Are you hurt?” means…",o:["Вы ранены?","Вы голодны?","Вы злитесь?"],a:"Вы ранены?",w:"hurt = ранен, причинить боль."},
+    {q:"“Take this, take it! Look ___!”",o:["out","in","up"],a:"out",w:"Look out! = Осторожно!"},
+    {q:"“Don’t you leave me.” The person feels…",o:["afraid","bored","happy"],a:"afraid",w:"Don’t leave me = Не оставляй меня."}],
+ open:["What happens? Say 3 sentences.","Who is the new person? Is he/she a friend or an enemy?"],fr:"I see… · Someone helps… · I think the person is… because…"},
+{t:"Part 4 · The spirit",s:"7:22",e:"9:21",from:"“I’m sorry. Broken.”",to:"“I feel… strange.”",look:"Look: What is broken? What is inside? Who is afraid?",
+ q:[{q:"“It was worth a try.” — “It still is.” Worth a try =",o:["стоило попробовать","очень трудно","уже поздно"],a:"стоило попробовать",w:"worth a try = стоило попробовать."},
+    {q:"“It’s the thing inside that matters.” What is inside?",o:["A Mahri spirit","A wolf","A coin"],a:"A Mahri spirit",w:"«A Mahri spirit.»"},
+    {q:"“No wonder you kept that to yourself.” Lyanna kept a secret.",o:["True","False"],a:"True",w:"keep → kept; no wonder = неудивительно."},
+    {q:"“Well, it’s gone now. It’s found a new vessel.” What does it mean?",o:["The spirit is in another person now","The spirit is in the book","The spirit is dead"],a:"The spirit is in another person now",w:"vessel = сосуд: теперь дух в другом человеке."},
+    {q:"“You just killed all those men. Stay away from me.” The person is…",o:["afraid","happy","sleepy"],a:"afraid",w:"afraid = испуганный."},
+    {q:"Who sent the person to find you?",o:["Lyanna","the commander","Dahlia"],a:"Lyanna",w:"«Lyanna sent me to find you.»"},
+    {q:"“I feel… strange.” Why? Think!",o:["Maybe the spirit is inside him/her","He/She is hungry","He/She is sleepy"],a:"Maybe the spirit is inside him/her",w:"Это предположение — узнаем в следующей серии!"}],
+ open:["Why is the person afraid?","Who is the new vessel? What do you think happens next?"],fr:"I think… · Maybe the spirit is in… · He/She feels strange because…"}];
+var pr=document.getElementById("parts");
+P.forEach(function(p,n){var b=document.createElement("div");b.className="role";
+b.innerHTML="<h3>"+p.t+"</h3><div class='ru'>Start: "+p.from+"<br>Stop: "+p.to+"</div><div>▶ Play the video (2–3 times) · Start <input value='"+p.s+"' aria-label='start'> Stop <input value='"+p.e+"' aria-label='stop'></div><div class='frame'><b>Before:</b> "+p.look+"</div><div id='q-v"+n+"'></div><div class='frame'><b>After – answer aloud:</b> "+p.open.join(" · ")+"<br><i>"+p.fr+"</i></div>";
+pr.appendChild(b);quiz("q-v"+n,p.q)});
+
+quiz("q-after",[
+{q:"Who says: “I left you to keep you safe.”?",o:["Da","Ren","Khan"],a:"Da",w:"Это Da, отец."},
+{q:"Who says: “Without him we’d starve.”?",o:["Ren","Da","Dahlia"],a:"Ren",w:"Рен защищает Khan."},
+{q:"Who says: “I told you to stay away from him.”?",o:["Da","Khan","Ren"],a:"Da",w:"Da говорит про Khan."},
+{q:"What happens first?",o:["Ren’s brother pretends to be a Marked One","Da finds the book","The spirit finds a new vessel"],a:"Ren’s brother pretends to be a Marked One",w:"Сначала Part 1."},
+{q:"What happens at the end?",o:["The spirit finds a new vessel","Ren’s brother pretends to be a Marked One","Da finds the book"],a:"The spirit finds a new vessel",w:"Конец: Part 4."}]);
+
+quiz("q-gram",[
+{q:"He __ me how to catch them. (tell)",o:["told","telled","tells"],a:"told",w:"tell → told."},
+{q:"I __ you to keep you safe. (leave)",o:["left","leaved","leaves"],a:"left",w:"leave → left."},
+{q:"Khan __ it to you, didn’t he? (give)",o:["gave","gived","gives"],a:"gave",w:"give → gave."},
+{q:"Yesterday they __ the book. (find)",o:["found","finded","finds"],a:"found",w:"find → found."},
+{q:"I told you __ away from him.",o:["to stay","stay","staying"],a:"to stay",w:"tell + someone + to + verb."},
+{q:"Why __ you afraid of him?",o:["are","do","does"],a:"are",w:"С be: Why are you…?"},
+{q:"How __ you know him?",o:["do","are","does"],a:"do",w:"С know: How do you know…?"},
+{q:"__ you hurt?",o:["Are","Do","Does"],a:"Are",w:"Are you hurt? (be)"},
+{q:"Without him we’d __.",o:["starve","starves","starving"],a:"starve",w:"we’d + глагол без -s."},
+{q:"I’m not afraid __ him.",o:["of","at","to"],a:"of",w:"afraid of."}]);
+
+var BK=[["Pretending is trouble.","Притворяться — это неприятности."],["watchful eye","пристальное наблюдение"],["passing through","проезжают мимо"],["I told you to stay away.","Я говорил тебе держаться подальше."],["I left you to keep you safe.","Я ушёл, чтобы защитить вас."],["Without him we’d starve.","Без него мы бы голодали."],["for your own good","для твоего же блага"],["Look out!","Осторожно!"],["a Mahri spirit","дух Махри"],["a new vessel","новый сосуд"],["It was worth a try.","Стоило попробовать."],["Stay away from me!","Держись от меня подальше!"],["I’m not going to hurt you.","Я не причиню тебе вреда."],["I feel strange.","Мне странно."]];
+BK.forEach(function(w){card(document.getElementById("bank"),w)});
+["retell the episode in 6–8 sentences","use 5 new words","use two past simple verbs (told, left…)","say what I think happens next"].forEach(function(t){var b=document.createElement("button");b.textContent="☐ "+t;b.onclick=function(){var on=b.classList.toggle("on");b.textContent=(on?"☑ ":"☐ ")+t};document.getElementById("can").appendChild(b)});
+</script>
+</body>
+</html>

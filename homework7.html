@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework 7 – Digestion, urine and patient cases</title>
+<style>
+:root{--ink:#012169;--red:#c8102e;--grey:#5a6482;--soft:#eef1f8;--sans:"Gill Sans","Trebuchet MS",Calibri,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe5f2;color:var(--ink);font:1.05rem/1.55 Georgia,serif}
+main{max-width:860px;margin:0 auto;background:#fff;padding:0 1.5rem 3rem}
+#bar{position:sticky;top:0;z-index:9;background:var(--ink);border-bottom:4px solid var(--red);color:#fff;font-family:var(--sans);padding:.5rem 1.5rem;margin:0 -1.5rem;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;font-size:.9rem}
+#bar a{color:#fff;border:1px solid #fff;border-radius:99px;padding:0 .55rem;text-decoration:none}
+#bar a.on{background:#fff;color:var(--ink)}
+#bar .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+button,select,textarea{font:inherit;font-family:var(--sans);color:var(--ink)}
+select{border:1px solid var(--ink);background:#fff;padding:.1rem .3rem;max-width:100%}
+textarea{width:100%;border:1px solid var(--ink);padding:.5rem;background:#fff}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:.2rem .9rem;cursor:pointer;margin:.3rem .3rem 0 0}
+.btn.alt{background:#fff;color:var(--ink)}
+h1,h2{font-family:var(--sans);font-weight:400}
+h1{margin:1.5rem 0 .5rem}
+h2{display:flex;gap:.6rem;align-items:center;margin:2.4rem 0 .4rem;scroll-margin-top:4rem;font-size:1.5rem}
+h2 .n{background:var(--red);color:#fff;padding:0 .5rem;font-size:1rem;font-weight:700}
+h2 .t{margin-left:auto;font-size:.9rem;color:var(--grey)}
+.box{border:1px solid var(--ink);border-top:4px solid var(--red);padding:.4rem 1rem 1rem;margin:1rem 0}
+.box h3{font:700 1rem var(--sans);margin:.5rem 0}
+.ru{color:var(--grey);font-family:var(--sans);font-size:.95rem}
+.sp{border:1px solid var(--ink);background:#fff;border-radius:99px;cursor:pointer;padding:0 .5rem;margin-left:.3rem}
+.q{border-bottom:1px dotted #9aa5c4;padding:.6rem 0}
+.opt,.tok{font-family:var(--sans);border:1px solid var(--ink);background:#fff;border-radius:99px;padding:.15rem .8rem;margin:.2rem .3rem 0 0;cursor:pointer}
+.opt.ok{background:var(--soft);border-width:3px}
+.opt.no{border-style:dashed;border-color:var(--red);color:var(--red)}
+.fb{margin-top:.4rem;padding:.3rem .7rem;font:.95rem var(--sans);display:none}
+.fb.ok{display:block;background:var(--soft);border-left:5px solid var(--ink)}
+.fb.no{display:block;border:1px dashed var(--red);border-left:5px dashed var(--red)}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.97rem}
+td,th{border-bottom:1px dotted #9aa5c4;padding:.4rem .3rem;vertical-align:top;text-align:left}
+th{border-bottom:2px solid var(--ink)}
+.card{font-size:1.25rem;background:var(--soft);padding:1rem;border-left:6px solid var(--red);min-height:5.5rem}
+.pt{font-size:1.15rem;border:2px dashed var(--ink);padding:.7rem 1rem;margin:.6rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.4rem .8rem;font-family:var(--sans);align-items:center}
+label.c{display:block;font-family:var(--sans);padding:.15rem 0}
+.ln{padding:.3rem 0;font-family:var(--sans)}
+.ln.blur{cursor:pointer}.ln.blur .tx{filter:blur(6px)}
+.hl{background:var(--soft);border-left:5px solid var(--red);padding:.3rem .6rem}
+@media(max-width:640px){#m2 table,#m2 tbody{display:block;width:100%}#m2 select{width:100%}#m2 td{display:block;border:0;padding:.1rem 0}#m2 tr{display:block;border-bottom:1px dotted #9aa5c4;padding:.3rem 0}}
+#nosnd{display:none}
+.ns .sp,.ns .lis,.mute .sp,.mute .lis{display:none}
+@media print{body{background:#fff}#bar{position:static}main{max-width:none}.btn,.sp{display:none}}
+</style></head><body><main>
+<div id="bar"><b id="sc">0 / 0</b>
+<span id="nav"></span>
+<span class="r"><button class="btn alt" id="snb" type="button" style="margin:0">🔊 British sound: ON</button>
+<select id="spd" aria-label="Sound speed"><option value=".7">Slow</option><option value=".85" selected>Normal</option><option value="1">Fast</option></select></span></div>
+
+<h1>Homework 7: Digestion, urine and patient cases</h1>
+<div class="box"><p><b>Homework for Lesson 7 (14 November), about 45 min:</b> 1 words (6) · 2 organs and jobs (6) · 3 grammar (8) · 4 reading (6) · 5 dialogue (6) · 6 speaking and writing (10) · 7 mistakes (4) · 8 report (2). Press 🔊 to listen (British English).</p>
+<p class="ru">Домашнее задание к уроку: слова про пищеварение и мочевыводящие пути, боль в животе, вопросы пациенту. Идём по порядку: от лёгкого к свободной речи. Ответ засчитывается с первого раза. Если ошиблись, вы увидите правильный ответ и объяснение по-русски. В конце нажмите «Make report» и отправьте отчёт. Звук лучше всего работает в Microsoft Edge на компьютере.</p>
+<p class="ru" id="nosnd">⚠ В этом браузере нет звука, поэтому кнопки звука и задания на слух скрыты. Откройте страницу в Microsoft Edge.</p></div>
+
+<h2 id="s1"><span class="n">1</span>Words: listen, say, choose<span class="t">6 min</span></h2>
+<div class="box"><h3>Digestion and urine <span class="ru">Слова урока. Нажмите 🔊, послушайте и повторите вслух</span></h3><table id="w1t"></table></div>
+<div class="box"><h3>Pain, examination, other words <span class="ru">Боль, осмотр и другие слова</span></h3><table id="w2t"></table></div>
+<div class="box"><h3>Model sentences <span class="ru">Скажите вслух два раза: сначала с подсказкой, потом без</span></h3><table id="ms"></table></div>
+<h3 style="font-family:var(--sans)">Choose the English word <span class="ru">Выберите английское слово</span></h3><div id="q1"></div>
+<h3 style="font-family:var(--sans)">Listen and choose <span class="ru">Послушайте и выберите слово. Эти пары легко перепутать</span></h3><div id="q1b"></div>
+
+<h2 id="s2"><span class="n">2</span>Organs and jobs<span class="t">6 min</span></h2>
+<div class="box"><p class="ru">Что делает каждый орган? Выберите фразу для каждого органа и нажмите Check. Одна фраза лишняя.</p><div id="m2"></div></div>
+<h3 style="font-family:var(--sans)">Choose the word <span class="ru">Выберите слово</span></h3><div id="q2"></div>
+
+<h2 id="s3"><span class="n">3</span>Grammar from the lesson<span class="t">8 min</span></h2>
+<div class="box"><h3>A · Countable diseases <span class="ru">Болезни и симптомы можно посчитать</span></h3>
+<p class="ru"><b>a headache — headaches</b>, <b>a heart attack — heart attacks</b>, <b>a sore throat — sore throats</b>. Поэтому: <i>I see patients with headaches.</i> / <i>This patient has a headache.</i> Не говорите <i>with headache</i>: нужно или <b>a</b>, или <b>-s</b>.</p></div>
+<div id="q3a"></div>
+<div class="box"><h3>B · Now or usually? <span class="ru">Сейчас или обычно?</span></h3>
+<p class="ru">Что происходит <b>сейчас, в этот момент</b> — Present Continuous: <i>At the moment I am treating a patient.</i> Что происходит <b>обычно</b> — Present Simple: <i>I treat patients with infections.</i></p></div>
+<div id="q3b"></div>
+<div class="box"><h3>C · Describing an organ <span class="ru">Как описать орган</span></h3>
+<p class="ru"><i>It is located between…</i> — он находится между… · <i>It stores urine.</i> — простым глаголом, не «a storage of» · <i>It breaks down the food.</i> — расщепляет · <i>It moves the waste out of the body.</i> — выводит из организма.</p></div>
+<div id="q3c"></div>
+<div class="box"><h3>D · Place and time <span class="ru">Место и время</span></h3>
+<p class="ru"><i>in the upper right abdomen</i> — место: in the… · <i>The pain started yesterday.</i> — с <i>yesterday</i> нужно Past Simple · <i>two hours ago</i> — <i>ago</i> стоит после времени (не <i>before</i>).</p></div>
+<div id="q3d"></div>
+
+<h2 id="s4"><span class="n">4</span>Reading: two patients<span class="t">6 min</span></h2>
+<div class="box"><p class="ru">1) Послушайте 🔊 каждый текст и прочитайте вслух. 2) Ответьте на вопросы. Незнакомые слова — в списке ниже.</p>
+<div id="rt"></div>
+<details><summary class="ru">Show Russian: слова из текстов</summary><table id="rg"></table></details></div>
+<div id="q4"></div>
+
+<h2 id="s5"><span class="n">5</span>Dialogue: the examination<span class="t">6 min</span></h2>
+<div class="box"><p class="ru">1) Заполните пропуски и нажмите Check. 2) Прочитайте диалог вслух по ролям и поменяйтесь ролями. 3) Скройте реплики врача, потом пациента, и говорите по памяти.</p></div>
+<div id="d5"></div>
+
+<h2 id="s6"><span class="n">6</span>Speaking and writing<span class="t">10 min</span></h2>
+<div class="box"><h3>A · Doctor’s questions <span class="ru">Скажите вопрос по-английски вслух, потом проверьте</span></h3>
+<div class="card" id="qc"></div>
+<button class="btn alt" id="qb" type="button">← Back</button><button class="btn alt" id="qs" type="button">Show answer</button><button class="btn" id="qn" type="button">Next →</button>
+<label class="c"><input type="checkbox" id="k1"> I said all 8 questions aloud.</label></div>
+<div class="box"><h3>B · Tell a colleague about a patient <span class="ru">Напишите 5–7 предложений о настоящем пациенте (без имени) или о пациенте B из раздела 4. Потом скажите вслух.</span></h3>
+<div class="pt">I have a patient with a pain in ___.<br>It started ___. The pain is ___ (sharp / dull).<br>It goes ___ / It is in one place.<br>It is worse when ___.<br>The patient feels ___.<br>I think it may be ___. I want to do ___.</div>
+<textarea id="w1" rows="6" placeholder="Write here…"></textarea>
+<button class="btn alt" id="mdl" type="button">Show example</button><div id="mdt" class="pt" style="display:none"></div>
+<label class="c"><input type="checkbox" id="k2"> I said my text aloud two times.</label></div>
+<div class="box"><h3>C · Explain three organs <span class="ru">Выберите три органа: esophagus, small intestine, large intestine, gallbladder, appendix, bladder, ureters, urethra. О каждом — два предложения.</span></h3>
+<div class="pt">The ___ is ___. It ___.<br><i>Example: The gallbladder is a small organ under the liver. It stores bile.</i><span id="ex3"></span></div>
+<textarea id="w2" rows="6" placeholder="Write here…"></textarea>
+<label class="c"><input type="checkbox" id="k3"> I said my sentences aloud two times.</label>
+<p class="ru">По желанию: запишите на телефон голосовое сообщение (1 минута) — расскажите о пациенте — и отправьте Юлии.</p></div>
+
+<h2 id="s7"><span class="n">7</span>Fix the mistakes<span class="t">4 min</span></h2>
+<div class="box"><p class="ru">Это ошибки с урока. Прочитайте таблицу, потом выберите правильное предложение.</p><table id="tr"><tr><th>Watch out</th><th>Correct</th><th>Tip</th></tr></table></div>
+<div id="q7"></div>
+
+<h2 id="s8"><span class="n">8</span>Report<span class="t">2 min</span></h2>
+<div class="box"><h3>I can… <span class="ru">Я умею</span></h3>
+<label class="c"><input type="checkbox" class="can"> ask a patient eight questions about pain</label>
+<label class="c"><input type="checkbox" class="can"> say where the appendix, the gallbladder and the bladder are</label>
+<label class="c"><input type="checkbox" class="can"> explain what the esophagus, the intestines and the ureters do</label>
+<label class="c"><input type="checkbox" class="can"> tell a colleague about a patient with a pain in the abdomen</label></div>
+<div class="box"><h3>Your comment <span class="ru">Что было трудно? Что хотите повторить?</span></h3>
+<textarea id="cm" rows="3" placeholder="Write here in English or Russian…"></textarea>
+<button class="btn" id="mk" type="button">Make report</button><button class="btn alt" id="cp" type="button">Copy report</button><button class="btn alt" id="sn" type="button">Send to Julia</button>
+<div class="fb" id="rf"></div>
+<textarea id="rep" rows="14" readonly style="margin-top:.6rem" placeholder="Your report will appear here."></textarea>
+<p class="ru">Нажмите «Make report», затем «Send to Julia». Если отправка не сработала, нажмите «Copy report» и вставьте текст в сообщение Юлии.</p></div>
+</main>
+<script>
+(function(){
+"use strict";
+var FORM=""; /* Formspree-style address for "Send to Julia"; leave empty to hide the Send button */
+var $=function(s,e){return (e||document).querySelector(s)};
+var rand=function(){return Math.random()-.5};
+var R=[];
+var SECN={1:"Words",2:"Organs and jobs",3:"Grammar",4:"Reading",5:"Dialogue",7:"Fix the mistakes"};
+function reg(sec,label,correct){var n=R.filter(function(x){return x.sec===sec}).length+1;var o={sec:sec,id:sec+"."+n,label:label,correct:correct,ans:null,ok:null};R.push(o);return o}
+function upd(){$("#sc").textContent=R.filter(function(x){return x.ok}).length+" / "+R.length}
+/* sound */
+var V=null,OK=!!window.speechSynthesis,snd=true;
+function pv(){var v=speechSynthesis.getVoices().filter(function(x){return /^en[-_]GB/i.test(x.lang)});V=null;[/natural|online/i,/sonia|libby|ryan|maisie|thomas/i,/google uk/i,/daniel|kate|serena|martha|oliver/i].some(function(r){return v.some(function(x){if(r.test(x.name)){V=x;return true}})});if(!V&&v.length)V=v[0]}
+if(OK){pv();speechSynthesis.onvoiceschanged=pv}else{document.body.classList.add("ns");$("#nosnd").style.display="block";$("#snb").style.display="none";$("#spd").style.display="none"}
+function say(t){if(!OK||!snd||!t)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=+$("#spd").value;if(V)u.voice=V;speechSynthesis.speak(u)}
+function S(t){return '<button type="button" class="sp" data-say="'+t.replace(/"/g,"&quot;")+'" aria-label="Listen">🔊</button>'}
+$("#snb").onclick=function(){snd=!snd;if(!snd&&OK)speechSynthesis.cancel();this.textContent="🔊 British sound: "+(snd?"ON":"OFF");document.body.classList.toggle("mute",!snd)};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(b)say(b.getAttribute("data-say"))});
+function plain(h){return h.replace(/<[^>]+>/g,"")}
+/* helpers */
+function mcq(id,sec,items){var root=$("#"+id);items.forEach(function(it,i){if(it.lis&&!OK)return;
+var r=reg(sec,(it.lis?"[listening] ":"")+plain(it.q)+(it.say&&!/\.$/.test(it.say)?" ("+it.say+")":""),it.o[it.a]);
+var d=document.createElement("div");d.className="q"+(it.lis?" lis":"");
+var ord=it.o.map(function(_,k){return k}).sort(rand),h="<div>"+(i+1)+". "+it.q+(it.say?S(it.say):"")+"</div><div>";
+ord.forEach(function(k){h+='<button type="button" class="opt" data-k="'+k+'">'+it.o[k]+"</button>"});
+d.innerHTML=h+'</div><div class="fb"></div>';
+d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b||r.ans!==null)return;var k=+b.dataset.k,f=$(".fb",d);r.ans=it.o[k];r.ok=(k===it.a);
+if(r.ok){b.className="opt ok";f.className="fb ok";f.innerHTML="✓ "+it.why+(it.say2?S(it.say2):"")}
+else{b.className="opt no";d.querySelector('.opt[data-k="'+it.a+'"]').className="opt ok";f.className="fb no";f.innerHTML="✗ Правильный ответ: <b>"+it.o[it.a]+"</b>. "+it.why+(it.say2?S(it.say2):"")}
+upd()});root.appendChild(d)})}
+function gd(id,sec,lines,exps){var root=$("#"+id),g=0,gaps=[],rs=[],txt=[],done=0;
+var html=lines.map(function(l){var lab=l[1].replace(/\[[^\]]+\]/g,"___");var t=l[1].replace(/\[([^\]]+)\]/g,function(m,a){var o=a.split("|");gaps.push(o[0]);rs.push(reg(sec,"gap in "+l[0]+": "+lab,o[0]));o=o.slice().sort(rand);
+return '<select data-g="'+(g++)+'"><option value="">…</option>'+o.map(function(x){return"<option>"+x+"</option>"}).join("")+"</select><span class='mk'></span>"});
+txt.push(l[1].replace(/\[([^|\]]+)(?:\|[^\]]*)?\]/g,"$1"));
+return '<div class="ln" data-r="'+l[0]+'"><b>'+l[0]+':</b> <span class="tx">'+t+"</span></div>"}).join("");
+var full=txt.join(" ");
+root.innerHTML='<div class="box">'+html+'<button type="button" class="btn k">Check</button><button type="button" class="btn alt l">🔊 Listen to the whole dialogue</button><br><span class="ru">Скрыть:</span> <button type="button" class="btn alt" data-h="all">Show all</button><button type="button" class="btn alt" data-h="Doctor">Hide Doctor</button><button type="button" class="btn alt" data-h="Patient">Hide Patient</button><div class="fb"></div></div>';
+var F=$(".fb",root);
+$(".k",root).onclick=function(){if(done)return;var sel=[].slice.call(root.querySelectorAll("select")),r=0,bad=[];
+if(sel.some(function(s){return !s.value})){F.className="fb no";F.textContent="Заполните все пропуски и нажмите Check ещё раз.";return}
+done=1;
+sel.forEach(function(s){var i=+s.dataset.g,ok=s.value===gaps[i];rs[i].ans=s.value;rs[i].ok=ok;if(ok)r++;else bad.push(i);s.disabled=true;s.nextSibling.textContent=ok?" ✓":" ✗ → "+gaps[i]});
+upd();
+if(!bad.length){F.className="fb ok";F.innerHTML="✓ "+r+" / "+gaps.length+". Excellent! Теперь прочитайте диалог по ролям и поменяйтесь."}
+else{F.className="fb no";F.innerHTML="✗ "+r+" / "+gaps.length+". Правильные ответы показаны рядом с ✗. Объяснения:<br>"+bad.map(function(i){return"• "+exps[i]}).join("<br>")}};
+$(".l",root).onclick=function(){say(full)};
+root.addEventListener("click",function(e){var h=e.target.closest("[data-h]");if(h){var m=h.dataset.h;[].forEach.call(root.querySelectorAll(".ln"),function(x){x.classList.toggle("blur",m!=="all"&&x.dataset.r===m)});return}
+var ln=e.target.closest(".ln.blur");if(ln)ln.classList.remove("blur")})}
+function match(id,sec,items,extra){var root=$("#"+id),done=0,opts=items.map(function(x){return x[1]}).concat(extra).sort(rand),rs=items.map(function(x){return reg(sec,x[0]+" → ?",x[1])});
+var rows=items.map(function(x,i){return"<tr><td><b>"+x[0]+"</b>"+S(x[0])+"</td><td><select data-i='"+i+"'><option value=''>…</option>"+opts.map(function(o){return"<option>"+o+"</option>"}).join("")+"</select><span class='mk'></span></td></tr>"}).join("");
+root.innerHTML="<table>"+rows+"</table><button type='button' class='btn k'>Check</button><div class='fb'></div>";
+var F=$(".fb",root);
+$(".k",root).onclick=function(){if(done)return;var sel=[].slice.call(root.querySelectorAll("select"));
+if(sel.some(function(s){return !s.value})){F.className="fb no";F.textContent="Заполните все строки и нажмите Check ещё раз.";return}
+done=1;var r=0,bad=[];
+sel.forEach(function(s){var i=+s.dataset.i,ok=s.value===items[i][1];rs[i].ans=s.value;rs[i].ok=ok;if(ok)r++;else bad.push(i);s.disabled=true;s.nextSibling.textContent=ok?" ✓":" ✗"});
+upd();
+if(!bad.length){F.className="fb ok";F.innerHTML="✓ "+r+" / "+items.length+". Excellent! Теперь скажите каждое предложение вслух."}
+else{F.className="fb no";F.innerHTML="✗ "+r+" / "+items.length+". Правильные ответы:<br>"+bad.map(function(i){return"• <b>"+items[i][0]+"</b>: "+items[i][1]+S(items[i][1])}).join("<br>")}}}
+/* 1 words */
+var W1=[["esophagus","/ɪˈsɒf·ə·ɡəs/","пищевод","и-СОФ-а-гас: ударение на втором слоге"],
+["small intestine","/smɔːl ɪnˈtes·tɪn/","тонкая кишка","ин-ТЕС-тин"],
+["large intestine","/lɑːdʒ ɪnˈtes·tɪn/","толстая кишка","large — долгое «а»: ЛАДЖ"],
+["digest","/daɪˈdʒest/","переваривать","дай-ДЖЕСТ: ударение на втором слоге; digestion — пищеварение"],
+["waste","/weɪst/","отходы","It’s a waste of time — это пустая трата времени"],
+["appendix","/əˈpen·dɪks/","аппендикс","э-ПЕН-дикс"],
+["gallbladder","/ˈɡɔːl·blæd·ə/","желчный пузырь","gall — долгий [ɔː], как в ball, не gold. bladder — не blood"],
+["gallstones","/ˈɡɔːl·stəʊnz/","желчные камни","stone — камень"],
+["bile","/baɪl/","желчь","байл. Bile helps digest fat"],
+["bladder","/ˈblæd·ə/","мочевой пузырь","БЛЭД-э"],
+["urine","/ˈjʊə·rɪn/","моча",""],
+["kidney","/ˈkɪd·ni/","почка","kidneys — почки"],
+["tube","/tjuːb/","трубка, канал","two tubes — две трубки"],
+["store · storage","/stɔː/ · /ˈstɔː·rɪdʒ/","хранить · хранилище","a store — магазин; to store — хранить; a storage unit — ячейка для хранения вещей"]];
+var W2=[["severe pain","/sɪˈvɪə peɪn/","сильная боль","си-ВИЭ"],
+["sharp pain · dull pain","/ʃɑːp/ · /dʌl/","острая боль · тупая боль","dull — ДАЛ"],
+["on and off","/ɒn ənd ɒf/","то есть, то нет (о боли)","The pain is on and off."],
+["intermittent","/ˌɪn·təˈmɪt·ənt/","перемежающийся","intermittent pain — боль, которая то появляется, то исчезает"],
+["bottom","/ˈbɒt·əm/","низ, нижняя часть","at the bottom of the abdomen"],
+["shoulder blade","/ˈʃəʊl·də bleɪd/","лопатка","scapula — слово для врачей; пациенту говорите shoulder blade"],
+["loin","/lɔɪn/","поясничная область: обе стороны нижней части спины, между нижними рёбрами и бёдрами","запомнить можно по слову line, но читается ЛОЙН"],
+["couch","/kaʊtʃ/","кушетка","Please lie down on the couch."],
+["treat · treatment","/triːt/ · /ˈtriːt·mənt/","лечить · лечение","treat — не только «лечить»: He treats me well — он хорошо со мной обращается. What a treat! — какое удовольствие!"],
+["form","/fɔːm/","форма (сущ.) · формироваться (глагол)","Small stones form in the gallbladder."],
+["breath · breathe","/breθ/ · /briːð/","дыхание (сущ.) · дышать (глагол)","a deep breath · breathe out"]];
+function wt(a){return a.map(function(r){return"<tr><td><b>"+r[0]+"</b>"+r[0].split(" · ").map(S).join("")+"<br><span class='ru'>"+r[1]+"</span></td><td class='ru'>"+r[2]+(r[3]?"<br><i>"+r[3]+"</i>":"")+"</td></tr>"}).join("")}
+$("#w1t").innerHTML=wt(W1);$("#w2t").innerHTML=wt(W2);
+var MS=[["Food goes down the esophagus to the stomach.","Еда идёт вниз по пищеводу в желудок."],
+["The small intestine digests food.","Тонкая кишка переваривает пищу."],
+["Waste goes into the large intestine.","Отходы попадают в толстую кишку."],
+["The large intestine moves the waste out of the body.","Толстая кишка выводит отходы из организма."],
+["The gallbladder is a small organ under the liver. It stores bile.","Желчный пузырь — небольшой орган под печенью. Он хранит желчь."],
+["Bile helps you digest fat.","Желчь помогает переваривать жиры."],
+["The appendix is on the lower right side.","Аппендикс находится справа внизу."],
+["The bladder stores urine.","Мочевой пузырь хранит мочу."],
+["The ureters are two tubes. They carry urine from the kidneys to the bladder.","Мочеточники — две трубки. Они несут мочу от почек к мочевому пузырю."],
+["Urine goes down the urethra to the outside.","Моча идёт вниз по мочеиспускательному каналу наружу."]];
+$("#ms").innerHTML=MS.map(function(r){return"<tr><td><b>"+r[0]+"</b>"+S(r[0])+"</td><td class='ru'>"+r[1]+"</td></tr>"}).join("");
+mcq("q1",1,[
+{q:"«желчь»",o:["bile","bladder","bowel"],a:0,why:"<b>bile</b> [baɪl] — желчь. Bile helps you digest fat.",say2:"Bile helps you digest fat."},
+{q:"«хранить»",o:["store","treat","digest"],a:0,why:"<b>to store</b> — хранить: The bladder stores urine. <i>Storage</i> — хранилище, <i>a store</i> — магазин.",say2:"The bladder stores urine."},
+{q:"«тонкая кишка»",o:["small intestine","large intestine","esophagus"],a:0,why:"<b>small intestine</b> — тонкая кишка; <i>large intestine</i> — толстая.",say2:"The small intestine digests food."},
+{q:"«сильная боль»",o:["severe pain","sharp pain","dull pain"],a:0,why:"<b>severe pain</b> — сильная боль. <i>Sharp</i> — острая, <i>dull</i> — тупая.",say2:"The pain is severe."},
+{q:"«тупая боль»",o:["dull pain","sharp pain","severe pain"],a:0,why:"<b>dull pain</b> [dʌl] — тупая, глухая боль. Противоположность — <i>sharp pain</i>, острая.",say2:"It is a dull pain."},
+{q:"«лопатка»",o:["shoulder blade","shoulder","rib"],a:0,why:"<b>shoulder blade</b> — лопатка. Пациенту лучше сказать так, а не <i>scapula</i>.",say2:"The pain goes under the shoulder blade."},
+{q:"«желчный пузырь»",o:["gallbladder","bladder","appendix"],a:0,why:"<b>gallbladder</b> — желчный пузырь, а <i>bladder</i> — мочевой пузырь. Читается gall [ɡɔːl], не gold.",say2:"The gallbladder is under the liver."}]);
+mcq("q1b",1,[
+{q:"🔊 Listen. Which word is it?",say:"sick",lis:1,o:["sick","six"],a:0,why:"<b>sick</b> [sɪk] — тошнит, болен. <i>Six</i> — шесть.",say2:"The patient feels sick."},
+{q:"🔊 Listen. Which word is it?",say:"scan",lis:1,o:["scan","scam"],a:0,why:"<b>scan</b> [skæn] — исследование, снимок. <i>Scam</i> — обман.",say2:"I want to do an ultrasound scan."},
+{q:"🔊 Listen. Which word is it?",say:"liver",lis:1,o:["liver","live"],a:0,why:"<b>liver</b> [ˈlɪv·ə] — печень. <i>Live</i> — жить.",say2:"The gallbladder is under the liver."}]);
+/* 2 organs */
+match("m2",2,[["esophagus","Food goes down it to the stomach."],["small intestine","It digests food."],["large intestine","Waste goes into it."],["gallbladder","It stores bile."],["ureters","They carry urine from the kidneys to the bladder."],["urethra","Urine goes down it to the outside."]],["It stores urine.","It helps you breathe."]);
+mcq("q2",2,[
+{q:"The gallbladder is a small organ under the ___.",o:["liver","stomach","bladder"],a:0,why:"Желчный пузырь находится <b>под печенью</b>: under the liver.",say2:"The gallbladder is a small organ under the liver."},
+{q:"Bile helps you digest ___.",o:["fat","air","urine"],a:0,why:"Желчь помогает переваривать <b>жиры</b>. После <i>helps you</i> — глагол без to: <i>digest</i>.",say2:"Bile helps you digest fat."},
+{q:"The appendix is on the lower ___ side.",o:["right","left"],a:0,why:"Аппендикс — справа внизу: <b>lower right side</b>, at the bottom of the abdomen.",say2:"The appendix is on the lower right side."},
+{q:"The large intestine moves the waste ___ of the body.",o:["out","outside","on"],a:0,why:"<b>out of the body</b> — из организма. <i>Waste</i> — отходы.",say2:"The large intestine moves the waste out of the body."},
+{q:"Sometimes small stones form in the ___.",o:["gallbladder","diaphragm","windpipe"],a:0,why:"Камни образуются в желчном пузыре. <b>To form</b> — формироваться (глагол); <i>form</i> — ещё и «форма» (сущ.).",say2:"Small stones form in the gallbladder."}]);
+/* 3 grammar */
+mcq("q3a",3,[
+{q:"I see patients with ___.",o:["headaches","headache","a headaches"],a:0,why:"Много пациентов — много головных болей: <b>with headaches</b>.",say2:"I see patients with headaches."},
+{q:"This patient has ___.",o:["a heart attack","heart attack","heart attacks"],a:0,why:"Один пациент — одно событие: <b>a heart attack</b>. Без a нельзя.",say2:"This patient has a heart attack."},
+{q:"She has ___.",o:["a sore throat","sore throat","sore throats"],a:0,why:"<b>a sore throat</b> — исчисляемое: нужен a.",say2:"She has a sore throat."},
+{q:"Some patients come with ___.",o:["heart attacks","a heart attack","heart attack"],a:0,why:"<b>Some patients</b> — множественное число, значит и <b>heart attacks</b>.",say2:"Some patients come with heart attacks."}]);
+mcq("q3b",3,[
+{q:"At the moment I ___ a patient.",o:["am treating","treat","treats"],a:0,why:"<b>At the moment</b> — действие прямо сейчас: Present Continuous, <b>am treating</b>.",say2:"At the moment I am treating a patient."},
+{q:"I usually ___ patients with infections.",o:["treat","am treating","treating"],a:0,why:"<b>Usually</b> — обычное действие: Present Simple, <b>treat</b>.",say2:"I usually treat patients with infections."},
+{q:"Right now the doctor ___ the patient.",o:["is examining","examines","examine"],a:0,why:"<b>Right now</b> — сейчас: <b>is examining</b>.",say2:"Right now the doctor is examining the patient."}]);
+mcq("q3c",3,[
+{q:"The esophagus ___ between the mouth and the stomach.",o:["is located","locates","is locate"],a:0,why:"Положение органа: <b>is located</b> (он расположен).",say2:"The esophagus is located between the mouth and the stomach."},
+{q:"The bladder ___ urine.",o:["stores","is a storage of","storage"],a:0,why:"Проще и лучше глаголом: <b>stores urine</b>.",say2:"The bladder stores urine."},
+{q:"The small intestine ___ the food.",o:["breaks down","break down","is break down"],a:0,why:"Он (it) — глагол с -s: <b>breaks down</b> — расщепляет.",say2:"The small intestine breaks down the food."},
+{q:"The large intestine moves the waste ___ of the body.",o:["out","outside","exit"],a:0,why:"<b>out of the body</b> — из организма.",say2:"The large intestine moves the waste out of the body."}]);
+mcq("q3d",3,[
+{q:"I have a pain ___ the upper right abdomen.",o:["in","on","at"],a:0,why:"Место в животе: <b>in the upper right abdomen</b>.",say2:"I have a pain in the upper right abdomen."},
+{q:"The pain ___ yesterday.",o:["started","starts","is starting"],a:0,why:"<b>Yesterday</b> — прошлое: Past Simple, <b>started</b>.",say2:"The pain started yesterday."},
+{q:"It started two hours ___.",o:["ago","before","since"],a:0,why:"<b>Two hours ago</b> — два часа назад. <i>Before</i> так не используется.",say2:"It started two hours ago."}]);
+/* 4 reading */
+var P=["<b>Patient A</b> has a pain in the upper right abdomen, under the ribs. It is a sharp pain. It starts after a fatty meal and it lasts about three hours. The pain goes to the right shoulder. It is worse when she inhales deeply. She feels sick. The doctor thinks it may be the gallbladder and wants to do an ultrasound scan.",
+"<b>Patient B</b> has a pain in the lower right abdomen. It started yesterday. At first the pain was dull and near the navel. Then it moved to the lower right side, and now it is sharp. The pain does not go anywhere: it is in one place. It is worse when he walks or coughs, and better when he lies still. He feels sick, he does not want to eat and he has a fever."];
+$("#rt").innerHTML=P.map(function(p){return"<p class='hl'>"+p+S(plain(p))+"</p>"}).join("");
+$("#rg").innerHTML=[["fatty meal","жирная еда"],["lasts","длится"],["inhale","вдыхать"],["navel","пупок"],["worse · better","хуже · лучше"],["lie still","лежать неподвижно"],["fever","высокая температура, жар"]].map(function(r){return"<tr><td><b>"+r[0]+"</b>"+r[0].split(" · ").map(S).join("")+"</td><td class='ru'>"+r[1]+"</td></tr>"}).join("");
+mcq("q4",4,[
+{q:"Patient A: Where is the pain?",o:["In the upper right abdomen","In the lower right abdomen","In the chest"],a:0,why:"У пациента A боль <b>в правой верхней части живота</b>, под рёбрами.",say2:"Patient A has a pain in the upper right abdomen."},
+{q:"Patient A: When does the pain start?",o:["After a fatty meal","After a deep breath","After a walk"],a:0,why:"Боль начинается <b>после жирной еды</b>: after a fatty meal.",say2:"It starts after a fatty meal."},
+{q:"Patient A: Where does the pain go?",o:["To the right shoulder","To the left arm","To the neck"],a:0,why:"Боль отдаёт <b>в правое плечо</b>: goes to the right shoulder.",say2:"The pain goes to the right shoulder."},
+{q:"Patient B: When did the pain start?",o:["Yesterday","Two hours ago","Two years ago"],a:0,why:"<b>It started yesterday</b> — вчера. В тексте не «two years ago».",say2:"It started yesterday."},
+{q:"Patient B: The pain goes to the shoulder.",o:["True","False"],a:1,why:"Неверно: боль <b>не отдаёт никуда</b> — it is in one place (в одном месте).",say2:"The pain does not go anywhere. It is in one place."},
+{q:"Patient B feels better when he ___.",o:["lies still","walks","coughs"],a:0,why:"Лучше, когда он <b>лежит неподвижно</b>. Хуже — когда ходит или кашляет.",say2:"He feels better when he lies still."}]);
+/* 5 dialogue */
+gd("d5",5,[["Doctor","Please [lie down|lay down|lie up] on the couch."],["Doctor","Show me where it [hurts|hurt|hurting]."],["Patient","I have a pain in the [upper right|up right|high right] abdomen."],["Doctor","Is it a sharp pain or a dull pain?"],["Patient","It is a sharp pain. It starts after a fatty meal."],["Doctor","I’m going to [press|pressing|presses] your abdomen. Tell me if it hurts. Take a deep [breath|breathe] in."],["Doctor","Now [breathe|breath] out. Does anything make it better or [worse|worth]?"],["Patient","It is worse when I [inhale|inhaling|inhales] deeply."],["Doctor","Do you feel [sick|six|sink]?"],["Patient","Yes, I do."],["Doctor","How long does it [last|lasts|lasting]?"],["Patient","It lasts about three hours."],["Doctor","It may be your gallbladder. I want to do an ultrasound scan."]],
+["<i>Lie down</i> — лечь: Please lie down on the couch.","<i>Show me where it hurts</i> — после where нужно <i>it</i> и глагол hurts.","<i>Upper right</i> — правый верхний: in the upper right abdomen.","После <i>I’m going to</i> — глагол без изменений: <i>press</i>.","<i>Breath</i> [breθ] — существительное: a deep breath.","<i>Breathe</i> [briːð] — глагол: breathe out.","<i>Better or worse</i> — лучше или хуже.","После <i>when I</i> — глагол без -s и без -ing: <i>when I inhale</i>.","<i>Sick</i> [sɪk] — тошнит. <i>Six</i> — шесть, <i>sink</i> — раковина.","После <i>does it</i> — глагол без -s: <i>How long does it last?</i>"]);
+/* 6 speaking */
+var QS=[["Что вас беспокоит?","What is the problem?"],["Где болит?","Where does it hurt?"],["Когда началась боль?","When did the pain start?"],["Боль острая или тупая?","Is it a sharp pain or a dull pain?"],["Боль отдаёт куда-нибудь?","Does the pain go anywhere else?"],["Что-нибудь делает боль лучше или хуже?","Does anything make it better or worse?"],["Вас тошнит?","Do you feel sick?"],["Как долго это длится?","How long does it last?"]];
+var qi=0,qsh=0;
+function qc(){var q=QS[qi];$("#qc").innerHTML="<small class='ru'>"+(qi+1)+" / "+QS.length+" · Скажите по-английски вслух:</small><br><b style='font-size:1.5rem'>"+q[0]+"</b>"+(qsh?"<br><b style='font-size:1.5rem'>✓ "+q[1]+"</b>"+S(q[1]):"")}
+$("#qs").onclick=function(){qsh=1;qc();say(QS[qi][1])};
+$("#qn").onclick=function(){qi=(qi+1)%QS.length;qsh=0;qc()};
+$("#qb").onclick=function(){qi=(qi+QS.length-1)%QS.length;qsh=0;qc()};
+qc();
+var EX="I have a patient with a pain in the upper right abdomen. It starts after a fatty meal. It is a sharp pain. It goes to the right shoulder. She feels sick. I think it may be the gallbladder. I want to do an ultrasound scan.";
+$("#mdl").onclick=function(){var m=$("#mdt");m.style.display="block";m.innerHTML=EX+S(EX);say(EX)};
+$("#ex3").innerHTML=S("The gallbladder is a small organ under the liver. It stores bile.");
+/* 7 mistakes */
+var TR=[["I see patients with headache.","I see patients with headaches.","Болезни и симптомы можно посчитать: headaches, или a headache."],
+["At the moment I treat a patient.","At the moment I am treating a patient.","Сейчас, в этот момент — am treating."],
+["It locates between the mouth and the stomach.","It is located between the mouth and the stomach.","Положение органа: is located."],
+["It is a storage of urine.","It stores urine.","Лучше простым глаголом: stores."],
+["The pain starts yesterday.","The pain started yesterday.","Yesterday, … ago — Past Simple."],
+["The patient feels six.","The patient feels sick.","sick [sɪk] — тошнит; six — шесть."],
+["I want to do an ultrasound scam.","I want to do an ultrasound scan.","scan [skæn] — исследование; scam — обман."],
+["I have a pain upper right abdomen.","I have a pain in the upper right abdomen.","Место: in the upper right abdomen."],
+["The gold bladder is under the liver.","The gallbladder is under the liver.","gall — [ɡɔːl], как в ball. Желчный пузырь — gallbladder."],
+["The food goes down the esophagus.","Food goes down the esophagus.","Еда вообще (не конкретная) — без the."]];
+$("#tr").insertAdjacentHTML("beforeend",TR.map(function(t){return"<tr><td><span style='color:var(--red)'>✗ "+t[0]+"</span></td><td><b>✓ "+t[1]+"</b>"+S(t[1])+"</td><td class='ru'>"+t[2]+"</td></tr>"}).join(""));
+mcq("q7",7,[
+{q:"Which sentence is correct?",o:["I see patients with headaches.","I see patients with headache."],a:0,why:"Болезни и симптомы можно посчитать: <b>headaches</b> или <b>a headache</b>.",say2:"I see patients with headaches."},
+{q:"Which sentence is correct?",o:["At the moment I am treating a patient.","At the moment I treat a patient."],a:0,why:"<b>At the moment</b> — прямо сейчас: <b>am treating</b>.",say2:"At the moment I am treating a patient."},
+{q:"Which sentence is correct?",o:["The appendix is located on the lower right side.","The appendix locates on the lower right side."],a:0,why:"Положение органа: <b>is located</b>.",say2:"The appendix is located on the lower right side."},
+{q:"Which sentence is correct?",o:["The bladder stores urine.","The bladder is a storage of urine."],a:0,why:"Проще глаголом: <b>stores urine</b>.",say2:"The bladder stores urine."},
+{q:"Which sentence is correct?",o:["The pain started yesterday.","The pain starts yesterday."],a:0,why:"<b>Yesterday</b> — Past Simple: <b>started</b>.",say2:"The pain started yesterday."},
+{q:"Which sentence is correct?",o:["The gallbladder is under the liver.","The gold bladder is under the liver."],a:0,why:"<b>Gallbladder</b> — желчный пузырь. Gall читается [ɡɔːl], как в ball.",say2:"The gallbladder is under the liver."}]);
+/* 8 report */
+var ST=[["s1","1 Words"],["s2","2 Organs"],["s3","3 Grammar"],["s4","4 Reading"],["s5","5 Dialogue"],["s6","6 Speaking"],["s7","7 Mistakes"],["s8","8 Report"]];
+$("#nav").innerHTML=ST.map(function(s){return'<a href="#'+s[0]+'">'+s[1]+"</a>"}).join(" ");
+function report(){var tot=R.length,ok=R.filter(function(x){return x.ok}).length,done=R.filter(function(x){return x.ans!==null}).length,L=[];
+L.push("Homework 7 (Lesson 7, 14 November 2026) — Elena");
+L.push("Score: "+ok+" / "+tot+" ("+Math.round(100*ok/tot)+"%)"+(done<tot?" — not done: "+(tot-done):""));
+L.push("");L.push("By section:");
+Object.keys(SECN).forEach(function(k){var a=R.filter(function(x){return x.sec==+k});if(a.length)L.push("- "+k+" "+SECN[k]+": "+a.filter(function(x){return x.ok}).length+" / "+a.length)});
+var bad=R.filter(function(x){return x.ans!==null&&!x.ok}),und=R.filter(function(x){return x.ans===null});
+L.push("");L.push("Mistakes:");
+if(!bad.length)L.push("- none");
+bad.forEach(function(x){L.push("- "+x.id+" "+x.label+" → she chose: "+x.ans+" | correct: "+x.correct)});
+if(und.length){L.push("");L.push("Not done: "+und.map(function(x){return x.id}).join(", "))}
+L.push("");L.push("Speaking checks: questions aloud "+($("#k1").checked?"yes":"no")+" · patient text aloud "+($("#k2").checked?"yes":"no")+" · organ sentences aloud "+($("#k3").checked?"yes":"no"));
+L.push("");L.push("6B Patient text:");L.push($("#w1").value.trim()||"(empty)");
+L.push("");L.push("6C Organ sentences:");L.push($("#w2").value.trim()||"(empty)");
+var cans=[].slice.call(document.querySelectorAll(".can")).map(function(c){return(c.checked?"[x] ":"[ ] ")+c.parentNode.textContent.trim()});
+L.push("");L.push("I can…");cans.forEach(function(c){L.push(c)});
+L.push("");L.push("Comment: "+($("#cm").value.trim()||"(none)"));
+return L.join("\n")}
+$("#mk").onclick=function(){$("#rep").value=report();var f=$("#rf");f.className="fb ok";f.textContent="Отчёт готов. Нажмите «Send to Julia» или «Copy report»."};
+$("#cp").onclick=function(){var t=$("#rep");if(!t.value)t.value=report();var f=$("#rf");
+function okc(){f.className="fb ok";f.textContent="Скопировано. Вставьте отчёт в сообщение Юлии."}
+function old(){t.select();try{document.execCommand("copy");okc()}catch(e){f.className="fb no";f.textContent="Не получилось скопировать. Выделите текст в поле ниже и скопируйте вручную."}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(okc,old)}else old()};
+if(!FORM)$("#sn").style.display="none";
+$("#sn").onclick=function(){var t=$("#rep");if(!t.value)t.value=report();var f=$("#rf");f.className="fb ok";f.textContent="Отправляю…";
+fetch(FORM,{method:"POST",headers:{"Accept":"application/json","Content-Type":"application/json"},body:JSON.stringify({_subject:"Homework 7 – Elena",message:t.value})}).then(function(r){if(!r.ok)throw 0;f.className="fb ok";f.textContent="✓ Отправлено. Спасибо!"}).catch(function(){f.className="fb no";f.textContent="Не удалось отправить. Нажмите «Copy report» и пришлите текст сообщением."})};
+upd();
+})();
+</script></body></html>

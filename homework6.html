@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework 6 – body words and “where does it hurt?”</title>
+<style>
+:root{--ink:#012169;--red:#c8102e;--grey:#5a6482;--soft:#eef1f8;--sans:"Gill Sans","Trebuchet MS",Calibri,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe5f2;color:var(--ink);font:1.05rem/1.55 Georgia,serif}
+main{max-width:860px;margin:0 auto;background:#fff;padding:0 1.5rem 3rem}
+#bar{position:sticky;top:0;z-index:9;background:var(--ink);border-bottom:4px solid var(--red);color:#fff;font-family:var(--sans);padding:.5rem 1.5rem;margin:0 -1.5rem;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;font-size:.9rem}
+#bar .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+button,select,input{font:inherit;font-family:var(--sans);color:var(--ink)}
+select,input{border:1px solid var(--ink);background:#fff;padding:.1rem .3rem;max-width:100%}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:.2rem .9rem;cursor:pointer;margin:.3rem .3rem 0 0}
+.btn.alt{background:#fff;color:var(--ink)}
+h1,h2{font-family:var(--sans);font-weight:400}
+h1{margin:1.5rem 0 .5rem}
+h2{display:flex;gap:.6rem;align-items:center;margin:2.4rem 0 .4rem;font-size:1.5rem}
+h2 .n{background:var(--red);color:#fff;padding:0 .5rem;font-size:1rem;font-weight:700}
+h2 .t{margin-left:auto;font-size:.9rem;color:var(--grey)}
+.box{border:1px solid var(--ink);border-top:4px solid var(--red);padding:.4rem 1rem 1rem;margin:1rem 0}
+.box h3{font:700 1rem var(--sans);margin:.5rem 0}
+.ru{color:var(--grey);font-family:var(--sans);font-size:.95rem}
+.sp{border:1px solid var(--ink);background:#fff;border-radius:99px;cursor:pointer;padding:0 .5rem;margin-left:.3rem}
+.q{border-bottom:1px dotted #9aa5c4;padding:.6rem 0;font-family:var(--sans)}
+.q.ok{background:var(--soft);border-left:5px solid var(--ink);padding-left:.6rem}
+.q.no{border-left:5px dashed var(--red);padding-left:.6rem}
+.fb{margin-top:.3rem;font:.95rem var(--sans)}
+.pt{font-size:1.1rem;border:2px dashed var(--ink);padding:.7rem 1rem;margin:.6rem 0}
+.msg{margin-top:.6rem;padding:.4rem .8rem;font:1rem var(--sans);background:var(--soft);border-left:5px solid var(--ink);display:none}
+label.c{display:block;font-family:var(--sans);padding:.15rem 0}
+.ns .sp,.ns #snb,.ns #spd,.mute .sp{display:none}
+@media print{body{background:#fff}#bar{position:static}main{max-width:none}.btn,.sp{display:none}}
+</style></head><body><main>
+<div id="bar"><b id="sc">0 / 0</b>
+<span class="r"><button class="btn alt" id="snb" type="button" style="margin:0">🔊 British sound: ON</button>
+<select id="spd" aria-label="Sound speed"><option value=".7">Slow</option><option value=".85" selected>Normal</option><option value="1">Fast</option></select></span></div>
+
+<h1>Homework 6: body words and “where does it hurt?”</h1>
+<div class="box"><p><b>About 15 minutes.</b> 1 body words · 2 where does the pain go? · 3 find the mistake · 4 tell me about a patient.</p>
+<p class="ru">Домашнее задание короткое: 4 задания, около 15 минут. Слушайте фразы кнопкой 🔊 и повторяйте вслух. Звук лучше всего работает в Microsoft Edge на компьютере.</p></div>
+
+<h2><span class="n">1</span>Body words<span class="t">3 min</span></h2>
+<div class="box"><p class="ru">Выберите слово, которое поймёт пациент.</p><div id="h1"></div></div>
+
+<h2><span class="n">2</span>Where does the pain go?<span class="t">3 min</span></h2>
+<div class="box"><p class="ru">Выберите слово: in / across / into / down / on. Потом прочитайте предложение вслух.</p><div id="h2"></div></div>
+
+<h2><span class="n">3</span>Find the mistake<span class="t">4 min</span></h2>
+<div class="box"><p class="ru">В каждом предложении одна ошибка. Напишите правильное предложение целиком и скажите его вслух.</p><div id="h3"></div></div>
+
+<h2><span class="n">4</span>Tell me about a patient<span class="t">5 min</span></h2>
+<div class="box"><p class="ru">Скажите вслух 4 предложения о пациенте (можно придумать, можно взять реального без имени). Сначала послушайте образец, потом говорите по памяти. Это не проверяется: на уроке в субботу расскажете мне.</p>
+<div class="pt">I have a ___-year-old man / woman with ___.<br>The pain is in / across my ___. It goes ___.<br>It started ___ ago. It comes on when ___.<br>He / She ___.</div>
+<button class="btn alt" id="mb" type="button">Show model</button>
+<div class="pt" id="mt" style="display:none"></div>
+<label class="c"><input type="checkbox"> I said all four sentences aloud.</label>
+<label class="c"><input type="checkbox"> I used <b>my / her / his</b> before the body part.</label></div>
+
+<div class="msg" id="end"></div>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(s,e){return (e||document).querySelector(s)};
+var R=0,N=0;
+function upd(){$("#sc").textContent=R+" / "+N}
+function norm(s){return String(s||"").toLowerCase().replace(/[’‘]/g,"'").replace(/[.,?!]/g,"").replace(/\s+/g," ").trim()}
+/* sound */
+var OK=!!window.speechSynthesis,snd=true,V=null;
+function pv(){var v=speechSynthesis.getVoices().filter(function(x){return /^en[-_]GB/i.test(x.lang)});V=null;[/natural|online/i,/sonia|libby|ryan|maisie|thomas/i,/google uk/i,/daniel|kate|serena|martha|oliver/i].some(function(r){return v.some(function(x){if(r.test(x.name)){V=x;return true}})});if(!V&&v.length)V=v[0]}
+if(OK){pv();speechSynthesis.onvoiceschanged=pv}else document.body.classList.add("ns");
+function say(t){if(!OK||!snd||!t)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=+$("#spd").value;if(V)u.voice=V;speechSynthesis.speak(u)}
+function S(t){return '<button type="button" class="sp" data-say="'+t.replace(/"/g,"&quot;")+'" aria-label="Listen">🔊</button>'}
+$("#snb").onclick=function(){snd=!snd;if(!snd&&OK)speechSynthesis.cancel();this.textContent="🔊 British sound: "+(snd?"ON":"OFF");document.body.classList.toggle("mute",!snd)};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(b)say(b.getAttribute("data-say"))});
+/* exercises */
+var E1=[["подмышка","armpit"],["коленная чашечка","kneecap"],["живот (так говорят детям и пациентам)","tummy"],["пах","groin"],["боковая поясничная область","loin"],["лопатка","shoulder blade"]];
+var O1=["armpit","kneecap","tummy","groin","loin","shoulder blade"];
+var E2=[["There is a tightness ___ my chest.","across","There is a tightness across my chest."],
+["It goes up ___ my neck.","into","It goes up into my neck."],
+["The pain goes ___ my left arm.","down","The pain goes down my left arm."],
+["I've got a pain ___ my tummy.","in","I've got a pain in my tummy."],
+["The pain starts in my loin and goes down ___ my groin.","into","The pain starts in my loin and goes down into my groin."]];
+var O2=["in","on","across","into","down"];
+var E3=[["Does the pain goes anywhere else?",["Does the pain go anywhere else"],"После does глагол без -s: <i>does … go</i>."],
+["The pain started before thirty minutes.",["The pain started thirty minutes ago","The pain started 30 minutes ago"],"«Назад» по времени — <i>ago</i>: thirty minutes ago."],
+["She has a tightness into her chest.",["She has a tightness across her chest","She has tightness across her chest"],"Сдавление <i>поперёк</i> груди — <i>across</i> her chest."],
+["Mr Petrov is forty five years old man.",["Mr Petrov is a 45-year-old man","Mr Petrov is a forty-five-year-old man","Mr Petrov is a forty five year old man"],"Возраст перед словом man: <i>a 45-year-old man</i> (без -s)."],
+["Where does the pain starts?",["Where does the pain start"],"После does глагол без -s: <i>does … start</i>."]];
+var M4="I have a 58-year-old woman with a tightness across her chest. The pain goes up into her neck and down her left arm. It started ten minutes ago, when she walked fast. She is sweating.";
+function done(box,ok,fb,good,say2){box.className="q "+(good?"ok":"no");fb.innerHTML=(good?"✓ ":"✗ Попробуйте ещё раз. ")+(say2||"")}
+/* 1 */
+function sel(id,items,opts,fmt){var root=$("#"+id);items.forEach(function(it,i){var d=document.createElement("div");d.className="q";
+var o=opts.slice().sort(function(){return Math.random()-.5});
+d.innerHTML=(i+1)+". "+fmt(it)+' <select><option value="">…</option>'+o.map(function(x){return"<option>"+x+"</option>"}).join("")+'</select><div class="fb"></div>';
+var s=$("select",d),fb=$(".fb",d),first=true;
+s.onchange=function(){if(!s.value)return;var good=s.value===it[1];if(first){first=false;N++;if(good)R++;upd()}
+if(good){d.className="q ok";fb.innerHTML="✓ "+(it[2]?it[2]+S(it[2]):it[1]+S(it[1]));s.disabled=true;say(it[2]||it[1])}else{d.className="q no";fb.textContent="✗ Попробуйте ещё раз."}};
+root.appendChild(d)})}
+sel("h1",E1,O1,function(it){return "<span class='ru'>"+it[0]+"</span> = "});
+sel("h2",E2.map(function(x){return[x[0],x[1],x[2]]}),O2,function(it){return it[0].replace("___","")});
+/* fix 2: put the select in the gap */
+(function(){var root=$("#h2");[].forEach.call(root.children,function(d,i){var t=E2[i][0].split("___"),s=$("select",d);d.firstChild.textContent="";d.insertBefore(document.createTextNode((i+1)+". "+t[0]),s);d.insertBefore(document.createTextNode(" "),s);s.insertAdjacentText("afterend"," "+t[1])})})();
+/* 3 */
+(function(){var root=$("#h3");E3.forEach(function(it,i){var d=document.createElement("div");d.className="q";
+d.innerHTML=(i+1)+". <b style='color:var(--red)'>"+it[0]+"</b><br><input style='width:min(30em,92%)' autocomplete='off' autocapitalize='off' spellcheck='false' aria-label='corrected sentence'> <button type='button' class='btn alt'>Check</button><div class='fb'></div>";
+var inp=$("input",d),fb=$(".fb",d),first=true;
+$("button",d).onclick=function(){var good=it[1].some(function(a){return norm(a)===norm(inp.value)});
+if(first){first=false;N++;if(good)R++;upd()}
+if(good){d.className="q ok";fb.innerHTML="✓ "+it[1][0]+"."+S(it[1][0])+"<br><span class='ru'>"+it[2]+"</span>";say(it[1][0])}
+else{d.className="q no";fb.innerHTML="✗ Попробуйте ещё раз. <span class='ru'>"+it[2]+"</span>"}};
+root.appendChild(d)})})();
+/* 4 */
+$("#mb").onclick=function(){var m=$("#mt");m.style.display="block";m.innerHTML=M4+S(M4);say(M4)};
+})();
+</script></body></html>

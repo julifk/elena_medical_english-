@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7 – Inside the body: abdomen, chest, pelvis</title>
+<style>
+:root{--ink:#012169;--red:#c8102e;--grey:#5a6482;--soft:#eef1f8;--sans:"Gill Sans","Trebuchet MS",Calibri,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#dfe5f2;color:var(--ink);font:1.05rem/1.55 Georgia,serif}
+main{max-width:860px;margin:0 auto;background:#fff;padding:0 1.5rem 3rem}
+#bar{position:sticky;top:0;z-index:9;background:var(--ink);border-bottom:4px solid var(--red);color:#fff;font-family:var(--sans);padding:.5rem 1.5rem;margin:0 -1.5rem;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;font-size:.9rem}
+#bar a{color:#fff;border:1px solid #fff;border-radius:99px;padding:0 .55rem;text-decoration:none}
+#bar a.on{background:#fff;color:var(--ink)}
+#bar .r{margin-left:auto;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+button,select,textarea{font:inherit;font-family:var(--sans);color:var(--ink)}
+select{border:1px solid var(--ink);background:#fff;padding:.1rem .3rem}
+.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);padding:.2rem .9rem;cursor:pointer;margin:.3rem .3rem 0 0}
+.btn.alt{background:#fff;color:var(--ink)}
+h1,h2{font-family:var(--sans);font-weight:400}
+h1{margin:1.5rem 0 .5rem}
+h2{display:flex;gap:.6rem;align-items:center;margin:2.4rem 0 .4rem;scroll-margin-top:4rem;font-size:1.5rem}
+h2 .n{background:var(--red);color:#fff;padding:0 .5rem;font-size:1rem;font-weight:700}
+h2 .t{margin-left:auto;font-size:.9rem;color:var(--grey)}
+.box{border:1px solid var(--ink);border-top:4px solid var(--red);padding:.4rem 1rem 1rem;margin:1rem 0}
+.box h3{font:700 1rem var(--sans);margin:.5rem 0}
+.ru{color:var(--grey);font-family:var(--sans);font-size:.95rem}
+.sp{border:1px solid var(--ink);background:#fff;border-radius:99px;cursor:pointer;padding:0 .5rem;margin-left:.3rem}
+.q{border-bottom:1px dotted #9aa5c4;padding:.6rem 0}
+.opt,.tok{font-family:var(--sans);border:1px solid var(--ink);background:#fff;border-radius:99px;padding:.15rem .8rem;margin:.2rem .3rem 0 0;cursor:pointer}
+.opt.ok{background:var(--soft);border-width:3px}
+.opt.no{border-style:dashed;border-color:var(--red);color:var(--red)}
+.built{min-height:2.4rem;border-bottom:2px solid var(--ink);margin:.3rem 0}
+.fb{margin-top:.4rem;padding:.3rem .7rem;font:.95rem var(--sans);display:none}
+.fb.ok{display:block;background:var(--soft);border-left:5px solid var(--ink)}
+.fb.no{display:block;border:1px dashed var(--red);border-left:5px dashed var(--red)}
+.dia{display:grid;grid-template-columns:minmax(240px,300px) 1fr;gap:1rem;align-items:start}
+@media(max-width:640px){.dia{grid-template-columns:1fr}}
+svg .hs{cursor:pointer}svg .hs circle{fill:var(--red)}svg .hs text{fill:#fff;font:700 13px var(--sans);text-anchor:middle}
+#info{background:var(--soft);padding:.6rem 1rem;font-family:var(--sans);min-height:4.5rem}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.97rem}
+td,th{border-bottom:1px dotted #9aa5c4;padding:.4rem .3rem;vertical-align:top;text-align:left}
+th{border-bottom:2px solid var(--ink)}
+.card{font-size:1.25rem;background:var(--soft);padding:1rem;border-left:6px solid var(--red);min-height:5.5rem}
+.pt{font-size:1.15rem;border:2px dashed var(--ink);padding:.7rem 1rem;margin:.6rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.4rem .8rem;font-family:var(--sans);align-items:center}
+label.c{display:block;font-family:var(--sans);padding:.15rem 0}
+.ln{padding:.3rem 0;font-family:var(--sans)}
+.ln.blur{cursor:pointer}.ln.blur .tx{filter:blur(6px)}
+.hl{background:var(--soft);border-left:5px solid var(--red);padding:.3rem .6rem}
+#nosnd{display:none}
+.ns .sp,.ns .lis,.mute .sp,.mute .lis{display:none}
+@media print{body{background:#fff}#bar{position:static}main{max-width:none}.btn,.sp{display:none}}
+</style></head><body><main>
+<div id="bar"><b id="sc">0 / 0</b>
+<span id="nav"></span>
+<span class="r"><span id="clk">0:00</span><button class="btn alt" id="go" type="button" style="margin:0">▶ Timer</button>
+<button class="btn alt" id="snb" type="button" style="margin:0">🔊 British sound: ON</button>
+<select id="spd" aria-label="Sound speed"><option value=".7">Slow</option><option value=".85" selected>Normal</option><option value="1">Fast</option></select></span></div>
+
+<h1>Lesson 7: Inside the body – abdomen, chest, pelvis</h1>
+<div class="box"><p><b>Today (60 min):</b> 1 review (4) · 2 lead-in (3) · 3 pictures and words (8) · 4 reading (10) · 5 practice (6) · 6 listening (5) · 7 dialogues (7) · 8 speaking (12) · 9 mistakes (3) · 10 finish (2). Press 🔊 to listen (British English).</p>
+<p class="ru">Сегодня: повторяем слова про боль и части тела, смотрим картинки (живот, грудная клетка, таз), читаем короткий текст, слушаем простые предложения и много говорим: объясняем пациенту, где находится орган и что он делает. Все слова вы уже встречали. Звук лучше всего работает в Microsoft Edge на компьютере.</p>
+<p class="ru" id="nosnd">⚠ В этом браузере нет звука, поэтому кнопки звука и упражнения на слух скрыты. Откройте страницу в Microsoft Edge.</p></div>
+
+<h2 id="s1"><span class="n">1</span>Review: pain and body words<span class="t">4 min</span></h2>
+<div class="box"><h3>Say it first <span class="ru">Скажите вопросы вслух, не глядя. Потом нажмите 🔊 и проверьте</span></h3>
+<table><tr><td><b>Where does it hurt?</b><span id="r1"></span></td><td class="ru">Где болит?</td></tr>
+<tr><td><b>Does the pain go anywhere else?</b><span id="r2"></span></td><td class="ru">Боль куда-нибудь отдаёт?</td></tr>
+<tr><td><b>How long does it last?</b><span id="r3"></span></td><td class="ru">Как долго это длится?</td></tr></table></div>
+<div id="q1"></div>
+
+<h2 id="s2"><span class="n">2</span>Lead-in: your patients<span class="t">3 min</span></h2>
+<div class="box"><h3>Talk about your work <span class="ru">Ответьте вслух двумя-тремя предложениями. Используйте начало фразы</span></h3>
+<table id="li"></table>
+<p class="ru">Нет идеального ответа. Главное — сказать целое предложение.</p></div>
+
+<h2 id="s3"><span class="n">3</span>Pictures and words<span class="t">8 min</span></h2>
+<div class="box"><p class="ru">Три картинки: <b>abdomen</b> (живот), <b>chest</b> (грудная клетка), <b>pelvis</b> (таз). Нажмите на красный номер: вы увидите слово, транскрипцию, перевод и фразу. Послушайте и повторите. На первой картинке справа у пациента — слева на рисунке (врач смотрит на пациента).</p></div>
+<div class="box"><h3>A · The abdomen <span class="ru">Живот</span></h3>
+<div class="dia" data-pic="ab"><div id="p_ab"></div><div class="info" style="background:var(--soft);padding:.6rem 1rem;font-family:var(--sans);min-height:4.5rem"><span class="ru">Нажмите на красный номер.</span></div></div>
+<table id="t_ab"></table></div>
+<div class="box"><h3>B · The chest <span class="ru">Грудная клетка</span></h3>
+<div class="dia" data-pic="ch"><div id="p_ch"></div><div class="info" style="background:var(--soft);padding:.6rem 1rem;font-family:var(--sans);min-height:4.5rem"><span class="ru">Нажмите на красный номер.</span></div></div>
+<table id="t_ch"></table></div>
+<div class="box"><h3>C · The pelvis <span class="ru">Таз</span></h3>
+<div class="dia" data-pic="pe"><div id="p_pe"></div><div class="info" style="background:var(--soft);padding:.6rem 1rem;font-family:var(--sans);min-height:4.5rem"><span class="ru">Нажмите на красный номер.</span></div></div>
+<table id="t_pe"></table></div>
+<div class="box"><h3>Patient words and doctor words <span class="ru">Слова для пациента и слова для врача</span></h3>
+<table id="pd"></table>
+<p class="ru">Врачи используют обычные названия органов. Когда нужно прилагательное, часто берут анатомическое слово: <i>disease of the liver</i> = <i>hepatic disease</i>. Пациенту говорите простое слово.</p></div>
+<div class="box"><h3>Pronunciation <span class="ru">Произношение</span></h3><table id="pn"></table></div>
+
+<h2 id="s4"><span class="n">4</span>Reading: inside the body<span class="t">10 min</span></h2>
+<div class="box"><p class="ru">1) Посмотрите на картинки. 2) Послушайте 🔊 каждый абзац и прочитайте вслух. 3) Ответьте на вопросы. 4) Ответьте вслух на вопросы после текста.</p>
+<div class="row" id="rp"></div>
+<div id="rt"></div>
+<details><summary class="ru">Show Russian: слова из текста</summary><table id="rg"></table></details></div>
+<h3 style="font-family:var(--sans)">True or false? <span class="ru">Верно или неверно?</span></h3><div id="q4"></div>
+<h3 style="font-family:var(--sans)">Choose the answer <span class="ru">Выберите ответ</span></h3><div id="q4b"></div>
+<div class="box"><h3>Talk about the text <span class="ru">Ответьте вслух полным предложением, потом проверьте</span></h3><div id="rq"></div></div>
+
+<h2 id="s5"><span class="n">5</span>Practice: label, choose, build<span class="t">6 min</span></h2>
+<div class="box"><h3>Label the picture <span class="ru">Выберите слово для каждого номера и нажмите Check</span></h3><div id="lab"></div></div>
+<div id="q5"></div>
+
+<h2 id="s6"><span class="n">6</span>Listening: easy<span class="t">5 min</span></h2>
+<div class="box"><p class="ru">Нажмите 🔊 и послушайте. Предложения короткие, слушайте столько раз, сколько нужно. Потом нажмите на ответ. Если есть сомнения, посмотрите на картинки в разделе 3.</p></div>
+<div id="q6"></div>
+
+<h2 id="s7"><span class="n">7</span>Dialogues with support<span class="t">7 min</span></h2>
+<div class="box"><p class="ru">1) Заполните пропуски и нажмите Check. 2) Прочитайте диалог по ролям. 3) Поменяйтесь ролями. 4) Скройте реплики врача (потом пациента) и говорите по памяти.</p></div>
+<h3 style="font-family:var(--sans)">Dialogue A: where is my bladder?</h3><div id="da"></div>
+<h3 style="font-family:var(--sans)">Dialogue B: what is the diaphragm?</h3><div id="db"></div>
+
+<h2 id="s8"><span class="n">8</span>Speaking<span class="t">12 min</span></h2>
+<div class="box"><p>Three rounds: from a lot of help to no help. <span class="ru">Три раунда: от подсказок к самостоятельной речи.</span></p></div>
+<div class="box"><h3>Round 1 · What is it? Where is it? <span class="ru">4 min · объясните орган пациенту двумя предложениями</span></h3>
+<div class="row"><label>Support: <select id="lvl"><option value="1">Level 1 – word + sentence starter</option><option value="2">Level 2 – English word only</option><option value="3">Level 3 – Russian word only</option></select></label></div>
+<div class="card" id="cue"></div><div id="mod" class="pt" style="display:none"></div>
+<button class="btn alt" id="pv" type="button">← Back</button><button class="btn alt" id="sm" type="button">Show model</button><button class="btn" id="nx" type="button">Next →</button></div>
+<div class="box"><h3>Round 2 · The worried patient <span class="ru">5 min · role-play, потом поменяйтесь ролями</span></h3>
+<div class="row"><label>Support: <select id="sl"><option value="1">Level 1 – key words + starters</option><option value="2">Level 2 – key words</option><option value="3">Level 3 – Russian only</option></select></label></div>
+<div class="card" id="sit"></div>
+<button class="btn alt" id="sb" type="button">← Back</button><button class="btn alt" id="sw" type="button">🔁 Swap roles</button><button class="btn alt" id="sr" type="button">🎲 Random</button><button class="btn" id="sn" type="button">Next →</button></div>
+<div class="box"><h3>Round 3 · Your own patient <span class="ru">3 min · расскажите о своём реальном пациенте</span></h3>
+<div class="pt">I had a patient with a problem with the ___.<br>I explained: The ___ is ___. It ___.<br>The patient asked: “___?”<br>I said: “___.”</div>
+<button class="btn alt" id="mdl" type="button">Show example</button><div id="mdt" class="pt" style="display:none"></div>
+<label class="c"><input type="checkbox"> I used 3 organ words.</label><label class="c"><input type="checkbox"> I said where the organ is.</label><label class="c"><input type="checkbox"> I said what the organ does.</label>
+<p class="ru">Расскажите о настоящем пациенте. Не называйте имя. Если сложно, возьмите пример и замените слова.</p></div>
+
+<h2 id="s9"><span class="n">9</span>Grammar traps<span class="t">3 min</span></h2>
+<div class="box"><p class="ru">Это ошибки с прошлого урока. Проверьте себя: они всё ещё могут появляться, когда вы объясняете органы.</p><table id="tr"><tr><th>Watch out</th><th>Correct</th><th>Tip</th></tr></table></div>
+<div class="box"><h3>Say it right <span class="ru">Прочитайте ошибочное предложение и скажите правильное вслух</span></h3>
+<div class="card" id="dr"></div>
+<button class="btn alt" id="drb" type="button">← Back</button><button class="btn alt" id="drs" type="button">Show answer</button><button class="btn" id="drn" type="button">Next →</button></div>
+
+<h2 id="s10"><span class="n">10</span>Finish<span class="t">2 min</span></h2>
+<div class="box"><h3>I can… <span class="ru">Я умею</span></h3>
+<label class="c"><input type="checkbox"> say where the liver, stomach, spleen, pancreas and kidneys are</label>
+<label class="c"><input type="checkbox"> name the parts of the chest: windpipe, lungs, lobes, diaphragm</label>
+<label class="c"><input type="checkbox"> explain to a patient how urine goes from the kidneys to the outside</label>
+<label class="c"><input type="checkbox"> say an organ word in two ways: patient word and doctor word</label></div>
+<div class="box"><h3>Focus for next lesson <span class="ru">На что обратить внимание</span></h3>
+<label class="c"><input type="checkbox"> <b>The ___ is ___. It ___.</b> — organ, place, job (two sentences)</label>
+<label class="c"><input type="checkbox"> <b>helps you digest / breathe</b> (после <i>help you</i> — глагол без to)</label>
+<label class="c"><input type="checkbox"> <b>ureter</b> (two tubes from the kidneys) · <b>urethra</b> (one tube to the outside)</label>
+<label class="c"><input type="checkbox"> <b>my / your</b> before a body part</label></div>
+</main>
+<script>
+(function(){
+"use strict";
+var $=function(s,e){return (e||document).querySelector(s)};
+var rand=function(){return Math.random()-.5};
+var SC={r:0,n:0};
+function upd(){$("#sc").textContent=SC.r+" / "+SC.n}
+function score(ok){SC.n++;if(ok)SC.r++;upd()}
+/* sound */
+var V=null,OK=!!window.speechSynthesis,snd=true;
+function pv(){var v=speechSynthesis.getVoices().filter(function(x){return /^en[-_]GB/i.test(x.lang)});V=null;[/natural|online/i,/sonia|libby|ryan|maisie|thomas/i,/google uk/i,/daniel|kate|serena|martha|oliver/i].some(function(r){return v.some(function(x){if(r.test(x.name)){V=x;return true}})});if(!V&&v.length)V=v[0]}
+if(OK){pv();speechSynthesis.onvoiceschanged=pv}else{document.body.classList.add("ns");$("#nosnd").style.display="block";$("#snb").style.display="none";$("#spd").style.display="none"}
+function say(t){if(!OK||!snd||!t)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=+$("#spd").value;if(V)u.voice=V;speechSynthesis.speak(u)}
+function S(t){return '<button type="button" class="sp" data-say="'+t.replace(/"/g,"&quot;")+'" aria-label="Listen">🔊</button>'}
+$("#snb").onclick=function(){snd=!snd;if(!snd&&OK)speechSynthesis.cancel();this.textContent="🔊 British sound: "+(snd?"ON":"OFF");document.body.classList.toggle("mute",!snd)};
+document.addEventListener("click",function(e){var b=e.target.closest("[data-say]");if(b)say(b.getAttribute("data-say"))});
+/* quiz helpers */
+function mcq(id,items){var root=$("#"+id);items.forEach(function(it,i){var d=document.createElement("div");d.className="q"+(it.lis?" lis":"");
+var ord=it.o.map(function(_,k){return k}).sort(rand),h="<div>"+(i+1)+". "+it.q+(it.say?S(it.say):"")+"</div><div>";
+ord.forEach(function(k){h+='<button type="button" class="opt" data-k="'+k+'">'+it.o[k]+"</button>"});
+d.innerHTML=h+'</div><div class="fb"></div>';
+d.addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b)return;var k=+b.dataset.k,f=$(".fb",d);if(!d._d){d._d=1;score(k==it.a)}
+if(k==it.a){b.className="opt ok";f.className="fb ok";f.innerHTML="✓ "+it.why+(it.say2?S(it.say2):"")}else{b.className="opt no";f.className="fb no";f.innerHTML="✗ "+(it.w||"Пока не совсем. Попробуйте ещё раз.")}});root.appendChild(d)})}
+function build(id,sents){var root=$("#"+id);sents.forEach(function(s,i){var d=document.createElement("div");d.className="q";var w=s.split(" "),pool=w.map(function(x,k){return{w:x,k:k}}).sort(rand),bl=[];
+d.innerHTML='<div>Build the sentence '+(i+1)+' <span class="ru">(нажимайте на слова по порядку)</span></div><div class="built"></div><div class="pl"></div><div class="fb"></div>';
+var B=$(".built",d),P=$(".pl",d),F=$(".fb",d);
+function draw(){B.innerHTML="";P.innerHTML="";bl.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=t.w;b.onclick=function(){pool.push(bl.splice(j,1)[0]);F.className="fb";draw()};B.appendChild(b)});pool.forEach(function(t,j){var b=document.createElement("button");b.type="button";b.className="tok";b.textContent=t.w;b.onclick=function(){bl.push(pool.splice(j,1)[0]);draw();if(!pool.length)chk()};P.appendChild(b)})}
+function chk(){var t=bl.map(function(x){return x.w}).join(" "),ok=t===s;if(!d._d){d._d=1;score(ok)}
+if(ok){F.className="fb ok";F.innerHTML="✓ "+s+S(s)}else{F.className="fb no";F.innerHTML="✗ Попробуйте ещё раз.";pool=pool.concat(bl);bl=[];setTimeout(draw,900)}}
+draw();root.appendChild(d)})}
+function gd(id,lines,exps){var root=$("#"+id),g=0,gaps=[],txt=[],done=0;
+var html=lines.map(function(l){var t=l[1].replace(/\[([^\]]+)\]/g,function(m,a){var o=a.split("|");gaps.push(o[0]);o=o.slice().sort(rand);
+return '<select data-g="'+(g++)+'"><option value="">…</option>'+o.map(function(x){return"<option>"+x+"</option>"}).join("")+"</select><span class='mk'></span>"});
+txt.push(l[1].replace(/\[([^|\]]+)(?:\|[^\]]*)?\]/g,"$1"));
+return '<div class="ln" data-r="'+l[0]+'"><b>'+l[0]+':</b> <span class="tx">'+t+"</span></div>"}).join("");
+var full=txt.join(" ");
+root.innerHTML='<div class="box">'+html+'<button type="button" class="btn k">Check</button><button type="button" class="btn alt l">🔊 Listen to the whole dialogue</button><br><span class="ru">Скрыть:</span> <button type="button" class="btn alt" data-h="all">Show all</button><button type="button" class="btn alt" data-h="Doctor">Hide Doctor</button><button type="button" class="btn alt" data-h="Patient">Hide Patient</button><div class="fb"></div></div>';
+var F=$(".fb",root);
+$(".k",root).onclick=function(){var sel=[].slice.call(root.querySelectorAll("select")),r=0,bad=[];
+if(sel.some(function(s){return !s.value})){F.className="fb no";F.textContent="Заполните все пропуски и нажмите Check ещё раз.";return}
+sel.forEach(function(s){var i=+s.dataset.g,ok=s.value===gaps[i];if(ok)r++;else bad.push(i);s.nextSibling.textContent=ok?" ✓":" ✗"});
+if(!done){done=1;SC.n+=gaps.length;SC.r+=r;upd()}
+if(!bad.length){F.className="fb ok";F.innerHTML="✓ "+r+" / "+gaps.length+". Excellent! Теперь прочитайте диалог по ролям и поменяйтесь."}
+else{F.className="fb no";F.innerHTML="✗ "+r+" / "+gaps.length+". Исправьте ✗ и нажмите Check ещё раз:<br>"+bad.map(function(i){return"• "+exps[i]}).join("<br>")}};
+$(".l",root).onclick=function(){say(full)};
+root.addEventListener("click",function(e){var h=e.target.closest("[data-h]");if(h){var m=h.dataset.h;[].forEach.call(root.querySelectorAll(".ln"),function(x){x.classList.toggle("blur",m!=="all"&&x.dataset.r===m)});return}
+var ln=e.target.closest(".ln.blur");if(ln)ln.classList.remove("blur")})}
+/* data */
+var FONT="Gill Sans,Trebuchet MS,Calibri,Arial,sans-serif";
+function hs(arr,mode){if(!mode)return"";return arr.map(function(h,i){var a=mode==="c"?' class="hs" data-h="'+i+'" tabindex="0" style="cursor:pointer"':'';return"<g"+a+'><circle cx="'+h[2]+'" cy="'+h[3]+'" r="11" fill="#c8102e"/><text x="'+h[2]+'" y="'+(h[3]+5)+'" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" font-family="'+FONT+'">'+(i+1)+"</text></g>"}).join("")}
+function so(w){return'<svg viewBox="0 0 300 300" role="img" aria-label="Diagram" style="max-width:340px;width:'+(w||"100%")+'">'}
+var AB=[["liver","liver",70,108],["gall bladder","gall bladder",112,125],["duodenum","duodenum",142,140],["pancreas","pancreas",205,128],["stomach","stomach",212,86],["spleen","spleen",260,150],["right kidney","kidney",105,192],["left kidney","kidney",195,192]];
+var CH=[["larynx","larynx",150,42],["windpipe (trachea)","windpipe",150,80],["bronchus","bronchus",130,118],["bronchioles","bronchioles",96,138],["lungs","lungs",88,205],["lobe","lobe",105,166],["heart","heart",168,176],["diaphragm","diaphragm",150,226]];
+var PE=[["kidney","kidney",100,58],["ureter","ureter",118,140],["bladder","bladder",150,208],["urethra","urethra",150,258]];
+function svgAb(h,w){return so(w)+'<ellipse cx="150" cy="140" rx="138" ry="98" fill="#fff" stroke="#012169" stroke-width="3"/><ellipse cx="150" cy="140" rx="126" ry="86" fill="#eef1f8"/><circle cx="150" cy="205" r="15" fill="#dfe5f2" stroke="#012169" stroke-width="2"/><circle cx="150" cy="205" r="5" fill="#fff" stroke="#012169" stroke-width="1.5"/>'+
+'<path d="M38 120 Q46 78 136 70 Q150 72 150 90 Q140 140 100 150 Q50 160 38 120Z" fill="#e8b4bb" stroke="#012169" stroke-width="2"/><ellipse cx="112" cy="125" rx="10" ry="14" fill="#b9d9c0" stroke="#012169" stroke-width="2"/><ellipse cx="142" cy="140" rx="10" ry="15" fill="#f6d7a8" stroke="#012169" stroke-width="2"/>'+
+'<path d="M150 138 Q175 112 205 112 Q238 112 244 126 Q240 138 208 134 Q180 136 158 154Z" fill="#f2e394" stroke="#012169" stroke-width="2"/><ellipse cx="212" cy="88" rx="32" ry="24" fill="#f6d7a8" stroke="#012169" stroke-width="2"/><ellipse cx="260" cy="150" rx="11" ry="26" fill="#c7b6e0" stroke="#012169" stroke-width="2"/>'+
+'<ellipse cx="105" cy="192" rx="20" ry="26" fill="#e5a98d" stroke="#012169" stroke-width="2"/><ellipse cx="195" cy="192" rx="20" ry="26" fill="#e5a98d" stroke="#012169" stroke-width="2"/>'+
+'<text x="14" y="288" font-size="13" fill="#5a6482" font-family="'+FONT+'">R = patient’s right</text><text x="286" y="288" font-size="13" fill="#5a6482" text-anchor="end" font-family="'+FONT+'">L = left</text>'+hs(h.arr,h.mode)+"</svg>"}
+function svgCh(h,w){return so(w)+'<path d="M70 40 Q150 22 230 40 Q252 150 238 262 Q150 285 62 262 Q48 150 70 40Z" fill="#eef1f8" stroke="#012169" stroke-width="3"/>'+
+'<path d="M138 96 Q82 86 70 150 Q64 212 104 226 Q134 230 140 206Z" fill="#d6e6f5" stroke="#012169" stroke-width="2"/><path d="M162 96 Q218 86 230 150 Q236 212 196 226 Q166 230 160 206Z" fill="#d6e6f5" stroke="#012169" stroke-width="2"/>'+
+'<path d="M72 140 Q108 150 139 143 M68 182 Q104 186 140 178 M230 168 Q198 176 161 166" stroke="#012169" stroke-width="1.5" fill="none"/>'+
+'<path d="M124 128 L100 140 M124 128 L104 166 M124 128 L92 120 M176 128 L200 140 M176 128 L204 160 M176 128 L208 120" stroke="#012169" stroke-width="2" fill="none"/>'+
+'<path d="M150 104 L124 128 M150 104 L176 128" stroke="#012169" stroke-width="5" stroke-linecap="round" fill="none"/>'+
+'<rect x="146" y="50" width="8" height="56" rx="3" fill="#fff" stroke="#012169" stroke-width="2"/><rect x="140" y="34" width="20" height="16" rx="5" fill="#fff" stroke="#012169" stroke-width="2"/>'+
+'<ellipse cx="166" cy="172" rx="22" ry="28" transform="rotate(15 166 172)" fill="#e8b4bb" stroke="#012169" stroke-width="2"/><path d="M64 236 Q150 190 236 236" stroke="#c8102e" stroke-width="4" fill="none"/>'+hs(h.arr,h.mode)+"</svg>"}
+function svgPe(h,w){return so(w)+'<path d="M62 150 Q36 230 112 268 M238 150 Q264 230 188 268" stroke="#8fa5d9" stroke-width="12" stroke-linecap="round" fill="none"/>'+
+'<ellipse cx="100" cy="58" rx="20" ry="30" transform="rotate(-15 100 58)" fill="#e5a98d" stroke="#012169" stroke-width="2"/><ellipse cx="200" cy="58" rx="20" ry="30" transform="rotate(15 200 58)" fill="#e5a98d" stroke="#012169" stroke-width="2"/>'+
+'<path d="M104 88 Q112 150 134 190 M196 88 Q188 150 166 190" stroke="#012169" stroke-width="4" fill="none"/>'+
+'<rect x="146" y="230" width="8" height="48" rx="3" fill="#fff" stroke="#012169" stroke-width="2"/><ellipse cx="150" cy="208" rx="34" ry="26" fill="#f6d7a8" stroke="#012169" stroke-width="2.5"/>'+
+'<text x="150" y="294" font-size="12" fill="#5a6482" text-anchor="middle" font-family="'+FONT+'">to the outside</text>'+hs(h.arr,h.mode)+"</svg>"}
+/* words: key -> [IPA, Russian, model sentence] */
+var W={
+"liver":["/ˈlɪv·ə/","печень","The liver is on the right side."],
+"gall bladder":["/ˈɡɔːl ˌblæd·ə/","желчный пузырь","The gall bladder is a small organ under the liver."],
+"duodenum":["/ˌdjuː·əˈdiː·nəm/","двенадцатиперстная кишка","The duodenum is next to the pancreas."],
+"pancreas":["/ˈpæŋ·kri·əs/","поджелудочная железа (обычного названия нет)","The pancreas is behind the stomach."],
+"stomach":["/ˈstʌm·ək/","желудок; «ch» читается как [k]","The stomach is on the left."],
+"spleen":["/spliːn/","селезёнка","The spleen is on the left, under the ribs."],
+"kidney":["/ˈkɪd·ni/","почка (их две: kidneys)","We have two kidneys, one on each side."],
+"heart":["/hɑːt/","сердце","The heart is in the chest."],
+"lungs":["/lʌŋz/","лёгкие (lung — одно лёгкое)","The left lung has two lobes. The right lung has three."],
+"lobe":["/ləʊb/","доля (лёгкого)","Each lung is divided into lobes."],
+"larynx":["/ˈlær·ɪŋks/","гортань","The larynx is at the top of the windpipe."],
+"windpipe":["/ˈwɪnd·paɪp/","трахея (= trachea /trəˈkiː·ə/)","The windpipe is also called the trachea."],
+"bronchus":["/ˈbrɒŋ·kəs/","бронх (мн. ч. bronchi)","The windpipe divides into the right and left bronchus."],
+"bronchioles":["/ˈbrɒŋ·ki·əʊlz/","бронхиолы","The bronchioles are the small airways in the lungs."],
+"airways":["/ˈeə·weɪz/","дыхательные пути","The airways take air to the lungs."],
+"diaphragm":["/ˈdaɪ·ə·fræm/","диафрагма; «g» не читается","The diaphragm separates the chest from the abdomen."],
+"bladder":["/ˈblæd·ə/","мочевой пузырь","The bladder is in the pelvis."],
+"ureter":["/jʊəˈriː·tə/","мочеточник (два, по одному с каждой стороны)","Each kidney is connected to the bladder by a ureter."],
+"urethra":["/jʊəˈriː·θrə/","мочеиспускательный канал (один, наружу)","Urine passes down the urethra to the outside."],
+"urine":["/ˈjʊə·rɪn/","моча","The ureters carry the urine to the bladder."],
+"empty your bladder":["/ˈemp·ti jɔː ˈblæd·ə/","опорожнить мочевой пузырь","You decide when to empty your bladder."]};
+$("#p_ab").innerHTML=svgAb({arr:AB,mode:"c"});$("#p_ch").innerHTML=svgCh({arr:CH,mode:"c"});$("#p_pe").innerHTML=svgPe({arr:PE,mode:"c"});
+var HOT={ab:AB,ch:CH,pe:PE};
+document.addEventListener("click",function(e){var h=e.target.closest(".hs");if(!h)return;var d=h.closest(".dia"),a=HOT[d.dataset.pic][+h.dataset.h],w=W[a[1]];say(a[0]);$(".info",d).innerHTML="<b style='font-size:1.4rem'>"+(+h.dataset.h+1)+". "+a[0]+"</b> "+S(a[0])+"<br>"+w[0]+"<br><span class='ru'>"+w[1]+"</span><br><i>"+w[2]+"</i>"+S(w[2])});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.classList&&e.target.classList.contains("hs"))e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}))});
+function tab(id,keys){$("#"+id).innerHTML="<tr><th>Word</th><th>Russian</th><th>Model sentence</th></tr>"+keys.map(function(k){var w=W[k];return"<tr><td><b>"+k+"</b>"+S(k)+"<br><small>"+w[0]+"</small></td><td class='ru'>"+w[1]+"</td><td><i>"+w[2]+"</i>"+S(w[2])+"</td></tr>"}).join("")}
+tab("t_ab",["liver","gall bladder","duodenum","pancreas","stomach","spleen","kidney"]);
+tab("t_ch",["heart","lungs","lobe","airways","larynx","windpipe","bronchus","bronchioles","diaphragm"]);
+tab("t_pe",["bladder","ureter","urethra","urine","empty your bladder"]);
+$("#pd").innerHTML="<tr><th>Patient word</th><th>Doctor word</th><th></th></tr>"+[["liver","hepatic","hepatic disease = disease of the liver","печёночный"],["kidney","renal","renal disease = disease of the kidney","почечный"],["stomach","gastric","gastric pain","желудочный"],["lung","pulmonary","pulmonary disease","лёгочный"],["windpipe","trachea","The windpipe is also called the trachea.","трахея"],["small bowel · large bowel","small intestine · large intestine","bowel = intestine","тонкая и толстая кишка"],["back passage","anus and rectum","Patients: “back passage”.","задний проход и прямая кишка"]].map(function(r){return"<tr><td><b>"+r[0]+"</b>"+S(r[0])+"</td><td><i>"+r[1]+"</i>"+S(r[1])+"</td><td><i>"+r[2]+"</i><br><span class='ru'>"+r[3]+"</span></td></tr>"}).join("");
+$("#pn").innerHTML=[["pancreas","/ˈpæŋ·kri·əs/","«c» читается как [k]: ПАН-кри-эс"],["duodenum","/ˌdjuː·əˈdiː·nəm/","ударение на третьем слоге: дью-о-ДИ-нум"],["diaphragm","/ˈdaɪ·ə·fræm/","«gm» — g не читается: ДАЙ-а-фрэм"],["ureter · urethra","/jʊəˈriː·tə/ · /jʊəˈriː·θrə/","в urethra звук [θ] (язык между зубами): ю-РИ-тэ · ю-РИ-сра"],["bronchus","/ˈbrɒŋ·kəs/","«ch» читается как [k]: БРОН-кэс"]].map(function(r){return"<tr><td><b>"+r[0]+"</b>"+S(r[0].split(" · ")[0])+"</td><td>"+r[1]+"</td><td class='ru'>"+r[2]+"</td></tr>"}).join("");
+/* 1 review */
+["Where does it hurt?","Does the pain go anywhere else?","How long does it last?"].forEach(function(t,i){$("#r"+(i+1)).innerHTML=S(t)});
+mcq("q1",[
+{q:"___ does it hurt?",o:["Where","Where it","What it"],a:0,why:"<b>Where does it hurt?</b> — после where нужен does.",say2:"Where does it hurt?"},
+{q:"I’ve got a pain in ___ chest.",o:["my","the","—"],a:0,why:"Перед частью тела: <b>my / your / his</b>.",say2:"I’ve got a pain in my chest."},
+{q:"The pain goes ___ my arm.",o:["down","in","on"],a:0,why:"Боль, которая идёт вниз: <b>goes down my arm</b>.",say2:"The pain goes down my arm."},
+{q:"🔊 Listen and choose the word.",say:"armpit",lis:1,o:["armpit","elbow","groin"],a:0,why:"<b>Armpit</b> — подмышка (axilla)."}]);
+/* 2 lead-in */
+$("#li").innerHTML=[["Which organs do you talk about most with your patients?","I often talk about the ___ and the ___.","С какими органами вы чаще всего работаете?"],["When do patients ask “What is that organ?”","They ask when ___.","Когда пациенты спрашивают, что это за орган?"],["Which organ word is hard for you to say?","The word ___ is hard for me.","Какое слово вам трудно произносить?"]].map(function(r,i){return"<tr><td><b>"+(i+1)+". "+r[0]+"</b>"+S(r[0])+"<br><i>"+r[1]+"</i></td><td class='ru'>"+r[2]+"</td></tr>"}).join("");
+/* 4 reading */
+$("#rp").innerHTML=svgAb({arr:[],mode:""},"31%")+svgCh({arr:[],mode:""},"31%")+svgPe({arr:[],mode:""},"31%");
+var RD=["The abdomen has many organs. The <b>liver</b> is on the right side. The <b>gall bladder</b> is under the liver. The <b>stomach</b> is on the left. The <b>spleen</b> is on the left too, under the ribs. The <b>pancreas</b> is behind the stomach. The two <b>kidneys</b> are at the back, one on each side.",
+"The chest is above the abdomen. The <b>diaphragm</b> separates them. In the chest there are the <b>heart</b> and two <b>lungs</b>. Air goes down the <b>windpipe</b> into the lungs. The right lung has three <b>lobes</b> and the left lung has two.",
+"The <b>bladder</b> is in the <b>pelvis</b>. Two long tubes, the <b>ureters</b>, carry the urine from the kidneys to the bladder. The urine is stored in the bladder. Then it goes down the <b>urethra</b> to the outside."];
+$("#rt").innerHTML=RD.map(function(p,i){var pl=p.replace(/<[^>]+>/g,"");return"<p class='hl'><b>"+(i+1)+".</b> "+p+S(pl)+"</p>"}).join("");
+$("#rg").innerHTML=[["abdomen","живот (брюшная полость)"],["separate","отделять"],["lobe","доля"],["ribs","рёбра"],["tube","трубка, канал"],["carry","переносить, нести"],["store","хранить"],["outside","наружу"]].map(function(r){return"<tr><td><b>"+r[0]+"</b>"+S(r[0])+"</td><td class='ru'>"+r[1]+"</td></tr>"}).join("");
+mcq("q4",[
+{q:"The liver is on the right side.",o:["True","False"],a:0,why:"Верно: <b>печень справа</b>.",say2:"The liver is on the right side."},
+{q:"The spleen is on the right.",o:["True","False"],a:1,why:"Неверно: селезёнка <b>слева</b>, под рёбрами.",say2:"The spleen is on the left, under the ribs."},
+{q:"The right lung has three lobes.",o:["True","False"],a:0,why:"Верно: справа <b>три</b> доли, слева две.",say2:"The right lung has three lobes."},
+{q:"The pancreas is in the pelvis.",o:["True","False"],a:1,why:"Неверно: поджелудочная железа <b>за желудком</b>, в брюшной полости.",say2:"The pancreas is behind the stomach."}]);
+mcq("q4b",[
+{q:"What separates the chest from the abdomen?",o:["the diaphragm","the windpipe","the bladder"],a:0,why:"<b>Diaphragm</b> — диафрагма отделяет грудную клетку от живота.",say2:"The diaphragm separates the chest from the abdomen."},
+{q:"What do the ureters carry?",o:["urine","air","food"],a:0,why:"<b>Ureters</b> несут мочу от почек к мочевому пузырю.",say2:"The ureters carry urine from the kidneys to the bladder."},
+{q:"Where does the urine leave the body?",o:["through the urethra","through the windpipe","through the ureters"],a:0,why:"Моча выходит наружу через <b>urethra</b>.",say2:"The urine goes down the urethra to the outside."}]);
+var RQ=[["Where is the spleen?","The spleen is on the left, under the ribs."],["What is in the chest?","In the chest there are the heart and the lungs."],["How does the urine go from the kidneys to the outside?","It goes down the ureters to the bladder. Then it goes down the urethra to the outside."]];
+$("#rq").innerHTML=RQ.map(function(r,i){return"<div class='q'><b>"+(i+1)+". "+r[0]+"</b>"+S(r[0])+"<br><button type='button' class='btn alt rqb' data-i='"+i+"'>Show model</button><div class='rqa' style='display:none'><i>"+r[1]+"</i>"+S(r[1])+"</div></div>"}).join("");
+$("#rq").addEventListener("click",function(e){var b=e.target.closest(".rqb");if(!b)return;var a=b.nextElementSibling,o=a.style.display==="none";a.style.display=o?"block":"none";b.textContent=o?"Hide model":"Show model";if(o)say(RQ[+b.dataset.i][1])});
+/* 5 practice */
+function lab(id,items,extra){var root=$("#"+id),done=0,opts=items.map(function(x){return x[1]}).concat(extra).sort(rand),arr=items.map(function(x){return[x[1],x[1],x[2],x[3]]});
+var rows=items.map(function(x,i){return"<tr><td><b>"+(i+1)+"</b></td><td><select data-i='"+i+"'><option value=''>…</option>"+opts.map(function(o){return"<option>"+o+"</option>"}).join("")+"</select><span class='mk'></span></td></tr>"}).join("");
+root.innerHTML="<div class='dia'><div>"+svgAb({arr:arr,mode:"n"})+"</div><div><table>"+rows+"</table><button type='button' class='btn k'>Check</button><div class='fb'></div></div></div>";
+var F=$(".fb",root);
+$(".k",root).onclick=function(){var sel=[].slice.call(root.querySelectorAll("select"));
+if(sel.some(function(s){return !s.value})){F.className="fb no";F.textContent="Заполните все номера и нажмите Check ещё раз.";return}
+var r=0,bad=[];sel.forEach(function(s){var i=+s.dataset.i,ok=s.value===items[i][0];if(ok)r++;else bad.push(i);s.nextSibling.textContent=ok?" ✓":" ✗"});
+if(!done){done=1;SC.n+=items.length;SC.r+=r;upd()}
+if(!bad.length){F.className="fb ok";F.innerHTML="✓ "+r+" / "+items.length+". Excellent! Теперь назовите каждый орган и скажите, где он находится."}
+else{F.className="fb no";F.innerHTML="✗ "+r+" / "+items.length+". Исправьте ✗ и нажмите Check ещё раз. Подсказка: слова и картинка в разделе 3."}}}
+lab("lab",[["liver","liver",70,108],["gall bladder","gall bladder",112,125],["pancreas","pancreas",205,128],["stomach","stomach",212,86],["spleen","spleen",260,150],["kidney","kidney",105,192]],["duodenum","heart"]);
+mcq("q5",[
+{q:"Hepatic disease = disease of the ___.",o:["liver","kidney","stomach"],a:0,why:"<b>Hepatic</b> = печёночный: <i>hepatic disease</i> = <i>disease of the liver</i>.",say2:"Hepatic disease is disease of the liver."},
+{q:"What does a doctor call the <i>windpipe</i>?",o:["trachea","larynx","bronchus"],a:0,why:"<b>Windpipe</b> = <i>trachea</i>.",say2:"The windpipe is also called the trachea."},
+{q:"Which tube goes from the kidney to the bladder?",o:["the ureter","the urethra","the windpipe"],a:0,why:"<b>Ureter</b> идёт от почки к мочевому пузырю. <b>Urethra</b> — от пузыря наружу.",say2:"The ureter goes from the kidney to the bladder."},
+{q:"Small intestine = small ___.",o:["bowel","lobe","airway"],a:0,why:"<b>Bowel = intestine</b>: <i>small bowel</i> = <i>small intestine</i>.",say2:"The small bowel is the small intestine."}]);
+build("q5",["The right lung has three lobes.","The ureters carry urine from the kidneys to the bladder."]);
+/* 6 listening */
+mcq("q6",[
+{q:"🔊 Listen. Which organ is it?",say:"It is under the liver.",lis:1,o:["gall bladder","spleen","heart"],a:0,why:"<b>Gall bladder</b> — желчный пузырь, он под печенью.",say2:"It is under the liver."},
+{q:"🔊 Listen. Which organ is it?",say:"It is on the left, under the ribs.",lis:1,o:["spleen","liver","bladder"],a:0,why:"<b>Spleen</b> — селезёнка, слева под рёбрами.",say2:"It is on the left, under the ribs."},
+{q:"🔊 Listen. Which part is it?",say:"Air goes down this tube to the lungs.",lis:1,o:["windpipe","urethra","duodenum"],a:0,why:"<b>Windpipe</b> — трахея: воздух идёт по ней в лёгкие.",say2:"Air goes down this tube to the lungs."},
+{q:"🔊 Listen. Which part is it?",say:"It separates the chest from the abdomen.",lis:1,o:["diaphragm","pancreas","kidney"],a:0,why:"<b>Diaphragm</b> — диафрагма отделяет грудную клетку от живота.",say2:"It separates the chest from the abdomen."},
+{q:"🔊 Listen. Which tube is it?",say:"It carries urine from the kidney to the bladder.",lis:1,o:["ureter","urethra","windpipe"],a:0,why:"<b>Ureter</b> — мочеточник. <i>Urethra</i> — канал от пузыря наружу.",say2:"It carries urine from the kidney to the bladder."},
+{q:"🔊 Listen. Right or wrong?",say:"The left lung has three lobes.",lis:1,o:["Right","Wrong"],a:1,why:"Неверно: у левого лёгкого <b>две</b> доли, у правого три.",say2:"The left lung has two lobes."},
+{q:"🔊 Listen. Right or wrong?",say:"The pancreas is behind the stomach.",lis:1,o:["Right","Wrong"],a:0,why:"Верно: поджелудочная железа <b>за желудком</b>.",say2:"The pancreas is behind the stomach."}]);
+/* 7 dialogues */
+gd("da",[["Patient","Doctor, where is my bladder?"],["Doctor","It is in your [pelvis|chest|back]."],["Patient","And how does the urine get there?"],["Doctor","Two long tubes, the [ureters|urethra|lungs], carry the urine from the [kidneys|lungs|ribs] to the bladder."],["Patient","And how does it get out?"],["Doctor","It goes down another tube, the [urethra|ureter], to the outside."]],
+["Мочевой пузырь находится в тазу: <i>pelvis</i>.","<i>Ureters</i> — мочеточники, их два.","Мочеточники идут от почек: <i>kidneys</i>.","<i>Urethra</i> — один канал, он ведёт наружу."]);
+gd("db",[["Patient","Doctor, what is the diaphragm?"],["Doctor","It is a [muscle|bone|tube] under the lungs. It helps you [breathe|breath|breathing]."],["Patient","And where does the air go?"],["Doctor","The air goes down the [windpipe|bladder|liver] into your [lungs|kidneys]."],["Patient","How many lobes are in my lungs?"],["Doctor","The right lung has [three|two] lobes and the left lung has [two|three]."]],
+["Диафрагма — мышца: <i>muscle</i>.","После <i>helps you</i> — глагол без to: <i>breathe</i> (глагол), <i>breath</i> — существительное «дыхание».","Воздух идёт вниз по трахее: <i>windpipe</i>.","Воздух идёт в лёгкие: <i>lungs</i>.","Справа три доли: <i>three</i>.","Слева две доли: <i>two</i>."]);
+/* 8 speaking */
+var OC=[["liver","печень","The liver is on the right side of the abdomen. It is a big organ.","right · big"],["gall bladder","желчный пузырь","The gall bladder is a small organ under the liver.","small · under the liver"],["stomach","желудок","The stomach is on the left. Food goes into the stomach.","left · food"],["pancreas","поджелудочная железа","The pancreas is behind the stomach. It helps you digest food.","behind · digest"],["spleen","селезёнка","The spleen is on the left, under your ribs. It cleans your blood.","left · ribs · blood"],["kidneys","почки","We have two kidneys, one on each side, at the back. They clean the blood.","two · back · blood"],["lungs","лёгкие","The lungs are in the chest. They help you breathe.","chest · breathe"],["windpipe","трахея","The windpipe is the tube to your lungs. Air goes down the windpipe.","tube · air"],["diaphragm","диафрагма","The diaphragm is a muscle under the lungs. It helps you breathe.","muscle · under"],["bladder","мочевой пузырь","The bladder is in the pelvis. It stores urine until you empty it.","pelvis · urine"],["ureters","мочеточники","The ureters are two tubes. They carry urine from the kidneys to the bladder.","two tubes · carry"],["urethra","мочеиспускательный канал","The urethra is a tube. Urine passes down the urethra to the outside.","tube · outside"]];
+var oi=0,sh=0;
+function cue(){var l=$("#lvl").value,q=OC[oi],h="<small class='ru'>Card "+(oi+1)+" / "+OC.length+" · Explain to a patient:</small><br>";
+if(l==1)h+="<b style='font-size:1.5rem'>"+q[0]+"</b>"+S(q[0])+"<br><small class='ru'>"+q[1]+"</small><br><i>The "+q[0]+" is ___. It ___.</i><br><small>"+q[3]+"</small>";
+else if(l==2)h+="<b style='font-size:1.5rem'>"+q[0]+"</b>";else h+="<b style='font-size:1.5rem'>"+q[1]+"</b>";
+$("#cue").innerHTML=h;$("#mod").style.display=sh?"block":"none";$("#mod").innerHTML=q[2]+S(q[2])}
+$("#lvl").onchange=function(){sh=0;cue()};
+$("#nx").onclick=function(){oi=(oi+1)%OC.length;sh=0;cue()};
+$("#pv").onclick=function(){oi=(oi+OC.length-1)%OC.length;sh=0;cue()};
+$("#sm").onclick=function(){sh=!sh;cue();if(sh)say(OC[oi][2])};
+cue();
+var SIT=[["Пациент спрашивает: «Что такое поджелудочная железа? Она в желудке?» Объясните простыми словами.","pancreas · behind · stomach · digest","What is the pancreas? Is it in my stomach? / No, it is behind your stomach. / It helps you digest food."],
+["Пациенту делают снимок грудной клетки. Он спрашивает, что там находится. Объясните.","chest · heart · lungs · windpipe","What is in my chest? / In your chest there are the heart and two lungs. / Air goes down the windpipe into the lungs."],
+["Пациент идёт на УЗИ живота и спрашивает, какие органы там находятся. Назовите пять органов.","abdomen · liver · spleen · pancreas · kidneys","Which organs are in my abdomen? / There are the liver, the stomach, the spleen, the pancreas and the kidneys."],
+["Пациент спрашивает, как моча выходит из организма. Объясните путь от почек до наружу.","kidneys · ureters · bladder · urethra","How does the urine leave my body? / It goes from the kidneys down the ureters to the bladder. / Then it goes down the urethra to the outside."],
+["Пациентка спрашивает, чем отличаются правое и левое лёгкое. Объясните.","right lung · left lung · lobes","Is my left lung the same as my right lung? / No. The right lung has three lobes. / The left lung has two lobes."]];
+var si=0,swp=0;
+function sit(){var l=$("#sl").value,s=SIT[si],h="<small class='ru'>Situation "+(si+1)+" / "+SIT.length+" · You are the <b>"+(swp?"patient":"doctor")+"</b></small><br><b>"+s[0]+"</b>";
+if(l<3)h+="<br><small>"+s[1]+"</small>";
+if(l==1)h+="<br><small><i>"+s[2].split(" / ").join("<br>")+"</i></small>"+S(s[2].split(" / ").join(". "));
+$("#sit").innerHTML=h}
+$("#sl").onchange=sit;
+$("#sn").onclick=function(){si=(si+1)%SIT.length;swp=0;sit()};
+$("#sb").onclick=function(){si=(si+SIT.length-1)%SIT.length;swp=0;sit()};
+$("#sr").onclick=function(){si=Math.floor(Math.random()*SIT.length);swp=0;sit()};
+$("#sw").onclick=function(){swp=!swp;sit()};
+sit();
+var EX="I had a patient with a problem with the kidney. I explained: The kidneys are at the back, one on each side. They clean the blood. The patient asked: “Where does the urine go?” I said: “It goes down the ureters to the bladder.”";
+$("#mdl").onclick=function(){var m=$("#mdt");m.style.display="block";m.innerHTML=EX+S(EX);say(EX)};
+/* 9 traps */
+var TR=[["The pain goes in my arm.","The pain goes down my arm.","Для распространения боли: goes up into / down / into, не просто in."],
+["I have pain in stomach.","I have a pain in my stomach.","Перед частью тела нужен my / your. Конкретная боль: a pain; общая: stomach pain."],
+["Where it hurts?","Where does it hurt?","Вопрос: where + does + it + глагол без -s."],
+["The pain is on the chest.","The pain is in my chest.","Боль в груди: in my chest; поперёк груди: across my chest."],
+["I have a lump in groin.","I have a lump in my groin.","Перед частью тела нужно my / your / his."],
+["Show me where hurts you.","Show me where it hurts.","В английском нужно подлежащее it: where it hurts."]];
+$("#tr").insertAdjacentHTML("beforeend",TR.map(function(t){return"<tr><td><span style='color:var(--red)'>✗ "+t[0]+"</span></td><td><b>✓ "+t[1]+"</b>"+S(t[1])+"</td><td class='ru'>"+t[2]+"</td></tr>"}).join(""));
+var di=0,ds=0;
+function dr(){$("#dr").innerHTML="<small class='ru'>"+(di+1)+" / "+TR.length+" · Say the correct sentence:</small><br><b style='color:var(--red)'>"+TR[di][0]+"</b>"+(ds?"<br><b>✓ "+TR[di][1]+"</b>"+S(TR[di][1])+"<br><span class='ru'>"+TR[di][2]+"</span>":"")}
+$("#drs").onclick=function(){ds=1;dr();say(TR[di][1])};
+$("#drn").onclick=function(){di=(di+1)%TR.length;ds=0;dr()};
+$("#drb").onclick=function(){di=(di+TR.length-1)%TR.length;ds=0;dr()};
+dr();
+/* nav, timer */
+var ST=[["s1","1 Review",4],["s2","2 Lead-in",3],["s3","3 Words",8],["s4","4 Reading",10],["s5","5 Practice",6],["s6","6 Listening",5],["s7","7 Dialogues",7],["s8","8 Speaking",12],["s9","9 Mistakes",3],["s10","10 Finish",2]];
+$("#nav").innerHTML=ST.map(function(s){return'<a href="#'+s[0]+'" id="n'+s[0]+'">'+s[1]+" · "+s[2]+"′</a>"}).join(" ");
+var tt=null,sec=0;
+$("#go").onclick=function(){if(tt){clearInterval(tt);tt=null;$("#go").textContent="▶ Timer";return}
+tt=setInterval(function(){sec++;var m=Math.floor(sec/60);$("#clk").textContent=m+":"+("0"+sec%60).slice(-2);var c=0,k=0;ST.forEach(function(s,i){c+=s[2];if(m>=c-s[2]&&m<c)k=i});ST.forEach(function(s,i){$("#n"+s[0]).className=i==k?"on":""})},1000);$("#go").textContent="⏸ Pause"};
+if(!OK){[].forEach.call(document.querySelectorAll(".l"),function(x){x.style.display="none"})}
+})();
+</script></body></html>

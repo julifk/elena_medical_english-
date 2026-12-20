@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Forest and the Market · English A1 · episode 3</title>
+<style>
+:root{--bg:#f3f6f1;--ink:#1d2b24;--moss:#2f5d46;--bark:#7a4e2d;--card:#fff;--ok:#1f7a4d;--bad:#b3392f;--line:#cfdccf}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16201a;--ink:#e8efe9;--moss:#8fcfae;--bark:#d9a374;--card:#202d25;--ok:#77d9a4;--bad:#ff8f84;--line:#385041}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:2rem;margin:.3em 0 0;color:var(--moss)}
+h2{font-size:1.35rem;color:var(--bark);margin:0 0 .4em}
+.sub{color:var(--bark);margin:0 0 1em}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.ru{font-family:system-ui,sans-serif;font-size:.9rem;opacity:.8}
+button{font:inherit;cursor:pointer;border:1px solid var(--moss);background:transparent;color:var(--moss);border-radius:6px;padding:4px 10px;margin:2px}
+button.on,button:hover{background:var(--moss);color:var(--card)}
+button:focus-visible{outline:3px solid var(--bark)}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;display:flex;justify-content:space-between;align-items:center}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.w{border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.w b{display:block}
+.line{margin:.3em 0;cursor:pointer}.line b{color:var(--moss)}
+.q{margin:14px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.fb{font-family:system-ui,sans-serif;font-size:.92rem;margin-top:4px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.frame{background:var(--bg);border-left:4px solid var(--moss);padding:6px 12px;margin:8px 0}
+.role{border:2px solid var(--moss);border-radius:8px;padding:8px 12px;margin:8px 0}
+
+body{background:linear-gradient(180deg,#dcebd6 0,var(--bg) 220px)}
+@media (prefers-color-scheme:dark){body{background:linear-gradient(180deg,#0f1a13 0,var(--bg) 220px)}}
+h1::before{content:"🌲🌳🌲 ";font-size:1.4rem}
+h1::after{content:" 🐺";font-size:1.6rem}
+.sub::after{content:" 🍄 🐟 🧂"}
+section{border-left:6px solid var(--moss);box-shadow:0 2px 0 var(--line);position:relative}
+section:nth-of-type(1) h2::before{content:"🍃 "}
+section:nth-of-type(2) h2::before{content:"🍄 "}
+section:nth-of-type(3) h2::before{content:"🎬 "}
+section:nth-of-type(4) h2::before{content:"🌿 "}
+section:nth-of-type(5) h2::before{content:"🦊 "}
+section:nth-of-type(6) h2::before{content:"🏡 "}
+.w{background:linear-gradient(135deg,transparent,rgba(47,93,70,.08))}
+.role{background:rgba(143,207,174,.12);border-style:dashed}
+.frame{border-left-color:var(--bark)}
+input{font:inherit;width:5.5em;border:1px solid var(--moss);border-radius:6px;padding:2px 6px;background:var(--card);color:var(--ink)}
+
+select{font:inherit;max-width:100%;margin-top:4px;background:var(--card);color:var(--ink);border:1px solid var(--moss);border-radius:6px}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar{top:env(safe-area-inset-top,0px)}
+.pic{text-align:center;cursor:pointer}.pic svg{display:block;margin:0 auto 4px}
+.pic.ok{border-color:var(--ok)}.pic.no{border-color:var(--bad)}
+button.tw{padding:6px 12px}button:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+<main>
+<div class="bar"><span class="ru">Нажимайте на слова и предложения, чтобы услышать их.</span><span id="sbox"><select id="spd" aria-label="Speed"><option value="0.7">Slow</option><option value="0.85" selected>Normal</option><option value="1">Fast</option></select> <button id="snd" aria-pressed="true" class="on">🔊 British sound: ON</button></span></div>
+<h1>The Forest and the Market</h1>
+<p class="sub">English A1 · 60 minutes · episode 3: the glow, the mark, the promise</p>
+<p class="ru" id="nosnd" style="display:none">⚠ В этом браузере нет звука. Лучше всего звук работает в Microsoft Edge на компьютере.</p>
+<p class="ru">Звук лучше всего работает в Microsoft Edge на компьютере. Кнопку «British sound» можно выключить и включить в любой момент.</p>
+
+<section><h2>1. Recap (4 min)</h2>
+<div class="role">▶ “Previously on…” · Start <input value="" placeholder="0:00" aria-label="start"> Stop <input value="" placeholder="0:00" aria-label="stop"></div>
+<div class="frame">Retell last time’s story: <i>First, … Then, … At the end, …</i> · Why is Da afraid of Khan? · What is the book? · What is the new vessel?<br><b>Think:</b> Who is the new vessel? <i>I think… · Maybe…</i> <span class="ru">Сегодня вы узнаете ответ.</span></div></section>
+
+<section><h2>2. Pre-listening (8 min): guess the words</h2>
+<p class="ru">Угадайте значение про себя. Нажмите на карточку: услышите слово и увидите перевод.</p>
+<div class="words" id="words"></div>
+<h3>Quick check</h3><div id="q-vocab"></div>
+<h3>Match the pictures</h3>
+<p class="ru">Нажмите на слово внизу, потом на картинку.</p>
+<div class="words" id="pics"></div><div id="mbank"></div></section>
+
+<section><h2>3. Watch the video (14 min)</h2>
+<p class="ru">Четыре части. Перед каждой — прочитайте задание. Смотрите 2–3 раза. Потом отвечайте.</p><div id="parts"></div>
+<h3>After watching: what happened?</h3><div id="q-after"></div></section>
+
+<section><h2>4. Grammar (16 min)</h2>
+<div class="frame"><b>1. Past simple:</b> glow → <b>glowed</b> · want → <b>wanted</b> · fall → <b>fell</b> · break → <b>broke</b> · find → <b>found</b><br><i>You glowed. · I fell and it broke. · It found a new vessel.</i><br><b>No (−):</b> <b>didn’t</b> + verb: <i>I didn’t know. · I didn’t do anything.</i><br><b>?</b> <b>did</b> + verb: <i>What did you do to me?</i> · <i>What happened?</i> <span class="ru">(после did / didn’t глагол не меняется)</span></div>
+<div class="frame"><b>2. can · can’t · couldn’t:</b> <i>I can’t leave. · You can’t go back to normal. · I couldn’t save your book.</i> <span class="ru">can’t = не могу · couldn’t = не смог (в прошлом)</span></div>
+<div class="frame"><b>3. will · won’t:</b> <i>I’ll be back soon. · They will hunt you down. · You won’t go away, will you?</i> <span class="ru">will = будет / сделаю (обещание, будущее) · won’t = не будет / не сделаю</span></div>
+<div class="frame"><b>4. Orders:</b> <i>Get out! · Stay here. · Come with me. · Just wait and see.</i> · <b>Don’t</b> + verb: <i>Don’t come in here. · Don’t worry.</i></div>
+<div class="frame"><b>5. need to · want to · has got to:</b> <i>You need to leave. · My family needs me. · I didn’t want to hurt you. · Ren has got to fight!</i> <span class="ru">need to / want to + глагол. He / she / it → needs.</span></div>
+<div class="frame"><b>6. Questions:</b> <i>Who are you? · What’s happening? · Why are you staring at me? · What did you do to me?</i> <span class="ru">What’s happening? — что происходит сейчас (be + -ing).</span></div>
+<h3>A. Past simple</h3><div id="q-g1"></div>
+<h3>B. can · can’t · couldn’t · will · won’t</h3><div id="q-g2"></div>
+<h3>C. Orders and need to</h3><div id="q-g3"></div>
+<h3>D. Questions</h3><div id="q-g4"></div>
+<h3>E. Fill the dialogue</h3><p class="ru">Выберите слово в каждом пропуске и нажмите Check. Потом прочитайте диалог вслух по ролям.</p><div id="gap"></div></section>
+
+<section><h2>5. Speaking (14 min)</h2>
+<h3>A. Interesting questions (5 min)</h3>
+<p class="ru">Выберите 3–4 вопроса. Нажмите на вопрос — услышите его. Отвечайте 2–3 предложениями.</p>
+<div id="iq"></div>
+<div class="frame"><i>I think… because… · In my opinion… · I would… because… · First I…, then I… · I agree / I disagree because…</i></div>
+<h3>B. Past simple chain (3 min)</h3>
+<div class="frame">Tell the story. Use <b>fell · broke · glowed · didn’t know · found</b>.<br><i>First, Ren … Then, … After that, … At the end, …</i><br>Questions: What did Ren do? · What didn’t Ren know? · What did Ren say to Baynan?</div>
+<h3>C. Role-play: Ren and Baynan (3 min)</h3>
+<div class="frame"><b>Ren:</b> Don’t come in here! · <b>Baynan:</b> Why? · <b>Ren:</b> I’m marked. I don’t want to… · <b>Baynan:</b> You won’t… · <b>Ren:</b> We’ll find each other again. Don’t… <i>Swap roles. Then change the words and make your own dialogue.</i></div>
+<h3>D. Advice and predictions (3 min)</h3>
+<div class="frame"><b>Advice:</b> <i>You should… · You shouldn’t… · Don’t… · Why don’t you…?</i> Give advice to Ren, Baynan, Dad or the commander.<br><b>Predict:</b> Will the commander hang Ren? Will Baynan help? Will Dar help? <i>I think… will… · I don’t think… will… · Maybe…</i></div></section>
+
+<section><h2>6. Retell plan (4 min)</h2>
+<p class="ru">Нажмите на слово — услышите и увидите перевод.</p>
+<div class="words" id="bank"></div>
+<div class="frame"><b>Plan:</b> 1. Someone sees Ren glow. · 2. The spirit and the mark. · 3. Ren and Baynan: the promise. · 4. The commander and the end.</div>
+<h3>I can…</h3><div id="can"></div>
+<p class="ru">Домашнее задание: пересказ эпизода, 6–8 предложений (на листочке или запись на телефон). Используйте past simple и одно предложение с will / won’t.</p></section>
+</main>
+<script>
+var sound=true,rate=.85;
+var snd=document.getElementById("snd"),spd=document.getElementById("spd"),sbox=document.getElementById("sbox");
+var HAS=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance),voice=null;
+if(!HAS){sbox.style.display="none";document.getElementById("nosnd").style.display="block"}
+function pick(){if(!HAS)return;var v=speechSynthesis.getVoices().filter(function(x){return /^en[-_]GB/i.test(x.lang)});voice=null;[/natural|online/i,/sonia|libby|ryan|maisie|thomas/i,/google uk/i,/daniel|kate|serena|martha|oliver/i].some(function(r){return v.some(function(x){if(r.test(x.name)){voice=x;return true}})});if(!voice&&v.length)voice=v[0]}
+if(HAS){pick();speechSynthesis.onvoiceschanged=pick}
+snd.onclick=function(){sound=!sound;snd.classList.toggle("on",sound);snd.setAttribute("aria-pressed",sound);snd.textContent="🔊 British sound: "+(sound?"ON":"OFF");if(!sound&&HAS)speechSynthesis.cancel()};
+spd.onchange=function(){rate=+spd.value};
+function say(t){if(!sound||!HAS||!t)return;speechSynthesis.cancel();t.split(/(?<=[.?!])\s+/).forEach(function(p){if(!p)return;var u=new SpeechSynthesisUtterance(p);u.lang="en-GB";u.rate=rate;if(voice)u.voice=voice;speechSynthesis.speak(u)})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function quiz(id,items){var box=document.getElementById(id);items.forEach(function(it,i){var q=document.createElement("div");q.className="q";q.innerHTML="<div>"+(i+1)+". "+it.q+"</div>";var fb=document.createElement("div");fb.className="fb";shuf(it.o).forEach(function(o){var b=document.createElement("button");b.textContent=o;b.onclick=function(){var good=o===it.a;fb.className="fb "+(good?"ok":"no");fb.textContent=good?"✔ Correct! "+it.w:"✘ Правильно: «"+it.a+"». "+it.w;if(good)say(it.say||it.q.replace(/_+/,it.a).replace(/<[^>]+>/g,""))};q.appendChild(b)});q.appendChild(fb);box.appendChild(q)})}
+function card(box,w){var d=document.createElement("div");d.className="w";d.tabIndex=0;d.innerHTML="<b>"+w[0]+"</b><span class=ru style='visibility:hidden'>"+w[1]+"</span>";d.onclick=function(){d.lastChild.style.visibility="visible";say(w[0])};d.onkeydown=function(e){if(e.key==="Enter")d.onclick()};box.appendChild(d)}
+var W=[["glow","светиться"],["mark","метка"],["marked","помеченный"],["spirit","дух"],["curse","проклинать"],["evil","злой"],["dangerous","опасный"],["hunt","охотиться"],["safe","в безопасности"],["stare","пристально смотреть"],["beg","умолять"],["piece","часть, кусок"]];
+W.forEach(function(w){card(document.getElementById("words"),w)});
+quiz("q-vocab",W.map(function(w,i){var o=[w[1],W[(i+3)%12][1],W[(i+7)%12][1]];return{q:"What does <b>"+w[0]+"</b> mean?",o:o,a:w[1],w:w[0]+" = "+w[1]+".",say:w[0]}}));
+function ico(x){return '<svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="color:var(--moss)" aria-hidden="true">'+x+'</svg>'}
+var F='fill="rgba(47,93,70,.18)"';
+var PIC=[["a mark",'<circle cx="32" cy="32" r="20" '+F+'/><path d="M32 14V50M14 32H50M20 20L44 44M44 20L20 44"/>'],
+["two pieces",'<path d="M26 10A22 22 0 0 0 26 54Z" '+F+'/><path d="M38 10A22 22 0 0 1 38 54Z" '+F+'/>'],
+["sundown",'<path d="M6 44H58M18 44A14 14 0 0 1 46 44Z" '+F+'/><path d="M32 18V24M14 26L18 30M50 26L46 30"/>'],
+["a door",'<path d="M18 56V10H46V56M12 56H52" '+F+'/><circle cx="40" cy="34" r="2" fill="currentColor"/>']];
+var sel=null,pc=document.getElementById("pics"),mb=document.getElementById("mbank");
+PIC.forEach(function(p){var d=document.createElement("div");d.className="w pic";d.tabIndex=0;d.innerHTML=ico(p[1])+"<span>?</span>";
+d.onclick=function(){if(!sel||d.classList.contains("ok"))return;if(sel.t===p[0]){d.className="w pic ok";d.lastChild.textContent="✔ "+p[0];sel.b.disabled=true;sel.b.classList.remove("on");sel=null;say(p[0])}else{d.classList.add("no");setTimeout(function(){d.classList.remove("no")},700)}};pc.appendChild(d)});
+PIC.map(function(p){return p[0]}).sort().forEach(function(t){var b=document.createElement("button");b.className="tw";b.textContent=t;b.onclick=function(){if(sel)sel.b.classList.remove("on");sel={t:t,b:b};b.classList.add("on")};mb.appendChild(b)});
+
+var P=[
+{t:"Part 1 · “You glowed”",from:"“What happened? Why are you staring at me like that?”",to:"“Get it out!” “I can’t.” “Please!”",look:"Look: Who is afraid? What does the other person see? What is inside the thing?",
+ q:[{q:"“You glowed.” Glow means…",o:["светиться","прыгать","плакать"],a:"светиться",w:"glow = светиться (glow → glowed)."},
+    {q:"“What was in that thing?” — “A Mahri spirit.” What was in the thing?",o:["A Mahri spirit","A wolf","A coin"],a:"A Mahri spirit",w:"«A Mahri spirit.»"},
+    {q:"“I didn’t know what was in that thing.” True or false: the other person knew about the spirit.",o:["True","False"],a:"False",w:"didn’t know = не знал(а)."},
+    {q:"“Tell me, what’s happened to me?” Ren…",o:["does not understand what is happening","knows everything","is sleeping"],a:"does not understand what is happening",w:"Рен спрашивает, значит, не понимает."},
+    {q:"“The gods have cursed me.” Cursed =",o:["проклял","похвалил","накормил"],a:"проклял",w:"curse = проклинать."},
+    {q:"“Get it out!” — “I can’t.” Ren wants…",o:["the spirit out","some food","to sleep"],a:"the spirit out",w:"Get it out! = Достань это! Верни обратно!"}],
+ open:["How does Ren feel? Why?","What would you do?"],fr:"Ren feels… because… · I would… · I feel… when…"},
+{t:"Part 2 · “You’re a marked one”",from:"“I wouldn’t know how. But I do know you need to get out of here.”",to:"“You stay here. I’ll be back soon.”",look:"Look: Who says “you must leave”? What will people think? What happened to the thing?",
+ q:[{q:"“I do know you need to get out of here.” The other person says Ren must…",o:["leave","stay","sleep"],a:"leave",w:"need to + verb: нужно уйти."},
+    {q:"“I can’t leave. My family needs me.” Why can’t Ren leave?",o:["Ren’s family needs Ren","Ren is hungry","Ren is tired"],a:"Ren’s family needs Ren",w:"My family needs me = Я нужен(на) семье."},
+    {q:"“You’re a marked one.” Marked means…",o:["с меткой","голодный","далёкий"],a:"с меткой",w:"marked = помеченный, с меткой."},
+    {q:"People will think a marked one is…",o:["evil and dangerous","kind and funny","rich and old"],a:"evil and dangerous",w:"«They will think you’re evil, dangerous.»"},
+    {q:"“They will hunt you down.” They will…",o:["look for Ren and catch Ren","give Ren food","forget Ren"],a:"look for Ren and catch Ren",w:"hunt down = выследить."},
+    {q:"“The Kanath were trying to kill her, and I fell and it broke.” Who tried to kill her?",o:["The Kanath","Baynan","Dad"],a:"The Kanath",w:"«The Kanath were trying to kill her.»"},
+    {q:"“You stay here. I’ll be back soon.” True or false: the person goes away for a short time.",o:["True","False"],a:"True",w:"I’ll be back soon = Я скоро вернусь."}],
+ open:["Is it Ren’s fault? Why? Why not?","Why do people think marked ones are evil?"],fr:"I think it is / isn’t Ren’s fault because… · People are afraid of…"},
+{t:"Part 3 · The promise",from:"“Don’t come in here, Baynan.”",to:"“I don’t want to wait.”",look:"Look: Who is afraid of hurting someone? What does Ren give Baynan? What is the promise?",
+ q:[{q:"“Don’t come in here, Baynan.” Ren is afraid of…",o:["hurting Baynan","the weather","the food"],a:"hurting Baynan",w:"«I didn’t want to hurt you, Baynan.»"},
+    {q:"“What if the spirit takes over?” takes over =",o:["захватит контроль","уйдёт","заснёт"],a:"захватит контроль",w:"take over = взять верх, захватить."},
+    {q:"“You won’t. I know you won’t.” Baynan thinks Ren…",o:["won’t hurt Baynan","is evil","is sleepy"],a:"won’t hurt Baynan",w:"won’t = will not: не причинишь вреда."},
+    {q:"“Dad loves us. He might not always show it, but he means well.” Means well =",o:["хочет как лучше","плохо говорит","хорошо готовит"],a:"хочет как лучше",w:"mean well = хотеть как лучше."},
+    {q:"“Nerith and Nadea are apart, but still always together.” Ren’s message is…",o:["We will find each other again.","We will never meet again.","We will move house."],a:"We will find each other again.",w:"«We’ll always find each other again.»"},
+    {q:"“These pieces will be joined again one day, just like us.” Pieces =",o:["части","друзья","деньги"],a:"части",w:"piece = часть, кусок."},
+    {q:"“Don’t worry. Dar will find a way to help.” Don’t worry =",o:["не волнуйся","не ходи","не говори"],a:"не волнуйся",w:"Don’t + глагол = запрет / просьба «не...»."}],
+ open:["What is the promise? Say it in your own words.","Do you have something from a person you love? What is it?"],fr:"Ren says… · The pieces are… · I have… from my…"},
+{t:"Part 4 · The commander",from:"“I don’t take kindly to my men being marked.”",to:"“Please, Dar!”",look:"Look: Who is angry? What will happen at sundown? Who does Ren ask for help?",
+ q:[{q:"“I don’t take kindly to my men being marked.” The commander is…",o:["angry","happy","sleepy"],a:"angry",w:"angry = злой, сердитый."},
+    {q:"“Take him to the keep. He’ll hang at sundown.” When?",o:["in the evening, at sunset","in the morning","at lunch"],a:"in the evening, at sunset",w:"sundown = закат."},
+    {q:"“…let a civilian humiliate you.” Humiliate =",o:["унизить","накормить","спасти"],a:"унизить",w:"humiliate = унижать."},
+    {q:"“Ren has got to fight!” Someone wants Ren to…",o:["fight","run home","sleep"],a:"fight",w:"has got to = должен (разговорное)."},
+    {q:"“I beg you, please remove this mark.” Beg =",o:["умолять","бежать","спать"],a:"умолять",w:"beg = умолять, просить."},
+    {q:"Who does Ren ask for help at the end?",o:["Nerith and Dar","the commander","Baynan"],a:"Nerith and Dar",w:"«Please, Nerith… Please, Dar!»"}],
+ open:["What will happen to Ren? Why do you think so?","What would you ask the gods?"],fr:"I think… will… · I don’t think… will… · I would ask…"}];
+var pr=document.getElementById("parts");
+P.forEach(function(p,n){var b=document.createElement("div");b.className="role";
+b.innerHTML="<h3>"+p.t+"</h3><div class='ru'>Start: "+p.from+"<br>Stop: "+p.to+"</div><div>▶ Play the video (2–3 times) · Start <input value='' placeholder='0:00' aria-label='start'> Stop <input value='' placeholder='0:00' aria-label='stop'></div><div class='frame'><b>Before:</b> "+p.look+"</div><div id='q-v"+n+"'></div><div class='frame'><b>After – answer aloud:</b> "+p.open.join(" · ")+"<br><i>"+p.fr+"</i></div>";
+pr.appendChild(b);quiz("q-v"+n,p.q)});
+
+quiz("q-after",[
+{q:"What happens first?",o:["Someone sees that Ren glows","The commander speaks about sundown","Ren says goodbye to Baynan"],a:"Someone sees that Ren glows",w:"Сначала Part 1: «You glowed.»"},
+{q:"What happens before the commander speaks?",o:["Ren makes a promise to Baynan","Ren finds a book","Dad leaves home"],a:"Ren makes a promise to Baynan",w:"Part 3 идёт перед Part 4."},
+{q:"What does Ren say to Baynan?",o:["We’ll always find each other again.","I want to be alone forever.","You must leave now."],a:"We’ll always find each other again.",w:"Это обещание Ren."},
+{q:"What happens at the end?",o:["Ren begs the gods to remove the mark","Ren eats a big dinner","Baynan goes to the market"],a:"Ren begs the gods to remove the mark",w:"Конец: «I beg you, please remove this mark.»"}]);
+
+quiz("q-g1",[
+{q:"You __ . And now you’ve got that. (glow)",o:["glowed","glew","glows"],a:"glowed",w:"glow — правильный глагол: + ed."},
+{q:"I __ and it broke. (fall)",o:["fell","falled","falls"],a:"fell",w:"fall → fell (неправильный глагол)."},
+{q:"I fell and it __ . (break)",o:["broke","breaked","breaks"],a:"broke",w:"break → broke."},
+{q:"I __ know what was in that thing.",o:["didn’t","don’t","not"],a:"didn’t",w:"Отрицание в прошлом: didn’t + глагол."},
+{q:"What __ you do to me?",o:["did","do","does"],a:"did",w:"Вопрос в прошлом: did + you + глагол."},
+{q:"I didn’t __ anything! (do)",o:["do","did","done"],a:"do",w:"После didn’t глагол не меняется."},
+{q:"What __ ? (happen — past)",o:["happened","happen","happens"],a:"happened",w:"What happened? = Что случилось?"},
+{q:"Yesterday they __ a new vessel. (find)",o:["found","finded","finds"],a:"found",w:"find → found."}]);
+quiz("q-g2",[
+{q:"I __ leave. My family needs me.",o:["can’t","don’t","isn’t"],a:"can’t",w:"can’t = не могу."},
+{q:"I’m sorry. I __ save your book. (past)",o:["couldn’t","can’t","don’t"],a:"couldn’t",w:"couldn’t = не смог (в прошлом)."},
+{q:"You __ go back to normal.",o:["can’t","don’t","isn’t"],a:"can’t",w:"You can’t go back = Ты не можешь вернуться."},
+{q:"I __ be back soon.",o:["will","did","am"],a:"will",w:"I will / I’ll = я скоро вернусь."},
+{q:"You __ go away, will you?",o:["won’t","don’t","isn’t"],a:"won’t",w:"won’t = will not: «Ты же не уйдёшь, правда?»"},
+{q:"They __ hunt you down.",o:["will","did","are"],a:"will",w:"will + глагол без to: будущее."}]);
+quiz("q-g3",[
+{q:"__ come in here!",o:["Don’t","Not","No"],a:"Don’t",w:"Запрет: Don’t + глагол."},
+{q:"__ worry.",o:["Don’t","Not","Doesn’t"],a:"Don’t",w:"Don’t worry = Не волнуйся."},
+{q:"You need __ leave with me now.",o:["to","for","at"],a:"to",w:"need to + глагол."},
+{q:"My family __ me.",o:["needs","need","needing"],a:"needs",w:"My family = she / it → needs."},
+{q:"I didn’t want __ hurt you.",o:["to","for","of"],a:"to",w:"want to + глагол."},
+{q:"Come __ me.",o:["with","to","at"],a:"with",w:"come with me = пойдём со мной."}]);
+quiz("q-g4",[
+{q:"Why __ you staring at me?",o:["are","do","does"],a:"are",w:"Сейчас: be + -ing → Why are you staring…?"},
+{q:"What’s __ ? (now)",o:["happening","happen","happened"],a:"happening",w:"What’s happening? = Что происходит?"},
+{q:"Who __ you?",o:["are","do","does"],a:"are",w:"С be: Who are you?"},
+{q:"What __ you do to me? (past)",o:["did","are","will"],a:"did",w:"Прошлое: What did you do?"},
+{q:"Why __ you afraid of him?",o:["are","do","did"],a:"are",w:"afraid — с be: Why are you afraid?"}]);
+
+function gap(id,lines){var box=document.getElementById(id),n=0,done=false;var html=lines.map(function(l){return"<div class='line'><b>"+l[0]+":</b> "+l[1].replace(/\[([^\]]+)\]/g,function(m,a){var o=shuf(a.split("|"));n++;return"<select data-a='"+a.split("|")[0]+"'><option value=''>…</option>"+o.map(function(x){return"<option>"+x+"</option>"}).join("")+"</select><span class='mk'></span>"})+"</div>"}).join("");
+box.innerHTML="<div class='q'>"+html+"<button type='button' class='ck'>Check</button><button type='button' class='ls'>🔊 Listen</button><div class='fb'></div></div>";
+var fb=box.querySelector(".fb"),full=lines.map(function(l){return l[1].replace(/\[([^|\]]+)[^\]]*\]/g,"$1")}).join(" ");
+box.querySelector(".ls").onclick=function(){say(full)};
+box.querySelector(".ck").onclick=function(){var sl=[].slice.call(box.querySelectorAll("select")),r=0;if(sl.some(function(x){return !x.value})){fb.className="fb no";fb.textContent="Заполните все пропуски.";return}
+sl.forEach(function(x){var ok=x.value===x.dataset.a;if(ok)r++;x.nextSibling.textContent=ok?" ✔":" ✘"});
+if(r===sl.length){fb.className="fb ok";fb.textContent="✔ "+r+" / "+sl.length+". Excellent! Прочитайте диалог по ролям и поменяйтесь.";say(full)}else{fb.className="fb no";fb.textContent="✘ "+r+" / "+sl.length+". Исправьте ✘ и нажмите Check ещё раз."}}}
+gap("gap",[["Ren","[Don’t|Not|No] come in here!"],["Baynan","Why?"],["Ren","I’m [marked|mark|marking]. I don’t want to hurt you."],["Baynan","You [won’t|don’t|can’t] hurt me. I know you won’t."],["Ren","I [didn’t|don’t|not] know what was in that thing."],["Baynan","Don’t [worry|worries|worrying]. We’ll find each other again."]]);
+
+var IQ=["Is the mark a gift or a curse? Why?","If you had a mark, what would it do?","Would you leave your family to keep them safe? Why? Why not?","Baynan says: “Dad’s so stupid.” Ren says: “Dad loves us.” Who is right?","Do you have something from a person you love? What is it?","People think marked ones are evil, but they don’t know them. Do people judge others too fast? Give an example.","Imagine you glow tomorrow. What do you do first? Then what?","The commander says Ren will hang at sundown. Is that fair? Why? Why not?"];
+IQ.forEach(function(t,i){var d=document.createElement("div");d.className="line say";d.tabIndex=0;d.innerHTML="<b>"+(i+1)+".</b> "+t;d.onclick=function(){say(t)};d.onkeydown=function(e){if(e.key==="Enter")d.onclick()};document.getElementById("iq").appendChild(d)});
+
+var BK=[["You glowed.","Ты светился (светилась)."],["Get it out!","Достань это! Верни обратно!"],["I can’t leave.","Я не могу уйти."],["a marked one","помеченный"],["They will hunt you down.","Они выследят тебя."],["It wasn’t my fault.","Это не моя вина."],["I fell and it broke.","Я упал(а), и оно разбилось."],["Don’t come in here.","Не заходи сюда."],["What if the spirit takes over?","А если дух захватит власть?"],["I know you won’t.","Я знаю, что ты не будешь."],["We’ll find each other again.","Мы снова найдём друг друга."],["Don’t worry.","Не волнуйся."],["He’ll hang at sundown.","Его повесят на закате."],["Please remove this mark.","Пожалуйста, убери эту метку."]];
+BK.forEach(function(w){card(document.getElementById("bank"),w)});
+["retell the episode in 6–8 sentences","use 5 new words","use two past simple verbs (fell, broke…)","use will / won’t for the future","say what I think happens next"].forEach(function(t){var b=document.createElement("button");b.textContent="☐ "+t;b.onclick=function(){var on=b.classList.toggle("on");b.textContent=(on?"☑ ":"☐ ")+t};document.getElementById("can").appendChild(b)});
+</script>
+</body>
+</html>
